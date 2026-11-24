@@ -1,0 +1,7 @@
+# Enforce Unix LF line endings across Windows hosts and Ubuntu VMs
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf

@@ -1,0 +1,80 @@
+{
+  "controller": {
+    "name": "c0",
+    "ip": "127.0.0.1",
+    "openflow_port": 6653,
+    "rest_port": 8080,
+    "protocol": "OpenFlow13"
+  },
+  "switches": [
+    { "name": "s1", "dpid": "0000000000000001" },
+    { "name": "s2", "dpid": "0000000000000002" },
+    { "name": "s3", "dpid": "0000000000000003" },
+    { "name": "s4", "dpid": "0000000000000004" },
+    { "name": "s5", "dpid": "0000000000000005" },
+    { "name": "s6", "dpid": "0000000000000006" }
+  ],
+  "hosts": [
+    { "name": "h1", "ip": "10.0.0.1/24", "mac": "00:00:00:00:00:01", "switch": "s1", "switch_port": 1 },
+    { "name": "h2", "ip": "10.0.0.2/24", "mac": "00:00:00:00:00:02", "switch": "s1", "switch_port": 2 },
+    { "name": "h3", "ip": "10.0.0.3/24", "mac": "00:00:00:00:00:03", "switch": "s1", "switch_port": 3 },
+    { "name": "h4", "ip": "10.0.0.4/24", "mac": "00:00:00:00:00:04", "switch": "s6", "switch_port": 1 },
+    { "name": "h5", "ip": "10.0.0.5/24", "mac": "00:00:00:00:00:05", "switch": "s6", "switch_port": 2 },
+    { "name": "h6", "ip": "10.0.0.6/24", "mac": "00:00:00:00:00:06", "switch": "s6", "switch_port": 3 }
+  ],
+  "access_link_defaults": {
+    "bw_mbps": 100,
+    "delay_ms": 0.25,
+    "loss_pct": 0.0,
+    "max_queue_size": 100
+  },
+  "core_links": [
+    { "link_id": "s1-s2", "branch": "P1", "u": "s1", "u_port": 4, "v": "s2", "v_port": 1, "bw_mbps": 20, "delay_ms": 2.0,  "loss_pct": 0.5, "max_queue_size": 100 },
+    { "link_id": "s2-s6", "branch": "P1", "u": "s2", "u_port": 2, "v": "s6", "v_port": 4, "bw_mbps": 20, "delay_ms": 2.0,  "loss_pct": 0.0, "max_queue_size": 100 },
+    { "link_id": "s1-s3", "branch": "P2", "u": "s1", "u_port": 5, "v": "s3", "v_port": 1, "bw_mbps": 60, "delay_ms": 12.0, "loss_pct": 0.0, "max_queue_size": 100 },
+    { "link_id": "s3-s6", "branch": "P2", "u": "s3", "u_port": 2, "v": "s6", "v_port": 5, "bw_mbps": 60, "delay_ms": 12.0, "loss_pct": 0.0, "max_queue_size": 100 },
+    { "link_id": "s1-s4", "branch": "P3", "u": "s1", "u_port": 6, "v": "s4", "v_port": 1, "bw_mbps": 15, "delay_ms": 3.0,  "loss_pct": 0.0, "max_queue_size": 100 },
+    { "link_id": "s4-s6", "branch": "P3", "u": "s4", "u_port": 2, "v": "s6", "v_port": 6, "bw_mbps": 15, "delay_ms": 3.0,  "loss_pct": 0.0, "max_queue_size": 100 },
+    { "link_id": "s1-s5", "branch": "P4", "u": "s1", "u_port": 7, "v": "s5", "v_port": 1, "bw_mbps": 40, "delay_ms": 5.0,  "loss_pct": 0.0, "max_queue_size": 100 },
+    { "link_id": "s5-s6", "branch": "P4", "u": "s5", "u_port": 2, "v": "s6", "v_port": 7, "bw_mbps": 40, "delay_ms": 5.0,  "loss_pct": 0.0, "max_queue_size": 100 }
+  ],
+  "scenarios": {
+    "steady_baseline": {
+      "warmup_s": 10,
+      "measure_s": 60,
+      "total_s": 70,
+      "events": []
+    },
+    "delay_degradation_and_recovery": {
+      "warmup_s": 10,
+      "total_s": 90,
+      "events": [
+        { "at_s": 30, "link_id": "s1-s2", "direction": "both", "delay_ms": 20.0, "note": "Scenario 4: degrade P1 delay" },
+        { "at_s": 60, "link_id": "s1-s2", "direction": "both", "delay_ms": 2.0,  "note": "Scenario 5: restore P1 delay" }
+      ]
+    },
+    "bandwidth_degradation_variation": {
+      "warmup_s": 10,
+      "total_s": 90,
+      "events": [
+        { "at_s": 30, "link_id": "s1-s3", "direction": "both", "bw_mbps": 10.0, "note": "Instructor variation: drop P2 capacity" },
+        { "at_s": 60, "link_id": "s1-s3", "direction": "both", "bw_mbps": 60.0, "note": "Restore P2 capacity" }
+      ]
+    },
+    "loss_degradation_variation": {
+      "warmup_s": 10,
+      "total_s": 90,
+      "events": [
+        { "at_s": 30, "link_id": "s1-s4", "direction": "both", "loss_pct": 5.0, "note": "Instructor variation: raise P3 loss" },
+        { "at_s": 60, "link_id": "s1-s4", "direction": "both", "loss_pct": 0.0, "note": "Restore P3 loss" }
+      ]
+    },
+    "infeasible_interactive_rtt": {
+      "total_s": 40,
+      "policy_override": {
+        "class_id": "interactive",
+        "max_p95_rtt_ms": 5.0
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# Python caches and local virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+sdn-venv/
+.venv/
+venv/
+.pytest_cache/
+
+# Never commit VM images or installation media
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.iso
+
+# Exclude large packet captures and raw temporary logs
+*.pcap
+*.pcapng
+*.cap
+results/raw/
+*.log
+*.tmp
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
