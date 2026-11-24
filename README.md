@@ -1,5 +1,7 @@
 # MITS 5200G — Group 5 · Topic 8: Application-Aware Routing with SDN
 
+**English** | [简体中文](README.zh-CN.md)
+
 > **Course:** MITS 5200G Advanced Communication Networks (Fall 2026)  
 > **Repository:** `https://github.com/Lunaeth/advcomm-topic8-sdn`  
 > **Status:** Active Development (Stage 1 — Environment & Interface Freeze)
@@ -31,7 +33,8 @@ This project implements an application-aware Software-Defined Networking (SDN) s
 
 ```text
 advcomm-topic8-sdn/
-├── README.md                     # Project overview, setup, and run commands
+├── README.md                     # English README (default)
+├── README.zh-CN.md               # Chinese README
 ├── requirements.txt              # Python packages (os-ken, requests, matplotlib, numpy)
 ├── env_check.sh                  # Asma: Verify Mininet, OVS, tc, iperf3, and Python versions
 ├── config/
