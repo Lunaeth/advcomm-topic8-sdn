@@ -27,6 +27,12 @@
 | **传感器数据（Sensor）** | `h3 (10.0.0.3) -> h6 (10.0.0.6)` | UDP `5003` | 前向丢包 `<= 0.2%`，`p95 RTT <= 60 ms`，吞吐 `>= 0.18 Mbps` |
 | **分支主动探针（Probes）** | `h1 <-> h4`（分别固定在 `P1–P4`） | UDP `6001–6004` | 持续监测 2 s 窗口 RTT 与 5 s 窗口前向丢包率 |
 
+### 项目计划与详细设计文档（`docs/`）
+
+- **项目推进计划与分工时间表：** [中文 PDF](docs/Project_Schedule_and_Task_Plan_CN.pdf) | [English PDF](docs/Project_Schedule_and_Task_Plan_EN.pdf)
+- **详细设计与四人实现指南：** [中文 PDF](docs/Detailed_Design_and_Implementation_Guide_CN.pdf) | [English PDF](docs/Detailed_Design_and_Implementation_Guide_EN.pdf)
+- **AI 使用日志：** [docs/AI_Usage_Log.md](docs/AI_Usage_Log.md)
+
 ---
 
 ## 2. 仓库目录结构与四人分工

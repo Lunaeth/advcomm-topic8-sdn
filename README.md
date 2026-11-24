@@ -27,6 +27,12 @@ This project implements an application-aware Software-Defined Networking (SDN) s
 | **Sensor data** | `h3 (10.0.0.3) -> h6 (10.0.0.6)` | UDP `5003` | Forward loss `<= 0.2%`, `p95 RTT <= 60 ms`, goodput `>= 0.18 Mbps` |
 | **Branch probes** | `h1 <-> h4` (pinned to `P1–P4`) | UDP `6001–6004` | Continuous 2 s RTT & 5 s forward-loss monitoring |
 
+### Project Plan & Detailed Design Documents (`docs/`)
+
+- **Project Schedule & Task Plan:** [English PDF](docs/Project_Schedule_and_Task_Plan_EN.pdf) | [中文 PDF](docs/Project_Schedule_and_Task_Plan_CN.pdf)
+- **Detailed Design & Implementation Guide:** [English PDF](docs/Detailed_Design_and_Implementation_Guide_EN.pdf) | [中文 PDF](docs/Detailed_Design_and_Implementation_Guide_CN.pdf)
+- **AI Usage Log:** [docs/AI_Usage_Log.md](docs/AI_Usage_Log.md)
+
 ---
 
 ## 2. Repository Structure & Team Ownership
