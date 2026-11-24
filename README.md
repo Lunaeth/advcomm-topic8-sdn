@@ -31,6 +31,7 @@ This project implements an application-aware Software-Defined Networking (SDN) s
 
 - **Project Schedule & Task Plan:** [English PDF](docs/Project_Schedule_and_Task_Plan_EN.pdf) | [中文 PDF](docs/Project_Schedule_and_Task_Plan_CN.pdf)
 - **Detailed Design & Implementation Guide:** [English PDF](docs/Detailed_Design_and_Implementation_Guide_EN.pdf) | [中文 PDF](docs/Detailed_Design_and_Implementation_Guide_CN.pdf)
+- **Pre-Configured SDN VM (`.ova`) Setup Guide:** [English PDF](docs/SDN_VM_Setup_Guide_EN.pdf) | [中文 PDF](docs/SDN_VM_Setup_Guide_CN.pdf)
 - **AI Usage Log:** [docs/AI_Usage_Log.md](docs/AI_Usage_Log.md)
 
 ---

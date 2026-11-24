@@ -31,6 +31,7 @@
 
 - **项目推进计划与分工时间表：** [中文 PDF](docs/Project_Schedule_and_Task_Plan_CN.pdf) | [English PDF](docs/Project_Schedule_and_Task_Plan_EN.pdf)
 - **详细设计与四人实现指南：** [中文 PDF](docs/Detailed_Design_and_Implementation_Guide_CN.pdf) | [English PDF](docs/Detailed_Design_and_Implementation_Guide_EN.pdf)
+- **预配置 SDN 虚拟机（`.ova`）使用指南：** [中文 PDF](docs/SDN_VM_Setup_Guide_CN.pdf) | [English PDF](docs/SDN_VM_Setup_Guide_EN.pdf)
 - **AI 使用日志：** [docs/AI_Usage_Log.md](docs/AI_Usage_Log.md)
 
 ---
