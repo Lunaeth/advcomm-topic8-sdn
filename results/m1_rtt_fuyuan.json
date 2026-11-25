@@ -1,0 +1,25 @@
+{
+  "topology": "isolated h1-h4 direct link",
+  "profiles": [
+    {
+      "one_way_ms": 2,
+      "expected_rtt_ms": 4,
+      "p50_rtt_ms": 5.238962,
+      "received": 989,
+      "sent": 989,
+      "passed": true
+    },
+    {
+      "one_way_ms": 12,
+      "expected_rtt_ms": 24,
+      "p50_rtt_ms": 25.286498,
+      "received": 987,
+      "sent": 987,
+      "passed": true
+    }
+  ],
+  "median_delta_ms": 20.047536,
+  "expected_delta_ms": 20,
+  "tolerance_ms": 5,
+  "passed": true
+}
