@@ -2,7 +2,8 @@
 # Install inside a virtual environment created with --system-site-packages
 # so system Mininet bindings remain accessible.
 # Pin exact versions from the shared group5sdn VM once verified (pip freeze).
-os-ken
+# Pinned to 3.1.0 because os-ken 4.0+ removed the osken-manager CLI and 5.0+ removed WSGIServer.
+os-ken==3.1.0
 requests
 matplotlib
 numpy
