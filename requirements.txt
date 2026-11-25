@@ -4,6 +4,8 @@
 # Pin exact versions from the shared group5sdn VM once verified (pip freeze).
 # Pinned to 3.1.0 because os-ken 4.0+ removed the osken-manager CLI and 5.0+ removed WSGIServer.
 os-ken==3.1.0
+# Override older Ubuntu 24.04 system pyOpenSSL (--system-site-packages) to match modern cryptography.
+pyOpenSSL>=24.2.1
 requests
 matplotlib
 numpy
