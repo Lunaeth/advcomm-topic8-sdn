@@ -88,9 +88,9 @@ advcomm-topic8-sdn/
    ```powershell
    ssh mininet@127.0.0.1 -p 2222
    ```
-3. The Python virtual environment (`~/sdn-venv`) activates automatically on login. Clone this repository and verify your environment:
+3. The Python virtual environment (`~/sdn-venv`) activates automatically on login. Configure your Git identity and GitHub SSH key (see [SDN_VM_Setup_Guide_EN.pdf](docs/SDN_VM_Setup_Guide_EN.pdf)), then clone over SSH and verify your environment:
    ```bash
-   git clone https://github.com/Lunaeth/advcomm-topic8-sdn.git
+   git clone git@github.com:Lunaeth/advcomm-topic8-sdn.git
    cd advcomm-topic8-sdn
    bash env_check.sh
    ```

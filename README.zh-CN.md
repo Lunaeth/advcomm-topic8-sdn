@@ -88,9 +88,9 @@ advcomm-topic8-sdn/
    ```powershell
    ssh mininet@127.0.0.1 -p 2222
    ```
-3. 登录后 `~/sdn-venv` 虚拟环境会自动激活，克隆仓库并运行环境自检：
+3. 登录后 `~/sdn-venv` 虚拟环境会自动激活。按 [SDN_VM_Setup_Guide_CN.pdf](docs/SDN_VM_Setup_Guide_CN.pdf) 配置好个人 Git 署名与 GitHub SSH Key 后，通过 SSH 克隆仓库并运行环境自检：
    ```bash
-   git clone https://github.com/Lunaeth/advcomm-topic8-sdn.git
+   git clone git@github.com:Lunaeth/advcomm-topic8-sdn.git
    cd advcomm-topic8-sdn
    bash env_check.sh
    ```
