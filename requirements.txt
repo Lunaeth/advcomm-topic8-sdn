@@ -1,7 +1,9 @@
 # Baseline Python dependencies for MITS 5200G Group 5 (Topic 8)
 # Install inside a virtual environment created with --system-site-packages
 # so system Mininet bindings remain accessible.
-# Pin exact versions from the shared group5sdn VM once verified (pip freeze).
+# Fuyuan's group5sdn M1 environment check confirms Python 3.12.3 and OS-Ken 3.1.0.
+# Capture the other direct dependency versions in the active group5sdn venv before pinning them:
+# python -m pip list --format=freeze | grep -Ei '^(os-ken|pyOpenSSL|requests|matplotlib|numpy)=='
 # Pinned to 3.1.0 because os-ken 4.0+ removed the osken-manager CLI and 5.0+ removed WSGIServer.
 os-ken==3.1.0
 # Override older Ubuntu 24.04 system pyOpenSSL (--system-site-packages) to match modern cryptography.
