@@ -34,6 +34,8 @@ This project implements an application-aware Software-Defined Networking (SDN) s
 - **Pre-Configured SDN VM (`.ova`) Setup Guide:** [English PDF](docs/SDN_VM_Setup_Guide_EN.pdf) | [中文 PDF](docs/SDN_VM_Setup_Guide_CN.pdf)
 - **AI Usage Log:** [docs/AI_Usage_Log.md](docs/AI_Usage_Log.md)
 
+Qingyuan's [controller handoff and measured forwarding results](results/controller_evidence/README.md) include the policy integration point and commands for rerunning the controller checks.
+
 ---
 
 ## 2. Repository Structure & Team Ownership

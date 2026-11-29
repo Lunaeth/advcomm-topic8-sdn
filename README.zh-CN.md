@@ -34,6 +34,8 @@
 - **预配置 SDN 虚拟机（`.ova`）使用指南：** [中文 PDF](docs/SDN_VM_Setup_Guide_CN.pdf) | [English PDF](docs/SDN_VM_Setup_Guide_EN.pdf)
 - **AI 使用日志：** [docs/AI_Usage_Log.md](docs/AI_Usage_Log.md)
 
+Qingyuan 的[控制器交接说明与实测结果](results/controller_evidence/README.md)包含策略模块的接入方式和复测命令。
+
 ---
 
 ## 2. 仓库目录结构与四人分工

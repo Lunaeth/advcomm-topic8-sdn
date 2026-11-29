@@ -1,0 +1,1639 @@
+{
+  "date": "2026-11-29",
+  "environment": {
+    "distribution": "Kali 2025.4",
+    "python": "3.13.9",
+    "osken": "3.1.0",
+    "mininet": "2.3.0",
+    "openvswitch": "4.0.0"
+  },
+  "topology_commit": "35d2ffce1d24e30b5f5c8dfc0acbc61a3ae5028f",
+  "source_sha256": {
+    "controller/controller.py": "6bc45b4ec51dbc7e1c80d4d433202e98ae2833b1984070910b08e9e4c1dc1c57",
+    "controller/flow_manager.py": "7ee2fa328de242f3336274e3556d2d37c6ac8e8468920ea9d09b6b4cf8894267",
+    "controller/path_migration.py": "b5abcc025c53b46154f57c302c5d0627edfd22c0dfaeef9657f96c0cbb880d5f",
+    "controller/topology_state.py": "3421b6b9d1b43316be7b58e84b8d9db0bcb1624ec7a424aa5830412b157c1427",
+    "scripts/check_m1_controller.py": "f9964034199c202bb936b5c8e0056ec62e0ffd156c250b3b7c1984083f125587",
+    "scripts/check_m2_controller.py": "e5987150c0096b83dfaa604874086dca1285e9af58d4f9d55cec7cc75cc6d1d9",
+    "scripts/check_m3_controller.py": "e4e836da475c348906d370b1893c705a9934c1da5a5c17ecbecadfcea3e00bcd",
+    "scripts/m3_fixture_controller.py": "7d5c22c44f90f8c7e9dc65434bdca8eddb34c87c8a24bedfcc283e2c30b01a56",
+    "tests/test_path_migration.py": "23c2fd9b06f409a2be6307d2e772c2407b20a6a2dfcb7557e41e105325e8b0cd",
+    "tests/test_topology_state.py": "5c755a8e615561d186c1bf84e972ec5de1132220645458308c82f13567b416e9",
+    "config/policies.json": "460fe3d65b41a9f45fb50b41f1c285025afa874280cdd070d9abb483c03f1422",
+    "config/scenarios.json": "949c8b47aece262f4454f66a0be4cf307b7f96e1f79afeb29856d0f3937d1540",
+    "topology/topology.py": "3c030b9ba61834b244f0d5363386a6f6a0b3e85ecb1c645c682f430b852f19a7"
+  },
+  "runs": {
+    "B0-1": {
+      "passed": true,
+      "pingall": "30/30",
+      "pingall_error_rows": [],
+      "notes": [
+        "PASS"
+      ],
+      "revision": "final source hashes"
+    },
+    "B1-1": {
+      "passed": true,
+      "pingall": "30/30",
+      "pingall_error_rows": [],
+      "notes": [
+        "PASS"
+      ],
+      "revision": "development build"
+    },
+    "B1-2": {
+      "passed": false,
+      "pingall": "29/30",
+      "pingall_error_rows": [
+        "h4 -> h1 h2 X h5 h6 "
+      ],
+      "notes": [
+        "FAIL: pingall lost one or more of 30 packets"
+      ],
+      "revision": "final source hashes"
+    },
+    "B1-3": {
+      "passed": false,
+      "pingall": "29/30",
+      "pingall_error_rows": [
+        "h3 -> h1 h2 h4 X h6 "
+      ],
+      "notes": [
+        "FAIL: pingall lost one or more of 30 packets"
+      ],
+      "revision": "final source hashes"
+    },
+    "B1-4": {
+      "passed": true,
+      "pingall": "30/30",
+      "pingall_error_rows": [],
+      "notes": [
+        "PASS"
+      ],
+      "revision": "final source hashes"
+    },
+    "B2-1": {
+      "passed": false,
+      "pingall": "28/30",
+      "pingall_error_rows": [
+        "h2 -> h1 h3 h4 X h6 ",
+        "h3 -> h1 h2 h4 h5 X "
+      ],
+      "notes": [
+        "FAIL: pingall lost one or more of 30 packets"
+      ],
+      "revision": "development build"
+    },
+    "B2-2": {
+      "passed": true,
+      "pingall": "30/30",
+      "pingall_error_rows": [],
+      "notes": [
+        "PASS"
+      ],
+      "revision": "development build"
+    },
+    "B2-3": {
+      "passed": true,
+      "pingall": "30/30",
+      "pingall_error_rows": [],
+      "notes": [
+        "PASS"
+      ],
+      "revision": "final source hashes"
+    },
+    "M1-1": {
+      "passed": true,
+      "pingall": null,
+      "pingall_error_rows": [],
+      "notes": [
+        "PASS: six controller connections and bidirectional P1 forwarding verified."
+      ],
+      "revision": "development build"
+    },
+    "M1-2": {
+      "passed": true,
+      "pingall": null,
+      "pingall_error_rows": [],
+      "notes": [
+        "PASS: six controller connections and bidirectional P1 forwarding verified."
+      ],
+      "revision": "final source hashes"
+    },
+    "M3-1": {
+      "passed": true,
+      "pingall": null,
+      "notes": [
+        "PASS: one fixture-selected route change with OpenFlow barriers, drain and isolated forwarding"
+      ],
+      "revision": "development build"
+    },
+    "M3-2": {
+      "passed": true,
+      "pingall": null,
+      "notes": [
+        "PASS: one fixture-selected route change with OpenFlow barriers, drain and isolated forwarding"
+      ],
+      "revision": "final source hashes"
+    }
+  },
+  "reported_runs": {
+    "M1": "M1-2",
+    "fixed": "B1-4",
+    "default": "B2-3",
+    "move": "M3-2"
+  },
+  "m1": [
+    "3 packets transmitted, 3 received, 0% packet loss, time 2006ms",
+    "s1 forward cookie=0x11 packets: 0 -> 3 (+3)",
+    "s1 reverse cookie=0x11 packets: 0 -> 3 (+3)",
+    "s2 forward cookie=0x11 packets: 0 -> 3 (+3)",
+    "s2 reverse cookie=0x11 packets: 0 -> 3 (+3)",
+    "s6 forward cookie=0x11 packets: 0 -> 3 (+3)",
+    "s6 reverse cookie=0x11 packets: 0 -> 3 (+3)"
+  ],
+  "b1": {
+    "services": {
+      "probe-P1": {
+        "start": 822.962014928,
+        "end": 824.060349386,
+        "sent": 8,
+        "echoed": 8
+      },
+      "probe-P2": {
+        "start": 822.962253877,
+        "end": 824.358207054,
+        "sent": 8,
+        "echoed": 8
+      },
+      "probe-P3": {
+        "start": 822.962343539,
+        "end": 824.069708768,
+        "sent": 8,
+        "echoed": 8
+      },
+      "probe-P4": {
+        "start": 822.962016169,
+        "end": 824.179306333,
+        "sent": 8,
+        "echoed": 8
+      },
+      "interactive": {
+        "start": 822.962764562,
+        "end": 824.043658897,
+        "sent": 8,
+        "echoed": 8
+      },
+      "bulk": {
+        "start": 822.963068665,
+        "end": 824.795221654,
+        "sent": 8,
+        "echoed": 8
+      },
+      "sensor": {
+        "start": 822.963185827,
+        "end": 824.087965287,
+        "sent": 8,
+        "echoed": 8
+      }
+    },
+    "flow_counters": [
+      {
+        "service": "bulk",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 42
+      },
+      {
+        "service": "bulk",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 40
+      },
+      {
+        "service": "bulk",
+        "switch": "s3",
+        "direction": "forward",
+        "before": 0,
+        "after": 42
+      },
+      {
+        "service": "bulk",
+        "switch": "s3",
+        "direction": "reverse",
+        "before": 0,
+        "after": 40
+      },
+      {
+        "service": "bulk",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 42
+      },
+      {
+        "service": "bulk",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 40
+      },
+      {
+        "service": "interactive",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s2",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s2",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s2",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s2",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s3",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s3",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s4",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s4",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s5",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s5",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s4",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s4",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      }
+    ],
+    "polled_transit_ports": [
+      {
+        "dpid": 2,
+        "port": 1,
+        "first_mono_ts": 819.896129131,
+        "last_mono_ts": 825.273022364,
+        "last_interval_s": 1.176,
+        "rx_packets_delta": 39,
+        "tx_packets_delta": 40
+      },
+      {
+        "dpid": 2,
+        "port": 2,
+        "first_mono_ts": 819.896129131,
+        "last_mono_ts": 825.273022364,
+        "last_interval_s": 1.176,
+        "rx_packets_delta": 39,
+        "tx_packets_delta": 39
+      },
+      {
+        "dpid": 3,
+        "port": 1,
+        "first_mono_ts": 819.896200033,
+        "last_mono_ts": 825.272832025,
+        "last_interval_s": 1.175,
+        "rx_packets_delta": 55,
+        "tx_packets_delta": 53
+      },
+      {
+        "dpid": 3,
+        "port": 2,
+        "first_mono_ts": 819.896200033,
+        "last_mono_ts": 825.272832025,
+        "last_interval_s": 1.175,
+        "rx_packets_delta": 53,
+        "tx_packets_delta": 55
+      },
+      {
+        "dpid": 4,
+        "port": 1,
+        "first_mono_ts": 819.896089947,
+        "last_mono_ts": 825.272557152,
+        "last_interval_s": 1.176,
+        "rx_packets_delta": 21,
+        "tx_packets_delta": 21
+      },
+      {
+        "dpid": 4,
+        "port": 2,
+        "first_mono_ts": 819.896089947,
+        "last_mono_ts": 825.272557152,
+        "last_interval_s": 1.177,
+        "rx_packets_delta": 21,
+        "tx_packets_delta": 21
+      },
+      {
+        "dpid": 5,
+        "port": 1,
+        "first_mono_ts": 819.89614674,
+        "last_mono_ts": 825.273000895,
+        "last_interval_s": 1.176,
+        "rx_packets_delta": 13,
+        "tx_packets_delta": 14
+      },
+      {
+        "dpid": 5,
+        "port": 2,
+        "first_mono_ts": 819.89614674,
+        "last_mono_ts": 825.273000895,
+        "last_interval_s": 1.176,
+        "rx_packets_delta": 13,
+        "tx_packets_delta": 14
+      }
+    ]
+  },
+  "b2_before_policy": {
+    "services": {
+      "probe-P1": {
+        "start": 675.051011687,
+        "end": 676.199085015,
+        "sent": 8,
+        "echoed": 8
+      },
+      "probe-P2": {
+        "start": 675.04950937,
+        "end": 676.494626567,
+        "sent": 8,
+        "echoed": 8
+      },
+      "probe-P3": {
+        "start": 675.049192031,
+        "end": 676.240266449,
+        "sent": 8,
+        "echoed": 8
+      },
+      "probe-P4": {
+        "start": 675.049667206,
+        "end": 676.285398594,
+        "sent": 8,
+        "echoed": 8
+      }
+    },
+    "flow_counters": [
+      {
+        "service": "probe-P1",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s2",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s2",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s3",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s3",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s4",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s4",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s5",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s5",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      }
+    ]
+  },
+  "barrier_test": {
+    "transaction": {
+      "class_id": "interactive",
+      "old_branch": "P1",
+      "new_branch": "P4",
+      "phase": "complete",
+      "failure": null,
+      "events": [
+        {
+          "phase": "requested",
+          "mono_ts": 721.725653921
+        },
+        {
+          "phase": "stage",
+          "mono_ts": 721.725765183,
+          "recovering": false
+        },
+        {
+          "phase": "barrier_request",
+          "mono_ts": 721.726319539,
+          "step": "stage",
+          "dpid": 1,
+          "xid": 2907620016
+        },
+        {
+          "phase": "barrier_request",
+          "mono_ts": 721.726323765,
+          "step": "stage",
+          "dpid": 5,
+          "xid": 2844298513
+        },
+        {
+          "phase": "barrier_request",
+          "mono_ts": 721.726326828,
+          "step": "stage",
+          "dpid": 6,
+          "xid": 3903639265
+        },
+        {
+          "phase": "rule_install_sent",
+          "mono_ts": 721.726791418,
+          "step": "stage",
+          "count": 4,
+          "partial": false
+        },
+        {
+          "phase": "barrier_reply",
+          "mono_ts": 721.732415008,
+          "step": "stage",
+          "dpid": 6,
+          "xid": 3903639265
+        },
+        {
+          "phase": "barrier_reply",
+          "mono_ts": 721.732424518,
+          "step": "stage",
+          "dpid": 1,
+          "xid": 2907620016
+        },
+        {
+          "phase": "barrier_reply",
+          "mono_ts": 721.732427663,
+          "step": "stage",
+          "dpid": 5,
+          "xid": 2844298513
+        },
+        {
+          "phase": "barrier_confirmed",
+          "mono_ts": 721.732428986,
+          "step": "stage"
+        },
+        {
+          "phase": "switch_ingress",
+          "mono_ts": 721.732688292,
+          "recovering": false
+        },
+        {
+          "phase": "barrier_request",
+          "mono_ts": 721.734032841,
+          "step": "switch_ingress",
+          "dpid": 1,
+          "xid": 2907620018
+        },
+        {
+          "phase": "barrier_request",
+          "mono_ts": 721.734041875,
+          "step": "switch_ingress",
+          "dpid": 6,
+          "xid": 3903639267
+        },
+        {
+          "phase": "rule_install_sent",
+          "mono_ts": 721.734878389,
+          "step": "switch_ingress",
+          "count": 2,
+          "partial": false
+        },
+        {
+          "phase": "barrier_reply",
+          "mono_ts": 721.739074934,
+          "step": "switch_ingress",
+          "dpid": 6,
+          "xid": 3903639267
+        },
+        {
+          "phase": "barrier_reply",
+          "mono_ts": 721.739084572,
+          "step": "switch_ingress",
+          "dpid": 1,
+          "xid": 2907620018
+        },
+        {
+          "phase": "barrier_confirmed",
+          "mono_ts": 721.73908782,
+          "step": "switch_ingress"
+        },
+        {
+          "phase": "drain",
+          "mono_ts": 721.739371779,
+          "recovering": false
+        },
+        {
+          "phase": "cleanup",
+          "mono_ts": 722.831210687,
+          "recovering": false
+        },
+        {
+          "phase": "barrier_request",
+          "mono_ts": 722.831901655,
+          "step": "cleanup",
+          "dpid": 2,
+          "xid": 500115608
+        },
+        {
+          "phase": "barrier_request",
+          "mono_ts": 722.831906728,
+          "step": "cleanup",
+          "dpid": 6,
+          "xid": 3903639277
+        },
+        {
+          "phase": "barrier_request",
+          "mono_ts": 722.831909718,
+          "step": "cleanup",
+          "dpid": 1,
+          "xid": 2907620028
+        },
+        {
+          "phase": "rule_install_sent",
+          "mono_ts": 722.832143733,
+          "step": "cleanup",
+          "count": 4,
+          "partial": false
+        },
+        {
+          "phase": "barrier_reply",
+          "mono_ts": 722.837821636,
+          "step": "cleanup",
+          "dpid": 6,
+          "xid": 3903639277
+        },
+        {
+          "phase": "barrier_reply",
+          "mono_ts": 722.837830394,
+          "step": "cleanup",
+          "dpid": 2,
+          "xid": 500115608
+        },
+        {
+          "phase": "barrier_reply",
+          "mono_ts": 722.837833914,
+          "step": "cleanup",
+          "dpid": 1,
+          "xid": 2907620028
+        },
+        {
+          "phase": "barrier_confirmed",
+          "mono_ts": 722.837835157,
+          "step": "cleanup"
+        },
+        {
+          "phase": "complete",
+          "mono_ts": 722.838879004,
+          "confirmed_branch": "P4",
+          "recovering": false
+        }
+      ]
+    },
+    "measurements": {
+      "test": "Fixture-selected interactive P1 to P4",
+      "echoes": {
+        "probe-P1": {
+          "during_move": 8,
+          "echoed_during_move": 8,
+          "max_echo_rtt_ms": 13.284358999953838,
+          "max_completion_gap_ms": 636.046775000068
+        },
+        "probe-P2": {
+          "during_move": 10,
+          "echoed_during_move": 10,
+          "max_echo_rtt_ms": 53.50054899997758,
+          "max_completion_gap_ms": 117.3873850000291
+        },
+        "probe-P3": {
+          "during_move": 14,
+          "echoed_during_move": 14,
+          "max_echo_rtt_ms": 19.81954699999733,
+          "max_completion_gap_ms": 80.9926379999979
+        },
+        "probe-P4": {
+          "during_move": 12,
+          "echoed_during_move": 12,
+          "max_echo_rtt_ms": 25.214350000055674,
+          "max_completion_gap_ms": 87.14015800001107
+        },
+        "interactive": {
+          "during_move": 13,
+          "echoed_during_move": 13,
+          "max_echo_rtt_ms": 33.41681099993821,
+          "max_completion_gap_ms": 94.79273899989948
+        },
+        "bulk": {
+          "during_move": 6,
+          "echoed_during_move": 6,
+          "max_echo_rtt_ms": 111.29416699998274,
+          "max_completion_gap_ms": 171.67639100000542
+        },
+        "sensor": {
+          "during_move": 14,
+          "echoed_during_move": 14,
+          "max_echo_rtt_ms": 19.057611999983237,
+          "max_completion_gap_ms": 81.89022800002022
+        }
+      },
+      "stages": {
+        "stage": 721.725765183,
+        "switch_ingress": 721.732688292,
+        "drain": 721.739371779,
+        "cleanup": 722.831210687,
+        "complete": 722.838879004
+      },
+      "s2_interactive_before": {
+        "forward": 1,
+        "reverse": 1
+      },
+      "s2_interactive_after_rules": 0,
+      "post_move_packet_deltas": [
+        {
+          "service": "bulk",
+          "switch": "s1",
+          "direction": "forward",
+          "packets": 16
+        },
+        {
+          "service": "bulk",
+          "switch": "s1",
+          "direction": "reverse",
+          "packets": 15
+        },
+        {
+          "service": "bulk",
+          "switch": "s3",
+          "direction": "forward",
+          "packets": 16
+        },
+        {
+          "service": "bulk",
+          "switch": "s3",
+          "direction": "reverse",
+          "packets": 15
+        },
+        {
+          "service": "bulk",
+          "switch": "s6",
+          "direction": "forward",
+          "packets": 14
+        },
+        {
+          "service": "bulk",
+          "switch": "s6",
+          "direction": "reverse",
+          "packets": 12
+        },
+        {
+          "service": "interactive",
+          "switch": "s1",
+          "direction": "forward",
+          "packets": 5
+        },
+        {
+          "service": "interactive",
+          "switch": "s1",
+          "direction": "reverse",
+          "packets": 5
+        },
+        {
+          "service": "interactive",
+          "switch": "s5",
+          "direction": "forward",
+          "packets": 5
+        },
+        {
+          "service": "interactive",
+          "switch": "s5",
+          "direction": "reverse",
+          "packets": 5
+        },
+        {
+          "service": "interactive",
+          "switch": "s6",
+          "direction": "forward",
+          "packets": 5
+        },
+        {
+          "service": "interactive",
+          "switch": "s6",
+          "direction": "reverse",
+          "packets": 5
+        },
+        {
+          "service": "probe-P1",
+          "switch": "s1",
+          "direction": "forward",
+          "packets": 6
+        },
+        {
+          "service": "probe-P1",
+          "switch": "s1",
+          "direction": "reverse",
+          "packets": 6
+        },
+        {
+          "service": "probe-P1",
+          "switch": "s2",
+          "direction": "forward",
+          "packets": 6
+        },
+        {
+          "service": "probe-P1",
+          "switch": "s2",
+          "direction": "reverse",
+          "packets": 6
+        },
+        {
+          "service": "probe-P1",
+          "switch": "s6",
+          "direction": "forward",
+          "packets": 6
+        },
+        {
+          "service": "probe-P1",
+          "switch": "s6",
+          "direction": "reverse",
+          "packets": 6
+        },
+        {
+          "service": "probe-P2",
+          "switch": "s1",
+          "direction": "forward",
+          "packets": 4
+        },
+        {
+          "service": "probe-P2",
+          "switch": "s1",
+          "direction": "reverse",
+          "packets": 4
+        },
+        {
+          "service": "probe-P2",
+          "switch": "s3",
+          "direction": "forward",
+          "packets": 4
+        },
+        {
+          "service": "probe-P2",
+          "switch": "s3",
+          "direction": "reverse",
+          "packets": 4
+        },
+        {
+          "service": "probe-P2",
+          "switch": "s6",
+          "direction": "forward",
+          "packets": 4
+        },
+        {
+          "service": "probe-P2",
+          "switch": "s6",
+          "direction": "reverse",
+          "packets": 4
+        },
+        {
+          "service": "probe-P3",
+          "switch": "s1",
+          "direction": "forward",
+          "packets": 6
+        },
+        {
+          "service": "probe-P3",
+          "switch": "s1",
+          "direction": "reverse",
+          "packets": 7
+        },
+        {
+          "service": "probe-P3",
+          "switch": "s4",
+          "direction": "forward",
+          "packets": 6
+        },
+        {
+          "service": "probe-P3",
+          "switch": "s4",
+          "direction": "reverse",
+          "packets": 7
+        },
+        {
+          "service": "probe-P3",
+          "switch": "s6",
+          "direction": "forward",
+          "packets": 7
+        },
+        {
+          "service": "probe-P3",
+          "switch": "s6",
+          "direction": "reverse",
+          "packets": 7
+        },
+        {
+          "service": "probe-P4",
+          "switch": "s1",
+          "direction": "forward",
+          "packets": 6
+        },
+        {
+          "service": "probe-P4",
+          "switch": "s1",
+          "direction": "reverse",
+          "packets": 6
+        },
+        {
+          "service": "probe-P4",
+          "switch": "s5",
+          "direction": "forward",
+          "packets": 5
+        },
+        {
+          "service": "probe-P4",
+          "switch": "s5",
+          "direction": "reverse",
+          "packets": 6
+        },
+        {
+          "service": "probe-P4",
+          "switch": "s6",
+          "direction": "forward",
+          "packets": 5
+        },
+        {
+          "service": "probe-P4",
+          "switch": "s6",
+          "direction": "reverse",
+          "packets": 5
+        },
+        {
+          "service": "sensor",
+          "switch": "s1",
+          "direction": "forward",
+          "packets": 6
+        },
+        {
+          "service": "sensor",
+          "switch": "s1",
+          "direction": "reverse",
+          "packets": 6
+        },
+        {
+          "service": "sensor",
+          "switch": "s4",
+          "direction": "forward",
+          "packets": 6
+        },
+        {
+          "service": "sensor",
+          "switch": "s4",
+          "direction": "reverse",
+          "packets": 6
+        },
+        {
+          "service": "sensor",
+          "switch": "s6",
+          "direction": "forward",
+          "packets": 6
+        },
+        {
+          "service": "sensor",
+          "switch": "s6",
+          "direction": "reverse",
+          "packets": 6
+        }
+      ]
+    }
+  },
+  "unit_tests": [
+    "test_barriers_drain_and_class_isolation (test_path_migration.MigrationTests.test_barriers_drain_and_class_isolation) ... ok",
+    "test_first_b2_assignment_is_confirmed_after_both_ingresses (test_path_migration.MigrationTests.test_first_b2_assignment_is_confirmed_after_both_ingresses) ... ok",
+    "test_flowmod_error_during_stage_and_rollback_timeout (test_path_migration.MigrationTests.test_flowmod_error_during_stage_and_rollback_timeout) ... ok",
+    "test_missing_old_path_after_disconnect_withdraws_only_this_class (test_path_migration.MigrationTests.test_missing_old_path_after_disconnect_withdraws_only_this_class) ... ok",
+    "test_partial_ingress_error_restores_old_route (test_path_migration.MigrationTests.test_partial_ingress_error_restores_old_route) ... ok",
+    "test_target_switch_reconnect_rejects_old_reply_and_restores_origin (test_path_migration.MigrationTests.test_target_switch_reconnect_rejects_old_reply_and_restores_origin) ... ok",
+    "test_complete_connected_topology_and_serializable_snapshot (test_topology_state.TopologyTests.test_complete_connected_topology_and_serializable_snapshot) ... ok",
+    "test_discovery_path_and_reconnect (test_topology_state.TopologyTests.test_discovery_path_and_reconnect) ... ok",
+    "test_multipart_then_rate_and_removed_port (test_topology_state.TopologyTests.test_multipart_then_rate_and_removed_port) ... ok",
+    "test_port_rewire_and_late_old_delete (test_topology_state.TopologyTests.test_port_rewire_and_late_old_delete) ... ok",
+    "test_reset_timeout_reconnect_and_reserved_fields (test_topology_state.TopologyTests.test_reset_timeout_reconnect_and_reserved_fields) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 11 tests in 2.890s",
+    "",
+    "OK"
+  ],
+  "b0_reference": {
+    "run": "B0-1",
+    "services": {
+      "probe-P1": {
+        "start": 787.842905201,
+        "end": 788.950455873,
+        "sent": 8,
+        "echoed": 8
+      },
+      "probe-P2": {
+        "start": 787.843148154,
+        "end": 789.322050513,
+        "sent": 8,
+        "echoed": 8
+      },
+      "probe-P3": {
+        "start": 787.843815852,
+        "end": 788.966281124,
+        "sent": 8,
+        "echoed": 8
+      },
+      "probe-P4": {
+        "start": 787.845364398,
+        "end": 789.023207269,
+        "sent": 8,
+        "echoed": 8
+      },
+      "interactive": {
+        "start": 787.846713845,
+        "end": 788.925833216,
+        "sent": 8,
+        "echoed": 8
+      },
+      "bulk": {
+        "start": 787.843146577,
+        "end": 789.121570599,
+        "sent": 8,
+        "echoed": 8
+      },
+      "sensor": {
+        "start": 787.847134955,
+        "end": 788.936642484,
+        "sent": 8,
+        "echoed": 8
+      }
+    },
+    "flow_counters": [
+      {
+        "service": "bulk",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 40
+      },
+      {
+        "service": "bulk",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 40
+      },
+      {
+        "service": "bulk",
+        "switch": "s2",
+        "direction": "forward",
+        "before": 0,
+        "after": 40
+      },
+      {
+        "service": "bulk",
+        "switch": "s2",
+        "direction": "reverse",
+        "before": 0,
+        "after": 40
+      },
+      {
+        "service": "bulk",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 40
+      },
+      {
+        "service": "bulk",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 40
+      },
+      {
+        "service": "interactive",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s2",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s2",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "interactive",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s2",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s2",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P1",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s3",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s3",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P2",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s4",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s4",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P3",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s5",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s5",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "probe-P4",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s1",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s1",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s2",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s2",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s6",
+        "direction": "forward",
+        "before": 0,
+        "after": 8
+      },
+      {
+        "service": "sensor",
+        "switch": "s6",
+        "direction": "reverse",
+        "before": 0,
+        "after": 8
+      }
+    ],
+    "expected_app_assignment": {
+      "interactive": "P1",
+      "bulk": "P1",
+      "sensor": "P1"
+    },
+    "method": "B1 check with only the three expected application branches changed to P1; probe expectations unchanged."
+  }
+}
