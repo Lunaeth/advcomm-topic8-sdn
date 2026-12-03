@@ -1,0 +1,43 @@
+--- a/scripts/run_experiments.py
++++ b/scripts/run_experiments.py
+@@ -124,7 +124,7 @@
+     if base:
+         processes.launch("probe-relay", None, "probes.py", "relay", *probe_args,
+                          "--url", base, "--max-seconds", duration + 55,
+-                         *(["--full-windows"] if args.calibrate_probes else []))
++                         *(["--full-windows", "--after-calibration"] if args.calibrate_probes else []))
+     marker = probe_dir / ("timed-start.json" if args.calibrate_probes else "client-start.json")
+     wait_for(marker.is_file, f"Missing {marker.name}. See {folder / 'probe-client.log'}.",
+              20 if args.calibrate_probes else 8)
+--- a/workloads/probes.py
++++ b/workloads/probes.py
+@@ -277,12 +277,19 @@
+     while not source.exists() and time.monotonic() < until:
+         time.sleep(0.05)
+     url = (args.url or base_url).rstrip("/") + "/probe-metrics"
++    timed_start = None
++    marker = folder / "timed-start.json"
+     with source.open(encoding="utf-8") as rows, (folder / "posts.jsonl").open("x", encoding="utf-8") as log:
+         while time.monotonic() < until:
+             finished = (folder / "finished.json").exists()
+             for row in new_lines(rows):
+                 posted = {"branch_id": row["branch_id"], "mono_ts": row["mono_ts"]}
+-                if args.full_windows and not row.get("forward_window_complete"):
++                # The sender writes this marker atomically when it sends the first timed probe.
++                if args.after_calibration and timed_start is None and marker.is_file():
++                    timed_start = json.loads(marker.read_text(encoding="utf-8"))["start_mono_ns"] / SECOND
++                if args.after_calibration and (timed_start is None or row["mono_ts"] < timed_start):
++                    posted["reason"] = "Calibration observation before the first timed probe."
++                elif args.full_windows and not row.get("forward_window_complete"):
+                     posted["reason"] = "The receiver has not observed a complete five-second loss window."
+                 elif row["loss_pct"] is None or time.monotonic() - row["mono_ts"] > 2:
+                     posted["reason"] = "Missing forward evidence or stale window."
+@@ -329,6 +336,8 @@
+     publisher.add_argument("--url", help="Controller base URL in the root network namespace.")
+     publisher.add_argument("--full-windows", action="store_true",
+                            help="Publish only observations with a complete five-second forward-loss interval.")
++    publisher.add_argument("--after-calibration", action="store_true",
++                           help="Start policy reports at the sender's timed-start marker. All windows remain logged.")
+     args = parser.parse_args()
+     if hasattr(args, "duration") and (not math.isfinite(args.duration) or args.duration < 1):
+         parser.error("--duration must be finite and at least one second")

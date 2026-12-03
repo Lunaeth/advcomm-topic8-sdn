@@ -1,0 +1,344 @@
+{
+  "runs": [
+    {
+      "run": "/home/mininet/topic8-pacing-trials/iperf318-flRHjNkm/m3-timed-reports-xqla5xpj/delay-B2/run-01",
+      "scenario": "delay",
+      "mode": "B2",
+      "verdict": "CHECK",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "interactive_on_P1_before_injection": true,
+        "observed_P4_within_5_s": false,
+        "P4_forwarded_interactive_packets": false,
+        "bulk_and_sensor_remained_on_P2_P3": false,
+        "no_recovery_oscillation": true,
+        "degraded_and_recovery_rtt": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "first_observed_P4_after_injection_s": null,
+      "interactive_P4_packets_38_to_59_s": 0,
+      "observed_recovery_changes": 0
+    },
+    {
+      "run": "/home/mininet/topic8-pacing-trials/iperf318-flRHjNkm/m3-timed-reports-xqla5xpj/delay-B2/run-02",
+      "scenario": "delay",
+      "mode": "B2",
+      "verdict": "CHECK",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "interactive_on_P1_before_injection": false,
+        "observed_P4_within_5_s": false,
+        "P4_forwarded_interactive_packets": false,
+        "bulk_and_sensor_remained_on_P2_P3": false,
+        "no_recovery_oscillation": true,
+        "degraded_and_recovery_rtt": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "first_observed_P4_after_injection_s": null,
+      "interactive_P4_packets_38_to_59_s": 0,
+      "observed_recovery_changes": 0
+    },
+    {
+      "run": "/home/mininet/topic8-pacing-trials/iperf318-flRHjNkm/m3-timed-reports-xqla5xpj/delay-B2/run-03",
+      "scenario": "delay",
+      "mode": "B2",
+      "verdict": "CHECK",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": false,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "interactive_on_P1_before_injection": true,
+        "observed_P4_within_5_s": true,
+        "P4_forwarded_interactive_packets": false,
+        "bulk_and_sensor_remained_on_P2_P3": false,
+        "no_recovery_oscillation": true,
+        "degraded_and_recovery_rtt": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "first_observed_P4_after_injection_s": 3.679864716999873,
+      "interactive_P4_packets_38_to_59_s": -5465,
+      "observed_recovery_changes": 0
+    }
+  ],
+  "uncollected": []
+}

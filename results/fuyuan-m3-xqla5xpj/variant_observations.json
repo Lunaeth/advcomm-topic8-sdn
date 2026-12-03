@@ -1,0 +1,54 @@
+{
+  "bandwidth": {
+    "class_id": "bulk",
+    "link": "s1-s3",
+    "confirmed_before": "P2",
+    "first_observed_away": "P4",
+    "seconds_after_readback": 1.754,
+    "injected": {
+      "link": "s1-s3",
+      "direction": "both",
+      "bw_mbps": 10.0,
+      "delay_ms": 12.0,
+      "loss_pct": 0.0,
+      "mono_ts": 15367.786672123,
+      "wall_time": "2026-12-03T02:12:29.513-05:00"
+    },
+    "restored": {
+      "link": "s1-s3",
+      "direction": "both",
+      "bw_mbps": 60.0,
+      "delay_ms": 12.0,
+      "loss_pct": 0.0,
+      "mono_ts": 15397.901647397,
+      "wall_time": "2026-12-03T02:12:59.628-05:00"
+    },
+    "recorded_verdict": "PASS"
+  },
+  "loss": {
+    "class_id": "sensor",
+    "link": "s1-s4",
+    "confirmed_before": "P3",
+    "first_observed_away": "P4",
+    "seconds_after_readback": 3.766,
+    "injected": {
+      "link": "s1-s4",
+      "direction": "both",
+      "bw_mbps": 15.0,
+      "delay_ms": 3.0,
+      "loss_pct": 5.0,
+      "mono_ts": 15478.530155091,
+      "wall_time": "2026-12-03T02:14:20.256-05:00"
+    },
+    "restored": {
+      "link": "s1-s4",
+      "direction": "both",
+      "bw_mbps": 15.0,
+      "delay_ms": 3.0,
+      "loss_pct": 0.0,
+      "mono_ts": 15508.544461319,
+      "wall_time": "2026-12-03T02:14:50.271-05:00"
+    },
+    "recorded_verdict": "PASS"
+  }
+}

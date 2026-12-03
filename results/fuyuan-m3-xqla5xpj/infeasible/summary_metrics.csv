@@ -1,0 +1,7 @@
+scenario,mode,window,class_id,runs,goodput_mbps_n,goodput_mbps_mean,goodput_mbps_sd,loss_pct_n,loss_pct_mean,loss_pct_sd,p50_rtt_ms_n,p50_rtt_ms_mean,p50_rtt_ms_sd,p95_rtt_ms_n,p95_rtt_ms_mean,p95_rtt_ms_sd
+infeasible,B2,baseline,bulk,1,1,24.933573792475038,,1,0.0,,1,52.607371,,1,59.389659,
+infeasible,B2,baseline,interactive,1,1,0.9737777777777777,,1,1.016260162601626,,1,11.434817,,1,13.820845,
+infeasible,B2,baseline,sensor,1,1,0.19988888888888887,,1,0.0,,1,15.536991,,1,17.726852,
+infeasible,B2,override,bulk,1,1,24.985010071097516,,1,0.0,,1,53.735303,,1,61.029817,
+infeasible,B2,override,interactive,1,1,0.9702068965517242,,1,1.0063335679099226,,1,12.312455,,1,15.135088,
+infeasible,B2,override,sensor,1,1,0.1997241379310345,,1,0.0,,1,16.262206,,1,18.909417,

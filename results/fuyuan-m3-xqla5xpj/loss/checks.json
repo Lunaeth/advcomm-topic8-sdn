@@ -1,0 +1,110 @@
+{
+  "runs": [
+    {
+      "run": "/home/mininet/topic8-pacing-trials/iperf318-flRHjNkm/m3-variants-YPDcMCAB/loss",
+      "scenario": "loss",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "affected_traffic_moved": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      }
+    }
+  ],
+  "uncollected": []
+}

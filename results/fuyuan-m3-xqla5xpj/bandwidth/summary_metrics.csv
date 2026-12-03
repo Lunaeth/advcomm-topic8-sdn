@@ -1,0 +1,13 @@
+scenario,mode,window,class_id,runs,goodput_mbps_n,goodput_mbps_mean,goodput_mbps_sd,loss_pct_n,loss_pct_mean,loss_pct_sd,p50_rtt_ms_n,p50_rtt_ms_mean,p50_rtt_ms_sd,p95_rtt_ms_n,p95_rtt_ms_mean,p95_rtt_ms_sd
+bandwidth,B2,baseline,bulk,1,1,24.942570785896606,,1,0.0,,1,52.86148,,1,59.710279,
+bandwidth,B2,baseline,interactive,1,1,0.977,,1,0.8016235413495687,,1,12.168846,,1,24.863105,
+bandwidth,B2,baseline,sensor,1,1,0.1999,,1,0.0,,1,15.484828,,1,17.972189,
+bandwidth,B2,degraded_link,bulk,1,1,24.99271965613556,,1,0.0,,1,30.085446,,1,41.169696,
+bandwidth,B2,degraded_link,interactive,1,1,0.98,,1,0.3972286374133949,,1,15.412516,,1,18.455037,
+bandwidth,B2,degraded_link,sensor,1,1,0.19963636363636364,,1,0.0,,1,18.779935,,1,53.939006,
+bandwidth,B2,recovery,bulk,1,1,24.97046668647977,,1,0.0,,1,30.03635,,1,41.465066,
+bandwidth,B2,recovery,interactive,1,1,0.9832,,1,0.0,,1,16.302618,,1,18.899787,
+bandwidth,B2,recovery,sensor,1,1,0.19988,,1,0.0,,1,52.328944,,1,54.841533,
+bandwidth,B2,transition,bulk,1,1,25.200236569478257,,1,0.0,,1,32.854599,,1,58.740126,
+bandwidth,B2,transition,interactive,1,1,0.97575,,1,0.7639419404125286,,1,13.034113,,1,38.89041,
+bandwidth,B2,transition,sensor,1,1,0.1995,,1,0.0,,1,16.475816,,1,19.230619,

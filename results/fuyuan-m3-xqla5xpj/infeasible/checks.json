@@ -1,0 +1,69 @@
+{
+  "runs": [
+    {
+      "run": "/home/mininet/topic8-pacing-trials/iperf318-flRHjNkm/m3-timed-reports-xqla5xpj/infeasible-B2",
+      "scenario": "infeasible",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "recorded_5_ms_override": true,
+        "explicit_interactive_degraded": true,
+        "other_applications_still_deliver": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "override",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "override",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "override",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      }
+    }
+  ],
+  "uncollected": []
+}
