@@ -436,6 +436,32 @@ class RoutingPolicyEngineTest(unittest.TestCase):
         mock_ctrl._pending_paths.clear()
         self.assertFalse(bridge.is_switch_in_flight("interactive"))
 
+    def test_single_violation_does_not_preempt_spare_path_p4(self) -> None:
+        """An unconfirmed 1st violation on bulk must not occupy P4 ahead of interactive."""
+        engine, _ = self._make_engine(mode="B2")
+        self._feed_baseline_probes(engine)
+        engine.evaluate_and_apply(trigger="periodic")
+
+        # Tick 1: interactive gets its 1st RTT violation on P1 (held by 2-strike hysteresis).
+        self.clock.advance(1.0)
+        self._feed_baseline_probes(engine, overrides={"P1": {"p95_rtt_ms": 50.0}})
+        r1 = engine.evaluate_and_apply(trigger="periodic")
+        self.assertEqual(r1["classes"]["interactive"]["branch_id"], "P1")
+
+        # Tick 2: interactive hits 2nd consecutive violation while bulk has only a 1st transient spike.
+        # Bulk must stay in the joint plan on P2 so interactive cleanly moves onto spare path P4.
+        self.clock.advance(1.0)
+        self._feed_baseline_probes(
+            engine,
+            overrides={"P1": {"p95_rtt_ms": 50.0}, "P2": {"p95_rtt_ms": 135.0}},
+        )
+        r2 = engine.evaluate_and_apply(trigger="periodic")
+        self.assertEqual(r2["classes"]["interactive"]["branch_id"], "P4")
+        self.assertEqual(r2["classes"]["bulk"]["branch_id"], "P2")
+        self.assertEqual(r2["classes"]["bulk"]["switch_count"], 0)
+        self.assertEqual(r2["classes"]["sensor"]["branch_id"], "P3")
+        self.assertEqual(r2["classes"]["sensor"]["switch_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

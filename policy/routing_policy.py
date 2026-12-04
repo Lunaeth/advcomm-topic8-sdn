@@ -795,11 +795,29 @@ class RoutingPolicyEngine:
             cid: self._class_state[cid]["path"] for cid in self._class_order
         }
 
+        # Keep the current route in the joint plan until its quality violation is confirmed.
+        # Moving a healthy class one check too early can occupy the only spare path.
+        planning_paths = feasible_map.copy()
+        if self.mode == "B2":
+            for cid, path in current_routes.items():
+                if path is None or path not in path_metrics or path in feasible_map[cid]:
+                    continue
+                state = self._class_state[cid]
+                metrics = path_metrics[path]
+                if (
+                    state["status"] == "ACTIVE"
+                    and cid != bypass_hysteresis_class
+                    and metrics["up"]
+                    and metrics["admission_bw_mbps"] >= self._classes[cid]["demand_mbps"]
+                    and state["consecutive_violations"] + 1 < self.consecutive_violations_to_move
+                ):
+                    planning_paths[cid] = [*feasible_map[cid], path]
+
         # Rank all distinct assignments using the frozen 4-tier lexicographical order.
-        best_assignment, feasible_assigned = self._rank_distinct_assignments(
+        best_assignment, _ = self._rank_distinct_assignments(
             discovered_paths=discovered_paths,
             path_metrics=path_metrics,
-            feasible_map=feasible_map,
+            feasible_map=planning_paths,
             current_routes=current_routes,
         )
 
@@ -808,7 +826,8 @@ class RoutingPolicyEngine:
             self._apply_class_decision(
                 class_id=cid,
                 target_path=best_assignment[cid],
-                target_is_feasible=(cid in feasible_assigned),
+                # Use actual measurements when counting violations and reporting status.
+                target_is_feasible=(best_assignment[cid] in feasible_map[cid]),
                 path_metrics=path_metrics,
                 reasons_map=reasons_map[cid],
                 now=now,
@@ -1509,7 +1528,8 @@ class RoutingPolicyEngine:
         if not summary:
             # Combined constraints failed (no single path satisfies all three simultaneously).
             for path, unmet in sorted(reasons_map.items()):
-                summary.append(f"{self._label_for_path(path)}: {', '.join(unmet)}")
+                detail = ", ".join(unmet) if unmet else "occupied by another class"
+                summary.append(f"{self._label_for_path(path)}: {detail}")
         return summary
 
     def _append_decision_log(

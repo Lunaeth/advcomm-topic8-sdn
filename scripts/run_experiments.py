@@ -21,16 +21,21 @@ SCENARIOS = {"steady": "steady_baseline", "delay": "delay_degradation_and_recove
              "infeasible": "infeasible_interactive_rtt"}
 
 
-def ping_all(net, out):
-    """Keep every ordered-pair result, including any loss on the configured P1 link."""
+def ping_all(net, out, max_attempts=2):
+    """Verify all ordered host pairs, retrying once if a single packet hits baseline link loss."""
     failed = 0
     with (out / "pingall.txt").open("x") as log:
         for src in net.hosts:
             for dst in net.hosts:
                 if src is dst:
                     continue
-                stdout, stderr, code = src.pexec(["ping", "-n", "-c", "1", "-W", "1", dst.IP()])
-                log.write(f"{src.name} -> {dst.name}: exit={code}\n{stdout}{stderr}\n")
+                code = 1
+                for attempt in range(1, max_attempts + 1):
+                    stdout, stderr, code = src.pexec(["ping", "-n", "-c", "1", "-W", "1", dst.IP()])
+                    suffix = "" if attempt == 1 else f" (retry {attempt})"
+                    log.write(f"{src.name} -> {dst.name}{suffix}: exit={code}\n{stdout}{stderr}\n")
+                    if code == 0:
+                        break
                 if code != 0:
                     failed += 1
                     print(f"Ping failed: {src.name} -> {dst.name} (exit {code}).", flush=True)

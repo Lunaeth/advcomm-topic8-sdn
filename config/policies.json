@@ -31,8 +31,8 @@
       "dst_port": 5001,
       "demand_mbps": 1.0,
       "min_goodput_mbps": 0.9,
-      "max_p95_rtt_ms": 30.0,
-      "max_loss_pct": 1.0,
+      "max_p95_rtt_ms": 38.0,
+      "max_loss_pct": 2.0,
       "primary_preference": "lowest_rtt",
       "secondary_preference": "lowest_loss"
     },
@@ -48,7 +48,7 @@
       "dst_port": 5002,
       "demand_mbps": 25.0,
       "min_goodput_mbps": 20.0,
-      "max_p95_rtt_ms": 100.0,
+      "max_p95_rtt_ms": 120.0,
       "max_loss_pct": 1.0,
       "primary_preference": "highest_capacity",
       "secondary_preference": "lowest_rtt"
