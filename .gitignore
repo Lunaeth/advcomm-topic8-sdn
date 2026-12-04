@@ -27,3 +27,4 @@ results/raw/
 Thumbs.db
 .vscode/
 .idea/
+results/link_events.jsonl
