@@ -1,0 +1,29 @@
+{
+  "state": "collected",
+  "scenario": "bandwidth",
+  "repetition": 1,
+  "mode": "B2",
+  "duration_s": 90,
+  "pingall": {
+    "sent": 30,
+    "failed": 0
+  },
+  "probe_lead_s": 11.004530570000497,
+  "timed_probe_lead_s": 3.0004007640000054,
+  "probe_calibration_s": 8.004129806000492,
+  "start_mono_s": 15337.506270266,
+  "client_launch_span_s": 0.010005031001128373,
+  "workload_starts_s": {
+    "interactive": 15337.644669763,
+    "bulk": 15337.8746841615,
+    "sensor": 15337.640291947
+  },
+  "measured_start_spread_s": 0.23439221449916658,
+  "bulk_alignment_uncertainty_ms": 0.027145500098413322,
+  "bulk_sender_start_bounds_s": [
+    15337.848939019,
+    15337.900429304
+  ],
+  "bulk_sender_clock_source": "iperf3 stream creation and test start",
+  "max_start_spread_s": 0.26013735699962126
+}

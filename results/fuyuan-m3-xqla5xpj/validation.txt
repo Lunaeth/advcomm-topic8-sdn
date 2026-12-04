@@ -1,0 +1,4 @@
+RESULT infeasible infeasible-B2 PASS | all checks passed | interactive DEGRADED with RTT reason: True | bulk and sensor delivered data: True
+RESULT delay run-01 CHECK | observed_P4_within_5_s, P4_forwarded_interactive_packets, bulk_and_sensor_remained_on_P2_P3 | P4 after injection: not observed | s5 interactive packet delta: 0
+RESULT delay run-02 CHECK | interactive_on_P1_before_injection, observed_P4_within_5_s, P4_forwarded_interactive_packets, bulk_and_sensor_remained_on_P2_P3 | P4 after injection: not observed | s5 interactive packet delta: 0
+RESULT delay run-03 CHECK | ping_all_30, P4_forwarded_interactive_packets, bulk_and_sensor_remained_on_P2_P3 | P4 after injection: 3.680 s | s5 interactive packet delta: -5465

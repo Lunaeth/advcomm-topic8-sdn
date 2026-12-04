@@ -1,0 +1,75 @@
+{
+  "baseline_run": "/home/mininet/advcomm-topic8-sdn/results/raw/delay-B2-20261203-011519-429428",
+  "baseline_team": {
+    "revisions": {
+      "asma-topology": "35d2ffce1d24e30b5f5c8dfc0acbc61a3ae5028f",
+      "qingyuan-controller": "959cc101eda306eec23e452fa300a4f135fc407d",
+      "andrew-policy": "da19c678529ee565d2d51038d21b2d983c731b8c"
+    },
+    "sha256": {
+      "config/policies.json": "460fe3d65b41a9f45fb50b41f1c285025afa874280cdd070d9abb483c03f1422",
+      "config/scenarios.json": "949c8b47aece262f4454f66a0be4cf307b7f96e1f79afeb29856d0f3937d1540",
+      "controller/controller.py": "6bc45b4ec51dbc7e1c80d4d433202e98ae2833b1984070910b08e9e4c1dc1c57",
+      "controller/flow_manager.py": "7ee2fa328de242f3336274e3556d2d37c6ac8e8468920ea9d09b6b4cf8894267",
+      "controller/path_migration.py": "b5abcc025c53b46154f57c302c5d0627edfd22c0dfaeef9657f96c0cbb880d5f",
+      "controller/topology_state.py": "3421b6b9d1b43316be7b58e84b8d9db0bcb1624ec7a424aa5830412b157c1427",
+      "policy/__init__.py": "7a89e93a86a9694da066ca090ccf7c15acc17775c0e09ef387bb4bd593293bba",
+      "policy/policy_api.py": "594d7f2a594d331be98c25f9c92bed8e2743c64c57e2badf288b43caf91c5f50",
+      "policy/policy_client.py": "32fd5cb4507b77524f9474ac0c0693db7a2ad8301ac57afe1c3f4150009895d9",
+      "policy/routing_policy.py": "77a9000b454537930d2d9ac9c5047940fcdcbe0cb3bcaa6754a526585f7cd4dc",
+      "topology/link_control.py": "5f0e84733bb5d7f33f17e6ef745a908ca4bfb8b35ce00db2fcbec590db62a4f2",
+      "topology/topology.py": "3c030b9ba61834b244f0d5363386a6f6a0b3e85ecb1c645c682f430b852f19a7"
+    }
+  },
+  "candidate_team_sha256": {
+    "config/policies.json": "460fe3d65b41a9f45fb50b41f1c285025afa874280cdd070d9abb483c03f1422",
+    "config/scenarios.json": "949c8b47aece262f4454f66a0be4cf307b7f96e1f79afeb29856d0f3937d1540",
+    "controller/controller.py": "6bc45b4ec51dbc7e1c80d4d433202e98ae2833b1984070910b08e9e4c1dc1c57",
+    "controller/flow_manager.py": "7ee2fa328de242f3336274e3556d2d37c6ac8e8468920ea9d09b6b4cf8894267",
+    "controller/path_migration.py": "b5abcc025c53b46154f57c302c5d0627edfd22c0dfaeef9657f96c0cbb880d5f",
+    "controller/topology_state.py": "3421b6b9d1b43316be7b58e84b8d9db0bcb1624ec7a424aa5830412b157c1427",
+    "policy/__init__.py": "7a89e93a86a9694da066ca090ccf7c15acc17775c0e09ef387bb4bd593293bba",
+    "policy/policy_api.py": "594d7f2a594d331be98c25f9c92bed8e2743c64c57e2badf288b43caf91c5f50",
+    "policy/policy_client.py": "32fd5cb4507b77524f9474ac0c0693db7a2ad8301ac57afe1c3f4150009895d9",
+    "policy/routing_policy.py": "b18c3497040c00e2586b288163392de38349995f8d70e1824481b7926be2fa08",
+    "topology/link_control.py": "5f0e84733bb5d7f33f17e6ef745a908ca4bfb8b35ce00db2fcbec590db62a4f2",
+    "topology/topology.py": "3c030b9ba61834b244f0d5363386a6f6a0b3e85ecb1c645c682f430b852f19a7"
+  },
+  "workload_and_harness_sha256": {
+    "scripts/analyze.py": "97d0260f0f97cb99c965fc2192cb4063a9de3cc3a411d70280cfd5dd3a2f47a6",
+    "scripts/check_m1_rtt.py": "2c7919e857842fdf29c831527864aeee4a027215c5df7b0ab876f350f10359a2",
+    "scripts/check_m2_bulk.py": "9b6ab3b43dc6f54d88a651d3f4326f30c7849b2947c28aa18890624ee8799cf1",
+    "scripts/check_m2_probes.py": "12dc701cb4c4d79629a36d0efd0edd2acc129be9cb20c4f10ffe574df107da9b",
+    "scripts/check_m2_sensor.py": "c399f6881c2353685433fb7639d4212ff06662b8f0112de40f775b98c1c83dcf",
+    "scripts/experiment_checks.py": "ed71ab8961cb5eb221f6c608db8cbadc3bde77f140bab7250eb0bdc7632f6979",
+    "scripts/experiment_controller.py": "b542dbb74b8609da7a28fc576ca36ada0c9c9fbaf9e7d1e61fd4d582e8b84e1a",
+    "scripts/experiment_network.py": "285e2cc19f545b18dfcc86d271830c6c9a0c792865d32eea0fa06a91afa9eec2",
+    "scripts/run_experiments.py": "753efe54f6a4f0a02c582cb4b1d3f13b770287d3f6eb2430acf49107e3d7329c",
+    "workloads/bulk_iperf.py": "fad73d291c91870cb5f69c4d5550216fbb25f1b3caa3be6803e51c2e04d0ab98",
+    "workloads/interactive_udp.py": "998fa66a62e8bda865d4010dd572f26a38081c2de6301d110a83de955d2f1ea1",
+    "workloads/iperf_clock.py": "99d73dac8e69cb1e65220ad165239d1adf198ec55079176bec5565d42d4e692e",
+    "workloads/probes.py": "579f7d864f245f4dbfaf1deb286c0424ab7af9ef3bfc09c98ccca0821bb309f9",
+    "workloads/sensor_udp.py": "a329e74486b9ee55ebe77d9ee1287e47ecfd7b41e10520484a661f8168f7067f"
+  },
+  "prior_trial": "/home/mininet/topic8-pacing-trials/iperf318-flRHjNkm/m3-delay-policy-ch8oqq3q",
+  "prior_workload_and_harness_sha256": {
+    "scripts/analyze.py": "97d0260f0f97cb99c965fc2192cb4063a9de3cc3a411d70280cfd5dd3a2f47a6",
+    "scripts/check_m1_rtt.py": "2c7919e857842fdf29c831527864aeee4a027215c5df7b0ab876f350f10359a2",
+    "scripts/check_m2_bulk.py": "9b6ab3b43dc6f54d88a651d3f4326f30c7849b2947c28aa18890624ee8799cf1",
+    "scripts/check_m2_probes.py": "12dc701cb4c4d79629a36d0efd0edd2acc129be9cb20c4f10ffe574df107da9b",
+    "scripts/check_m2_sensor.py": "c399f6881c2353685433fb7639d4212ff06662b8f0112de40f775b98c1c83dcf",
+    "scripts/experiment_checks.py": "ed71ab8961cb5eb221f6c608db8cbadc3bde77f140bab7250eb0bdc7632f6979",
+    "scripts/experiment_controller.py": "b542dbb74b8609da7a28fc576ca36ada0c9c9fbaf9e7d1e61fd4d582e8b84e1a",
+    "scripts/experiment_network.py": "285e2cc19f545b18dfcc86d271830c6c9a0c792865d32eea0fa06a91afa9eec2",
+    "scripts/run_experiments.py": "e5c68eb2923384e0f87974795ea31065573d596f98a7273d4c49de6bd138feb1",
+    "workloads/bulk_iperf.py": "fad73d291c91870cb5f69c4d5550216fbb25f1b3caa3be6803e51c2e04d0ab98",
+    "workloads/interactive_udp.py": "998fa66a62e8bda865d4010dd572f26a38081c2de6301d110a83de955d2f1ea1",
+    "workloads/iperf_clock.py": "99d73dac8e69cb1e65220ad165239d1adf198ec55079176bec5565d42d4e692e",
+    "workloads/probes.py": "5c02cc1cd0079b63b310ced1cf23e6d8405d04c6612359a6ae7ada5ed0f36476",
+    "workloads/sensor_udp.py": "a329e74486b9ee55ebe77d9ee1287e47ecfd7b41e10520484a661f8168f7067f"
+  },
+  "planned_repetitions": {
+    "infeasible": 1,
+    "delay": 3
+  }
+}
