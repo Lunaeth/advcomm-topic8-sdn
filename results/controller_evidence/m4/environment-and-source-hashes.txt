@@ -1,0 +1,86 @@
+2026-12-04T14:14:14+00:00
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+6.8.0-151-generic
+2
+Python 3.12.3
+/tmp/qingyuan-m4-20261204/venv/lib/python3.12/site-packages/dns/dnssecalgs/dsa.py:14: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPublicKey
+/tmp/qingyuan-m4-20261204/venv/lib/python3.12/site-packages/dns/dnssecalgs/dsa.py:15: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPublicKey
+/tmp/qingyuan-m4-20261204/venv/lib/python3.12/site-packages/dns/dnssecalgs/dsa.py:77: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPrivateKey
+/tmp/qingyuan-m4-20261204/venv/lib/python3.12/site-packages/dns/dnssecalgs/dsa.py:78: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPrivateKey
+/tmp/qingyuan-m4-20261204/venv/lib/python3.12/site-packages/dns/dnssecalgs/dsa.py:14: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPublicKey
+/tmp/qingyuan-m4-20261204/venv/lib/python3.12/site-packages/dns/dnssecalgs/dsa.py:15: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPublicKey
+/tmp/qingyuan-m4-20261204/venv/lib/python3.12/site-packages/dns/dnssecalgs/dsa.py:77: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPrivateKey
+/tmp/qingyuan-m4-20261204/venv/lib/python3.12/site-packages/dns/dnssecalgs/dsa.py:78: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPrivateKey
+/tmp/qingyuan-m4-20261204/venv/lib/python3.12/site-packages/os_ken/lib/hub.py:160: EventletDeprecationWarning:
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet
+osken-manager 3.1.0
+2.3.0
+ovs-ofctl (Open vSwitch) 3.3.9
+OpenFlow versions 0x1:0x6
+iperf 3.18 (cJSON 1.7.15)
+Linux acn-dec4 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64
+Optional features available: CPU affinity setting, IPv6 flow label, TCP congestion algorithm setting, sendfile / zerocopy, socket pacing, bind to device, support IPv4 don't fragment, POSIX threads
+c22a4dbab33b3100ce42646aa55d7ad5c79048e68cda09631f9df1b0647807db  /tmp/qingyuan-m4-20261204/share/merged.tar
+fc1215ecdab55339b469956b060fb0118f094f7bb647ea7b292f54e687b55e89  /tmp/qingyuan-m4-20261204/share/observer.py
+71258aaecc96eceb8bc0d777bb99a1e4342fffad82239a29b22cc6539c471a54  config/policies.json
+949c8b47aece262f4454f66a0be4cf307b7f96e1f79afeb29856d0f3937d1540  config/scenarios.json
+6bc45b4ec51dbc7e1c80d4d433202e98ae2833b1984070910b08e9e4c1dc1c57  controller/controller.py
+7ee2fa328de242f3336274e3556d2d37c6ac8e8468920ea9d09b6b4cf8894267  controller/flow_manager.py
+b5abcc025c53b46154f57c302c5d0627edfd22c0dfaeef9657f96c0cbb880d5f  controller/path_migration.py
+3421b6b9d1b43316be7b58e84b8d9db0bcb1624ec7a424aa5830412b157c1427  controller/topology_state.py
+7a89e93a86a9694da066ca090ccf7c15acc17775c0e09ef387bb4bd593293bba  policy/__init__.py
+594d7f2a594d331be98c25f9c92bed8e2743c64c57e2badf288b43caf91c5f50  policy/policy_api.py
+32fd5cb4507b77524f9474ac0c0693db7a2ad8301ac57afe1c3f4150009895d9  policy/policy_client.py
+f44d46da1de65a34027cfad265b8712debb17ffb529056b87c08a4e7b8398f52  policy/routing_policy.py
+97d0260f0f97cb99c965fc2192cb4063a9de3cc3a411d70280cfd5dd3a2f47a6  scripts/analyze.py
+f9964034199c202bb936b5c8e0056ec62e0ffd156c250b3b7c1984083f125587  scripts/check_m1_controller.py
+2c7919e857842fdf29c831527864aeee4a027215c5df7b0ab876f350f10359a2  scripts/check_m1_rtt.py
+9b6ab3b43dc6f54d88a651d3f4326f30c7849b2947c28aa18890624ee8799cf1  scripts/check_m2_bulk.py
+e5987150c0096b83dfaa604874086dca1285e9af58d4f9d55cec7cc75cc6d1d9  scripts/check_m2_controller.py
+12dc701cb4c4d79629a36d0efd0edd2acc129be9cb20c4f10ffe574df107da9b  scripts/check_m2_probes.py
+c399f6881c2353685433fb7639d4212ff06662b8f0112de40f775b98c1c83dcf  scripts/check_m2_sensor.py
+e4e836da475c348906d370b1893c705a9934c1da5a5c17ecbecadfcea3e00bcd  scripts/check_m3_controller.py
+ed71ab8961cb5eb221f6c608db8cbadc3bde77f140bab7250eb0bdc7632f6979  scripts/experiment_checks.py
+b542dbb74b8609da7a28fc576ca36ada0c9c9fbaf9e7d1e61fd4d582e8b84e1a  scripts/experiment_controller.py
+285e2cc19f545b18dfcc86d271830c6c9a0c792865d32eea0fa06a91afa9eec2  scripts/experiment_network.py
+7d5c22c44f90f8c7e9dc65434bdca8eddb34c87c8a24bedfcc283e2c30b01a56  scripts/m3_fixture_controller.py
+276ab390193ebba5ad29272a143ca5dc5faab9d525708f59c229fc0991af8372  scripts/run_experiments.py
+dcf26deb6b3cec7be223bce1923e778cae650f30b1f9c8fcb78b2140785bfb3a  tests/__init__.py
+23c2fd9b06f409a2be6307d2e772c2407b20a6a2dfcb7557e41e105325e8b0cd  tests/test_path_migration.py
+bceea00d9b852544f45542f1d3e11e30742391f919a4ea2d2898c0ce3ecd0380  tests/test_policy_api.py
+42f6f152bf665351ddca99875c9368cdd57a8808f60a975f7c3b80623cd9bd0c  tests/test_routing_policy.py
+5c755a8e615561d186c1bf84e972ec5de1132220645458308c82f13567b416e9  tests/test_topology_state.py
+5f0e84733bb5d7f33f17e6ef745a908ca4bfb8b35ce00db2fcbec590db62a4f2  topology/link_control.py
+3c030b9ba61834b244f0d5363386a6f6a0b3e85ecb1c645c682f430b852f19a7  topology/topology.py
+fad73d291c91870cb5f69c4d5550216fbb25f1b3caa3be6803e51c2e04d0ab98  workloads/bulk_iperf.py
+998fa66a62e8bda865d4010dd572f26a38081c2de6301d110a83de955d2f1ea1  workloads/interactive_udp.py
+99d73dac8e69cb1e65220ad165239d1adf198ec55079176bec5565d42d4e692e  workloads/iperf_clock.py
+579f7d864f245f4dbfaf1deb286c0424ab7af9ef3bfc09c98ccca0821bb309f9  workloads/probes.py
+a329e74486b9ee55ebe77d9ee1287e47ecfd7b41e10520484a661f8168f7067f  workloads/sensor_udp.py

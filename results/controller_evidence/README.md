@@ -1,5 +1,7 @@
 # Qingyuan's controller handoff
 
+For the December 4 integrated controller measurements, start with the [M4 evidence](m4/README.md). The sections below document the independent November 29 forwarding tests and their original inputs.
+
 The six-switch controller discovers core ports with LLDP, answers ARP on the requesting host's access port, requests port statistics at a target interval of one second, and installs symmetric rules for the three application classes and four pinned probes.
 
 | Traffic | Forward match | Return match | Cookie | Branch in the fixed test |
@@ -16,11 +18,11 @@ Rules also match the ingress port, IPv4 endpoints, and transport protocol. Leavi
 - The normal controller starts in the mode in `config/policies.json`. In B2 it installs diagnostic ICMP and pinned probe rules immediately. Application routes start when the policy supplies a decision. In B1 it accepts the first selection per class and keeps it. B0 uses a common P1 path.
 - Inside the OS-Ken process, the policy adapter can call `controller.topology.snapshot()` to read connected switches, reciprocal core links, configured host attachments and sampled port counters. Each counter row has its own monotonic timestamp. The link's `bw_mbps` is the baseline configured capacity. Live capacity changes require Asma's verified link event. Fuyuan's probe summaries supply p95 RTT and forward loss.
 - The controller currently accepts a preselected path through `controller.queue_class_path(class_id, branch)`, for example `("interactive", "P4")`. It serializes switch updates, retaining the latest pending decision for each class. The call queues work. Read `controller.flows.migration_status()` for the latest transaction and `controller.assignments` for the current published mapping. The `complete` event reports the confirmed branch after cleanup. A failed change records its reason and the confirmed restored branch, if available. The controller logs monotonic timestamps for install requests and barrier confirmations.
-- Andrew and Qingyuan should confirm the policy adapter's input and completion reporting. Andrew owns the REST routes and feasibility/ranking logic. Fuyuan owns the probe measurement windows and application workloads. The remaining team tests use the shared Ubuntu image, three real workloads, verified link changes, and the agreed 70 s and 90 s scenarios.
+- The merged experiment entry point now connects these components through `scripts/experiment_controller.py`. See the [integrated run command](../../README.md#run-the-integrated-delay-experiment). Andrew owns the policy, Fuyuan owns the probes and workloads, and Asma owns the topology and link changes.
 
 ## Reproduce the independent checks
 
-Use a Linux VM with Mininet, OVS and the project Python environment active. Run from the repository root. Until the branches are integrated, make Asma's tested topology available in a second checkout.
+Use a Linux VM with Mininet, OVS and the project Python environment active. In the merged repository set `ACN_TEST_TOPOLOGY=topology/topology.py` in the checker terminal. To reproduce the exact November 29 topology revision in a second checkout, use the commands below.
 
 ```sh
 git fetch origin feat/asma-topology
@@ -28,7 +30,7 @@ git worktree add --detach ../asma-controller-test 35d2ffce1d24e30b5f5c8dfc0acbc6
 export ACN_TEST_TOPOLOGY=../asma-controller-test/topology/topology.py
 ```
 
-The companion ZIP includes that topology. From the extracted ZIP set `ACN_TEST_TOPOLOGY=topology/topology.py`. In a new terminal set the same variable and activate the same virtual environment before running a checker.
+Activate the same virtual environment in both terminals.
 
 **Fixed three-path forwarding.** Start the controller in terminal 1. The explicit override supplies the expected baseline assignment for this independent test. A normal team B1 run obtains its initial selection from Andrew's ranker.
 

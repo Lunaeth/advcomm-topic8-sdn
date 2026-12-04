@@ -4,7 +4,7 @@
 
 > **Course:** MITS 5200G Advanced Communication Networks (Fall 2026)  
 > **Repository:** `https://github.com/Lunaeth/advcomm-topic8-sdn`  
-> **Status:** Active Development (Stage 1 — Environment & Interface Freeze)
+> **Status:** Integrated controller, policy, topology and workloads
 
 ## 1. Project Overview
 
@@ -20,12 +20,14 @@ This project implements an application-aware Software-Defined Networking (SDN) s
   - `P4` (`s1 - s5 - s6`): 40 Mbps, 5 ms/link, 0% loss (~21 ms base RTT) — eligible backup path
 - **Three Concurrent Application Classes:**
 
-| Application Class | Endpoints | Protocol & Port | Target Service Objective |
+| Application Class | Endpoints | Protocol & Port | Original design target |
 |---|---|---|---|
 | **Interactive messages** | `h1 (10.0.0.1) <-> h4 (10.0.0.4)` | UDP `5001` | `p95 RTT <= 30 ms`, loss `<= 1%`, goodput `>= 0.9 Mbps` |
 | **Bulk data transfer** | `h2 (10.0.0.2) -> h5 (10.0.0.5)` | TCP `5002` (`iperf3`) | Receiver goodput `>= 20 Mbps`, RTT `<= 100 ms`, probe loss `<= 1%` |
 | **Sensor data** | `h3 (10.0.0.3) -> h6 (10.0.0.6)` | UDP `5003` | Forward loss `<= 0.2%`, `p95 RTT <= 60 ms`, goodput `>= 0.18 Mbps` |
 | **Branch probes** | `h1 <-> h4` (pinned to `P1–P4`) | UDP `6001–6004` | Continuous 2 s RTT & 5 s forward-loss monitoring |
+
+The integrated experiment uses the thresholds in [config/policies.json](config/policies.json). At the December 4 revision, Interactive allows 38 ms p95 RTT and 2% loss, and Bulk allows 120 ms RTT. The table above preserves the original design targets for comparison.
 
 ### Project Plan & Detailed Design Documents (`docs/`)
 
@@ -53,9 +55,10 @@ advcomm-topic8-sdn/
 │   ├── topology.py               # Asma: Deterministic 6-switch, 6-host, 14-link TCLink topology
 │   └── link_control.py           # Asma: Runtime tc bandwidth/delay/loss control + readback
 ├── controller/
-│   ├── controller.py             # Qingyuan: Main OS-Ken OpenFlow 1.3 controller & WSGI hook
-│   ├── topology_state.py         # Qingyuan: LLDP discovery, host map, and 1 s port-stats polling
-│   └── flow_manager.py           # Qingyuan: Proxy ARP, 5-tuple rules, cookies, and barrier updates
+│   ├── controller.py             # Qingyuan: OS-Ken event loop, proxy ARP and port-stat requests
+│   ├── topology_state.py         # Qingyuan: Reciprocal LLDP links, host map and port-counter deltas
+│   ├── flow_manager.py           # Qingyuan: Class and probe matches, cookies and per-hop rules
+│   └── path_migration.py         # Qingyuan: Barrier-ordered class changes and rollback
 ├── policy/
 │   ├── routing_policy.py         # Andrew: Feasibility filter, 24-assignment ranker, and hysteresis
 │   ├── policy_api.py             # Andrew: Northbound REST endpoints (/topology, /routes, /policies, /link-events)
@@ -116,37 +119,41 @@ pip install -r requirements.txt
 
 ---
 
-## 4. Running the System (Planned Entry Commands)
+## 4. Controller & OpenFlow Rules
 
-> *Commands below reflect our agreed module interfaces and will be verified step by step across Milestones M1–M3.*
+The application plane sets each class's service requirements. Andrew's policy engine reads probe windows and topology state, selects a branch, and queues the assignment with Qingyuan's OS-Ken controller. The controller resolves each hop to an ingress and egress port using reciprocal LLDP observations. The six Open vSwitch instances enforce the resulting OpenFlow 1.3 rules.
 
-1. **Terminal 1 — Start the OS-Ken Controller (OpenFlow 1.3 + LLDP discovery):**
-   ```bash
-   osken-manager --observe-links controller/controller.py
-   ```
-2. **Terminal 2 — Start the 6-Switch / 14-Link Mininet Topology:**
-   ```bash
-   sudo python3 topology/topology.py
-   ```
-3. **Terminal 3 — Inspect Routes, Trigger Runtime Link Changes, or Run Experiments:**
-   ```bash
-   # Check discovered topology and active route assignments
-   python3 policy/policy_client.py status
+### How switches distinguish applications
 
-   # Example Scenario 4 link change (instructor can choose any core link or metric)
-   sudo python3 topology/link_control.py --link s1-s2 --delay 20ms --direction both
+| Traffic | Forward service match | Return service match | Cookie | Priority |
+|---|---|---|---|---:|
+| Interactive, h1 ↔ h4 | UDP destination 5001 | UDP source 5001 | `0x31` | 300 |
+| Bulk, h2 ↔ h5 | TCP destination 5002 | TCP source 5002 | `0x32` | 300 |
+| Sensor, h3 ↔ h6 | UDP destination 5003 | UDP source 5003 | `0x33` | 300 |
+| Branch probes, h1 ↔ h4 | UDP destination 6001–6004 | UDP source 6001–6004 | `0x21`–`0x24` | 200 |
 
-   # Example Scenario 6 infeasible constraint check
-   python3 policy/policy_client.py set interactive --max-rtt 5
+Each rule also matches the local ingress port, IPv4 EtherType, source and destination IPs, and IP protocol. The client-side transport port is wildcarded so an ephemeral port change, including a separate iperf3 data connection, still matches. Probes stay on their individual branches while service traffic can move. For example, during a run, inspect Interactive and its packet counters with `sudo ovs-ofctl -O OpenFlow13 dump-flows s5 'cookie=0x31/-1'`.
 
-   # Automated experiment runner and analysis
-   sudo python3 scripts/run_experiments.py --mode B2 --scenario all
-   python3 scripts/analyze.py
-   ```
-4. **Cleanup After Every Run:**
-   ```bash
-   sudo mn -c
-   ```
+### How ARP and path changes work
+
+The controller answers an ARP request only when its sender IP, sender MAC and switch access port match a configured host. It supplies the target host's configured MAC and sends the reply back through the same access port. This keeps ARP broadcasts off the four parallel core paths.
+
+For a route change, the controller stages downstream rules in both directions and waits for a barrier reply from each affected switch. It then switches the two host-facing ingresses and waits for their barriers. Old rules drain for at least one second before strict cleanup by match, priority and cookie. The controller publishes the final assignment after the cleanup barriers. An ingress barrier records when forwarding was switched. Cleanup completion records when the old rules were removed.
+
+The [four editable controller slides](docs/slides/Qingyuan-ACN-Controller-Slides.pptx) cover the three planes, the classification rules, proxy ARP and the update sequence.
+
+### Run the integrated delay experiment
+
+From the repository root in the project VM, activate the project Python environment and start with the project's Mininet switches and controller stopped. The runner starts the policy adapter, topology, three workloads and four probes. It applies and restores the link delay and saves the switch tables. The analysis script reports which scenario checks passed.
+
+```bash
+source ~/sdn-venv/bin/activate
+trial=$(mktemp -d)
+sudo "$(command -v python3)" scripts/run_experiments.py --mode B2 --scenario delay --calibrate-probes --out "$trial/run"
+python3 scripts/analyze.py "$trial/run" --out "$trial/analysis"
+```
+
+While the experiment is running, use a second terminal in the repository to inspect the live routes with `python3 policy/policy_client.py status`. For a controller-only forwarding check, follow the [M1–M3 instructions](results/controller_evidence/README.md). The [M4 measurements](results/controller_evidence/m4/README.md) show how to reproduce the flow-table, port-counter and timing evidence.
 
 ---
 

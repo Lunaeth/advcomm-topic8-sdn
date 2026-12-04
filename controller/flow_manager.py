@@ -27,6 +27,7 @@ class Rule:
     service_port: int
 
     def match(self, parser):
+        """Bind a service to this hop while allowing the client to choose its source port."""
         fields = dict(in_port=self.in_port, eth_type=ether_types.ETH_TYPE_IP,
                       ipv4_src=self.src_ip, ipv4_dst=self.dst_ip, ip_proto=self.protocol)
         if self.port_field:

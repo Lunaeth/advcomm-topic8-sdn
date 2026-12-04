@@ -247,6 +247,7 @@ class MilestoneController(app_manager.OSKenApp):
 
     @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
     def proxy_arp(self, ev):
+        """Answer on the sender's configured access port so ARP stays off the core mesh."""
         msg = ev.msg
         dp = msg.datapath
         ingress = msg.match["in_port"]

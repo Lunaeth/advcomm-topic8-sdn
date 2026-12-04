@@ -1,0 +1,24 @@
+Explicit Ubuntu guest environment
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+iperf3	3.16-1build2
+mininet	2.3.0-1.1
+openvswitch-switch	3.3.9-0ubuntu0.24.04.1
+	libiperf.so.0 => local/lib/libiperf.so.0 (0x00007c809b86b000)
+db7106f3daf802d3d40ab2a8a497e908e95426994d9f0b33da6a74a6716f4268  local/bin/iperf3
+f630274375c410d899d9185d1a501f47f8b9479f74d526189131a8c31a16624f  local/lib/libiperf.so.0
+c0618175514331e766522500e20c94bfb293b4424eb27d7207fb427b88d20bab  share/iperf-3.18.tar.gz
+eventlet==0.41.4
+matplotlib==3.11.2
+numpy==2.5.5
+os-ken==3.1.0
+pyOpenSSL==26.5.1
+requests==2.31.0
+MemTotal:        1737600 kB
+2
+data use
+12M	data/run-01
+data/run-01
+data/run-01-console.txt
+data/run-01-exit.txt
+data/run-02
+data/run-02-console.txt

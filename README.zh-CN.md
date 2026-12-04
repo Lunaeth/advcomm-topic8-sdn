@@ -4,7 +4,7 @@
 
 > **课程：** MITS 5200G Advanced Communication Networks（2026 秋季学期）  
 > **仓库地址：** `https://github.com/Lunaeth/advcomm-topic8-sdn`  
-> **当前状态：** 开发中（阶段 1 —— 环境统一与接口冻结）
+> **当前状态：** 控制器、策略、拓扑和工作负载已合并
 
 ## 1. 项目简介
 
@@ -20,12 +20,14 @@
   - `P4`（`s1 - s5 - s6`）：40 Mbps，每跳 5 ms，0% 丢包（理论空载 RTT ~21 ms）—— 全能备用路径
 - **三类并发应用与分支探针：**
 
-| 流量类别 | 通信主机 | 协议与端口 | 目标服务指标 |
+| 流量类别 | 通信主机 | 协议与端口 | 原始设计目标 |
 |---|---|---|---|
 | **交互式消息（Interactive）** | `h1 (10.0.0.1) <-> h4 (10.0.0.4)` | UDP `5001` | `p95 RTT <= 30 ms`，丢包 `<= 1%`，吞吐 `>= 0.9 Mbps` |
 | **大流量传输（Bulk）** | `h2 (10.0.0.2) -> h5 (10.0.0.5)` | TCP `5002`（`iperf3`） | 接收端吞吐 `>= 20 Mbps`，RTT `<= 100 ms`，探针丢包 `<= 1%` |
 | **传感器数据（Sensor）** | `h3 (10.0.0.3) -> h6 (10.0.0.6)` | UDP `5003` | 前向丢包 `<= 0.2%`，`p95 RTT <= 60 ms`，吞吐 `>= 0.18 Mbps` |
 | **分支主动探针（Probes）** | `h1 <-> h4`（分别固定在 `P1–P4`） | UDP `6001–6004` | 持续监测 2 s 窗口 RTT 与 5 s 窗口前向丢包率 |
+
+12 月 4 日合并版的实验阈值见 [config/policies.json](config/policies.json)。Interactive 的 p95 RTT 上限为 38 ms，丢包率上限为 2%，Bulk 的 RTT 上限为 120 ms。上表保留原始设计目标，方便对照。
 
 ### 项目计划与详细设计文档（`docs/`）
 
@@ -53,9 +55,10 @@ advcomm-topic8-sdn/
 │   ├── topology.py               # Asma: Deterministic 6-switch, 6-host, 14-link TCLink topology
 │   └── link_control.py           # Asma: Runtime tc bandwidth/delay/loss control + readback
 ├── controller/
-│   ├── controller.py             # Qingyuan: Main OS-Ken OpenFlow 1.3 controller & WSGI hook
-│   ├── topology_state.py         # Qingyuan: LLDP discovery, host map, and 1 s port-stats polling
-│   └── flow_manager.py           # Qingyuan: Proxy ARP, 5-tuple rules, cookies, and barrier updates
+│   ├── controller.py             # Qingyuan: OS-Ken event loop, proxy ARP and port-stat requests
+│   ├── topology_state.py         # Qingyuan: Reciprocal LLDP links, host map and port-counter deltas
+│   ├── flow_manager.py           # Qingyuan: Class and probe matches, cookies and per-hop rules
+│   └── path_migration.py         # Qingyuan: Barrier-ordered class changes and rollback
 ├── policy/
 │   ├── routing_policy.py         # Andrew: Feasibility filter, 24-assignment ranker, and hysteresis
 │   ├── policy_api.py             # Andrew: Northbound REST endpoints (/topology, /routes, /policies, /link-events)
@@ -116,37 +119,20 @@ pip install -r requirements.txt
 
 ---
 
-## 4. 运行方式（约定入口命令）
+## 4. 控制器与 OpenFlow 转发规则
 
-> *以下命令为全组约定的统一模块接口，将在阶段 1–3 联调中逐步完成验证。*
+OS-Ken 根据双向 LLDP 发现的端口安装流表。Interactive、Bulk、Sensor 分别匹配服务端口 5001、5002、5003；四路探针固定在 6001–6004。ARP 回复只从请求主机的接入端口发回。切换路径时，控制器先安装新路径的下游规则，再切换两端入口，最后等待旧路径排空并清理规则。每一步需要对应交换机确认。规则优先级、cookie 和匹配字段见[英文规则表](README.md#how-switches-distinguish-applications)。
 
-1. **终端 1 —— 启动 OS-Ken 控制器（OpenFlow 1.3 + LLDP 拓扑发现）：**
-   ```bash
-   osken-manager --observe-links controller/controller.py
-   ```
-2. **终端 2 —— 启动 6 交换机 / 14 链路 Mininet 拓扑：**
-   ```bash
-   sudo python3 topology/topology.py
-   ```
-3. **终端 3 —— 查看路由、触发动态链路变更或运行实验：**
-   ```bash
-   # Check discovered topology and active route assignments
-   python3 policy/policy_client.py status
+在项目虚拟机的仓库根目录运行以下命令。先退出已打开的项目 Mininet 和控制器。实验程序会自行启动它们、运行实际负载，并记录延迟变化前后的证据。
 
-   # Example Scenario 4 link change (instructor can choose any core link or metric)
-   sudo python3 topology/link_control.py --link s1-s2 --delay 20ms --direction both
+```bash
+source ~/sdn-venv/bin/activate
+trial=$(mktemp -d)
+sudo "$(command -v python3)" scripts/run_experiments.py --mode B2 --scenario delay --calibrate-probes --out "$trial/run"
+python3 scripts/analyze.py "$trial/run" --out "$trial/analysis"
+```
 
-   # Example Scenario 6 infeasible constraint check
-   python3 policy/policy_client.py set interactive --max-rtt 5
-
-   # Automated experiment runner and analysis
-   sudo python3 scripts/run_experiments.py --mode B2 --scenario all
-   python3 scripts/analyze.py
-   ```
-4. **每次实验结束清理 Mininet 状态：**
-   ```bash
-   sudo mn -c
-   ```
+实验期间可在另一个终端运行 `python3 policy/policy_client.py status` 查看策略状态。详见 [M4 控制器实测结果](results/controller_evidence/m4/README.md)。
 
 ---
 
