@@ -40,6 +40,7 @@ class Group5Topo(Topo):
                          max_queue_size=a["max_queue_size"])
 
         # 8 core links (explicit ports on both ends)
+        # Explicit port numbers keep OpenFlow matches and tc interface names consistent across independent VM runs.
         for L in cfg["core_links"]:
             self.addLink(L["u"], L["v"], port1=L["u_port"], port2=L["v_port"],
                          cls=TCLink, bw=L["bw_mbps"],
