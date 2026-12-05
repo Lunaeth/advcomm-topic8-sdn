@@ -78,6 +78,7 @@ def check(output):
     if (flow["ip_proto"] != 17 or source["ip"].split("/")[0] != flow["src_ip"]
             or destination["ip"].split("/")[0] != flow["dst_ip"]):
         raise ValueError("The interactive UDP policy and the topology must agree on the two hosts.")
+    # Use a direct host pair to calibrate the UDP clock independently of routing or OpenFlow convergence.
     net = Mininet(controller=None, build=False)
     server = None
     try:
