@@ -88,6 +88,7 @@ def evaluate(run, trials):
     meta = run.manifest
     cfg = read(run.path / "policies.json")
     topo = read(run.path / "s1_setup_topology.json")
+    # The verdict combines the gates for this scenario. Per-window service targets are reported below for comparison.
     gates = {
         "six_switches_six_hosts_fourteen_links": topology_matches(topo, read(run.path / "scenarios.json")),
         "ping_all_30": meta["pingall"] == {"sent": 30, "failed": 0},
@@ -129,6 +130,7 @@ def evaluate(run, trials):
         gates["all_four_probes_report_during_measurement"] = all(details["probe_reports_accepted"].values())
         details["forwarding"] = static_forwarding(run, cfg, expected)
         gates["measured_transit_counters"] = all(row["passed"] for row in details["forwarding"].values())
+        # B0 shares P1 by design. Congestion there is a baseline result, so the three service thresholds gate B1 and B2 only.
         if run.mode != "B0":
             core = {r["class_id"]: r for r in targets}
             gates["interactive_p95_bulk_goodput_sensor_loss"] = (
@@ -158,6 +160,7 @@ def evaluate(run, trials):
             elif run.case == "delay" and gates["two_verified_link_events"]:
                 changed = events[0]["evidence"]["mono_ts"] - run.origin
                 restored = events[1]["evidence"]["mono_ts"] - run.origin
+                # Use the first confirmed route after injection; a policy request alone cannot establish when forwarding changed.
                 moved = next((t for t, r in traces if changed <= t < restored
                               and r["confirmed"].get("interactive") == "P4"), None)
                 details["first_observed_P4_after_injection_s"] = None if moved is None else moved - changed
