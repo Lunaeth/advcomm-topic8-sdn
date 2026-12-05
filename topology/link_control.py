@@ -48,6 +48,7 @@ def read_state(intf):
     return state
 
 
+# The HTB class sets the bandwidth ceiling. Its child netem queue applies delay and loss on egress.
 def apply_tc(intf, want):
     sh(["tc", "class", "change", "dev", intf, "parent", "5:0", "classid",
         "5:1", "htb", "rate", "%gMbit" % want["bw_mbps"], "burst", "15k"])
@@ -104,6 +105,7 @@ def main():
     all_ok = True
     final = None
     try:
+        # Both directions use separate egress interfaces. Preserve any shaping value the caller did not supply.
         for d in chosen:
             intf = ifaces[d]
             cur = read_state(intf)
@@ -137,6 +139,7 @@ def main():
     os.makedirs(os.path.dirname(EVENT_LOG), exist_ok=True)
     with open(EVENT_LOG, "a") as f:
         f.write(json.dumps(ev) + "\n")
+    # Kernel readback and controller notification are separate checks. A failed POST leaves the local event on disk.
     status = post_event(ev)
     if status is None:
         print("Note: controller REST API not reachable yet (OK for now). Event logged.")

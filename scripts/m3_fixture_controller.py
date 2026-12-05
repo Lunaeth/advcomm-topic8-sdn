@@ -24,6 +24,7 @@ class MigrationFixture(MilestoneController):
     def _run_fixture(self):
         for class_id, branch in (("interactive", "P1"), ("bulk", "P2"), ("sensor", "P3")):
             self.queue_class_path(class_id, branch)
+        # The checker creates the move marker after collecting its baseline. This fixes the point at which the migration starts.
         while self.is_active and not (self.directory / "move").exists():
             hub.sleep(0.05)
         if not self.is_active:
@@ -41,6 +42,7 @@ class MigrationFixture(MilestoneController):
         except Exception as exc:
             self.logger.exception("M3 fixture could not complete the request")
             status = {"phase": "failed", "error": str(exc)}
+        # Publish the transaction in one rename so the checker never reads a partly written JSON record.
         temporary = self.directory / "transaction.tmp"
         temporary.write_text(json.dumps(status, indent=2), encoding="utf-8")
         temporary.replace(self.directory / "transaction.json")

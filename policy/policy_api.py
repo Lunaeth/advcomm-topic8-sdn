@@ -122,6 +122,7 @@ class PolicyAPIService:
         verb = method.upper()
         clean_path = path.rstrip("/") or "/"
 
+        # A recognized path with the wrong HTTP method returns 405; an unrecognized path falls through to 404.
         if clean_path == "/topology":
             if verb == "GET":
                 return self.get_topology()

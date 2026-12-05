@@ -1261,6 +1261,7 @@ class RoutingPolicyEngine:
                 middle_nodes = path[1:-1] if len(path) > 2 else path
                 dpid_tiebreak.append(middle_nodes)
 
+            # Compare tuples left to right. When two plans preserve the same healthy routes, prefer keeping an already degraded class in place before comparing application preferences.
             score_key = (
                 -len(assigned_feasible),       # Tier 1: maximize feasible classes served
                 still_feasible_migrations,     # Tier 2: minimize moves of still-feasible classes

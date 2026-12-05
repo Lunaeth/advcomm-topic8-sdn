@@ -86,6 +86,7 @@ class MilestoneController(app_manager.OSKenApp):
 
     def _timer(self):
         while self.is_active:
+            # Coalesce timer ticks so a slow switch cannot build up a backlog of maintenance events.
             if not self._tick_pending:
                 self._tick_pending = True
                 self.send_event(self.name, _MaintenanceTick())
@@ -127,6 +128,7 @@ class MilestoneController(app_manager.OSKenApp):
         self._apply_next_path()
 
     def _apply_next_path(self):
+        # Allow one migration at a time. Its barrier replies and drain timer must finish before the next class starts.
         if not self._pending_paths or (self.flows.migration and not self.flows.migration.finished):
             return
         for class_id, branch in list(self._pending_paths.items()):
@@ -135,6 +137,7 @@ class MilestoneController(app_manager.OSKenApp):
                 self.logger.warning("B1 keeps %s on its first assigned branch %s", class_id, current)
                 del self._pending_paths[class_id]
                 continue
+            # A pending request survives incomplete LLDP discovery and can be retried on a later tick.
             if not self.flows.class_plan(class_id, branch, self.datapaths):
                 continue
             del self._pending_paths[class_id]

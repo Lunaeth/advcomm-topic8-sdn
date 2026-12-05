@@ -131,6 +131,7 @@ def start_network(team, policies, cfg, mode, out, stack):
     controller = cfg["controller"]
     base = policies["controller_rest_url"].rstrip("/")
     rest = urlparse(base)
+    # Reserve-check both endpoints before launching anything so the trial cannot attach to an old controller.
     for address in ((controller["ip"], controller["openflow_port"]), (rest.hostname, rest.port)):
         if address[0] != "127.0.0.1":
             raise ValueError(f"The integrated lab expects a loopback controller, got {address}.")
@@ -150,6 +151,7 @@ def start_network(team, policies, cfg, mode, out, stack):
     env = dict(os.environ, PYTHONPATH=os.pathsep.join((str(team), os.environ.get("PYTHONPATH", ""))),
                SDN_ROUTING_MODE=mode, TOPIC8_EVIDENCE=str(out),
                ACN_TOPOLOGY_SNAPSHOT=str(out / "controller_snapshot.json"))
+    # Clear any inherited fixture setting. Only the B0 run deliberately starts with the shared fixed path.
     env.pop("ACN_FIXED_BASELINE", None)
     if mode == "B0":
         env["ACN_FIXED_BASELINE"] = "B0"

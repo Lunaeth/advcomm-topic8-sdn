@@ -115,6 +115,7 @@ class TopologyState:
         for stat in body:
             if 0 < stat.port_no < FIRST_RESERVED_PORT:
                 pending["ports"][stat.port_no] = stat
+        # A multipart reply is one sample. Publishing its first fragment would make missing ports look disconnected.
         if more:
             return False
         previous = self._samples.get(dpid, {})
@@ -144,6 +145,7 @@ class TopologyState:
                     interval = elapsed_ns / 1_000_000_000
                 elif elapsed_ns < 0:
                     interval = None  # The port was recreated.
+            # A falling cumulative counter breaks the rate baseline. Keep this sample as the start of the next interval.
             if any(row[f] is not None and previous[f] is not None and row[f] < previous[f]
                    for f in COUNTERS):
                 interval = None

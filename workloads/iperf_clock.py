@@ -38,6 +38,7 @@ def run(role, marker, options):
 
     marks = {}
 
+    # Record the VM clock at each callback, then let libiperf perform its usual stream and test bookkeeping.
     @callback
     def stream_created(stream):
         marks["stream_created_ns"] = time.monotonic_ns()

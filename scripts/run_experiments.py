@@ -99,6 +99,7 @@ def collect(args, folder, meta, stack):
     mode = meta["mode"]
     hosts = {c["class_id"]: c for c in policies["classes"]}
     net = base = None
+    # Loopback exercises the workload programs. Only a Mininet run can establish which switches forwarded the packets.
     if not smoke:
         net, base = start_network(team, policies, cfg, mode, folder, stack)
         meta["pingall"] = ping_all(net, folder)
@@ -117,6 +118,7 @@ def collect(args, folder, meta, stack):
              "--run-dir", bulk_dir, "--max-seconds", duration + 55)
     endpoint(processes, hosts["sensor"], "sensor_udp.py", "server", "sensor-server",
              "--run-dir", sensor_dir, "--max-seconds", duration + 55)
+    # Wait for every receiver before starting the senders so a startup race cannot inflate initial loss.
     for label in ("interactive-server", "bulk-server", "sensor-server"):
         processes.ready(label, "Listening on ")
     if base:

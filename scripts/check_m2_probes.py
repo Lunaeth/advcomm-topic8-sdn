@@ -55,6 +55,7 @@ def evaluate(folder, policies, config, interactive, after_path):
     if set(before) != set(switches.values()) or set(after) != set(switches.values()):
         raise ValueError("A switch is missing from the before or after flow-table evidence.")
     reports = json_lines(probes / "windows.jsonl")
+    # Match each accepted POST to its branch and sample time so another successful update cannot validate this window.
     accepted = {(p["branch_id"], p["mono_ts"]) for p in json_lines(probes / "posts.jsonl")
                 if p.get("status") == 200 and p.get("accepted") is True}
     controller = load(folder / "topology-after-probes.json")["branches"]

@@ -89,6 +89,7 @@ def format_routes_summary(data: dict[str, Any]) -> str:
     classes = data.get("classes", {})
     for cid, info in classes.items():
         obs = info.get("observed_metrics") or {}
+        # A dash means the controller has no measurement. Zero loss is a valid measurement and is displayed numerically.
         rtt = "-" if obs.get("p95_rtt_ms") is None else f"{obs['p95_rtt_ms']:.1f}"
         loss = "-" if obs.get("loss_pct") is None else f"{obs['loss_pct']:.2f}"
         bw = "-" if obs.get("avail_bw_mbps") is None else f"{obs['avail_bw_mbps']:.1f}"

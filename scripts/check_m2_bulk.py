@@ -67,6 +67,7 @@ def check(args):
     flow = {item["class_id"]: item for item in config["classes"]}["bulk"]
     if flow["ip_proto"] != 6:
         raise ValueError("The bulk policy must specify TCP.")
+    # The policy supplies two different rates: pacing controls the sender, while the minimum goodput is checked at the receiver.
     port, rate, minimum = flow["dst_port"], flow["demand_mbps"], flow["min_goodput_mbps"]
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     folder = (args.out or ROOT / "results" / "raw" / f"m2-bulk-{stamp}").resolve()
