@@ -10,14 +10,14 @@ cat <<'EOF'
 MITS 5200G Group 5 — Topic 8 Live Demo & Clean-Room Command Cheat Sheet
 ================================================================================
 
-[0] ONE-TIME SETUP & PRE-FLIGHT CHECK (Every Terminal / Fresh Clean-Room Check)
+[0] PRE-FLIGHT CHECK (run once, before starting the controller or topology)
 --------------------------------------------------------------------------------
 cd ~/advcomm-topic8-sdn
 source ~/sdn-venv/bin/activate
 PY="$(which python3)"                  # Always use sudo "$PY" so sudo keeps ~/sdn-venv
 bash env_check.sh                      # Verify Mininet, OVS, sch_netem, iperf 3.18, os-ken
 "$PY" -m unittest discover -s tests -v # Expect: Ran 28 tests ... OK
-sudo mn -c                             # Clean up any leftover Mininet / OVS state
+sudo mn -c                             # Run once while the network is stopped; this removes Mininet interfaces and OVS bridges.
 
 ================================================================================
 PART A — INTERACTIVE LIVE DEMO (4 Terminals)
@@ -74,6 +74,7 @@ PY="$(which python3)"
 # 2) Verify OpenFlow 1.3 counters on core transit switches (s2=P1, s3=P2, s4=P3, s5=P4):
 for sw in s1 s2 s3 s4 s5 s6; do echo "=== $sw ==="; sudo ovs-ofctl -O OpenFlow13 --no-names dump-flows "$sw"; done
 
+# VERIFIED confirms the kernel settings. Check the HTTP notification and the confirmed route separately.
 # 3) Scenario 4 — Degrade P1 delay (2 ms -> 20 ms); interactive moves P1 -> P4 within ~3-5 s:
 sudo "$PY" topology/link_control.py --link s1-s2 --delay 20ms --direction both
 "$PY" policy/policy_client.py routes
