@@ -146,6 +146,7 @@ def window(branch, spec, history, now, watermark, echoes):
         if sample.sent <= upper:
             sent += 1
             missing += sample.received is None
+    # A missing receiver heartbeat makes forward loss unknown. A fresh heartbeat with missing receipts can establish loss.
     known = watermark > 0 and 0 <= now - watermark <= SECOND // 2 and sent > 0
     return {"branch_id": branch, "nodes": spec["nodes"], "mono_ts": now / SECOND,
             "samples": len(rtts), "p95_rtt_ms": rtts[math.ceil(0.95 * len(rtts)) - 1] if rtts else None,
