@@ -35,6 +35,7 @@ class PolicyAPITest(unittest.TestCase):
         with (CONFIG_DIR / "scenarios.json").open("r", encoding="utf-8") as fh:
             self.scenarios_cfg = json.load(fh)
 
+        # The HTTP requests use real sockets; the injected clock makes probe ages and hold-down timing reproducible.
         self.now = 2000.0
         self.bridge = FakeControllerBridge(self.scenarios_cfg, clock=self._clock)
         self.engine = RoutingPolicyEngine(
