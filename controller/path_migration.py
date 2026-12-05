@@ -141,6 +141,7 @@ class PathMigration:
         if not self._target_live():
             self._fail("Target path or switch connection changed")
             return
+        # The new transit rules are ready. Flip the ingress rules at both ends so replies follow the new path too.
         if self.phase == "stage":
             ingress = {k: v for k, v in self.target.items() if self._is_ingress(k)}
             self._send_phase("switch_ingress", ingress)
@@ -149,6 +150,7 @@ class PathMigration:
             if not stale:
                 self._finish("failed" if self.recovering else "complete", self.target, self.target_branch)
                 return
+            # Keep the old rules during the drain interval so packets already on that path can finish.
             self.phase = "drain"
             self._record("drain", recovering=self.recovering)
             self.deadline = monotonic() + self.DRAIN_SECONDS
