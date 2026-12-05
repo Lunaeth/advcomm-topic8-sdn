@@ -450,6 +450,7 @@ class RoutingPolicyEngineTest(unittest.TestCase):
 
         # Tick 2: interactive hits 2nd consecutive violation while bulk has only a 1st transient spike.
         # Bulk must stay in the joint plan on P2 so interactive cleanly moves onto spare path P4.
+        # Both classes now report poor RTT in the same evaluation. Only interactive has crossed the consecutive-violation threshold.
         self.clock.advance(1.0)
         self._feed_baseline_probes(
             engine,
