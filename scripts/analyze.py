@@ -165,7 +165,84 @@ def aggregate(trials):
     return result
 
 
-def plots(out, timeline, summary):
+def plot_delay_series(out, rows, checks, marker):
+    """Compare one-second service measurements with confirmed controller observations."""
+    from matplotlib import pyplot as plt
+
+    panels = (("interactive", "p95_rtt_ms", "Interactive echo p95 RTT (ms)"),
+              ("bulk", "goodput_mbps", "Bulk receiver goodput (Mbps)"),
+              ("sensor", "loss_pct", "Sensor forward loss (%)"))
+    styles = {"B0": ("Single path", "#ae5519", "-"),
+              "B1": ("Fixed split", "#1d5993", "-"),
+              "B2": ("Adaptive", "#06705f", (0, (4, 2)))}
+    modes = sorted({row["mode"] for row in rows})
+    fig, axes = plt.subplots(3, 1, figsize=(11, 7.8), sharex=True)
+    fig.subplots_adjust(left=0.095, right=0.98, bottom=0.145, top=0.758, hspace=0.54)
+    fig.text(0.095, 0.956, "Application performance during a core-link delay change",
+             fontsize=19, weight="semibold", color="#172c3a")
+    fig.text(0.095, 0.915, "Each point is the mean of the per-run metric for a one-second interval.",
+             fontsize=10.5, color="#425664")
+    duration = max(row["to_s"] for row in rows)
+    for ax, (cls, metric, title) in zip(axes, panels):
+        ax.set_title(title, fontsize=11, loc="left", pad=7, weight="semibold", color="#172c3a")
+        ax.axvspan(30, 60, color="#edf2f7", zorder=0)
+        for t in (30, 60):
+            ax.axvline(t, color="#71808b", lw=0.9, ls="--", zorder=1)
+        if marker is not None:
+            ax.axvline(marker[1], color=styles["B2"][1], lw=1.2, ls=":", zorder=2)
+        for mode in modes:
+            selected = [row for row in rows if row["mode"] == mode and row["class_id"] == cls]
+            n = len({row["run"] for row in selected})
+            bins = defaultdict(list)
+            for row in selected:
+                if row[metric] is not None:
+                    bins[(row["from_s"] + row["to_s"]) / 2].append(row[metric])
+            name, color, line = styles[mode]
+            xs = sorted(bins)
+            ax.plot(xs, [statistics.mean(bins[t]) for t in xs], color=color, ls=line,
+                    lw=1.7, label=f"{mode}  {name} (n={n})", zorder=3)
+        ax.grid(axis="y", color="#dbe3e8", lw=0.7)
+        ax.spines[["top", "right"]].set_visible(False)
+        for spine in ("left", "bottom"):
+            ax.spines[spine].set_color("#a6b1b9")
+        ax.tick_params(length=3, colors="#435762", labelsize=9)
+    axes[-1].set(xlim=(0, duration), xlabel="Time since workload launch (s)")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper left", ncol=3,
+               bbox_to_anchor=(0.089, 0.885), frameon=False, fontsize=10)
+    ax = axes[0]
+    # The shaded interval uses the schedule. The dotted line uses one observed controller poll.
+    for t, label, align in ((30, "30 s   Delay raised", "right"),
+                            (60, "60 s   Delay restored", "left")):
+        ax.text(t, 1.215, label, transform=ax.get_xaxis_transform(),
+                ha=align, va="bottom", fontsize=9, color="#435762")
+    if marker is not None:
+        run_id, observed_at = marker
+        ax.text(observed_at, 1.04, f"B2 confirmed on P4 · {run_id} · {observed_at:.2f} s",
+                transform=ax.get_xaxis_transform(), fontsize=9, color=styles["B2"][1])
+    waits = [row["first_observed_P4_after_injection_s"] for row in checks
+             if row.get("first_observed_P4_after_injection_s") is not None]
+    if waits:
+        elapsed = f"{min(waits):.2f}–{max(waits):.2f}" if len(waits) > 1 else f"{waits[0]:.2f}"
+        fig.text(0.095, 0.041,
+                 f"The first controller poll showing B2 interactive on P4 occurred {elapsed} s "
+                 f"after link-change readback (n={len(waits)}).", fontsize=10, color=styles["B2"][1])
+    fig.savefig(out / "time_series_delay.png", dpi=200, facecolor="white")
+    plt.close(fig)
+
+
+def representative_p4(checks):
+    """Locate one measured P4 observation on the same time axis as the workload."""
+    for row in checks:
+        wait = row.get("first_observed_P4_after_injection_s")
+        if wait is not None:
+            run = Path(row["run"])
+            event = json.loads((run / "events.jsonl").read_text().splitlines()[0])
+            readback = event["evidence"]["mono_ts"] - load(run / "manifest.json")["start_mono_s"]
+            return run.name, readback + wait
+    return None
+
+
+def plots(out, timeline, summary, checks=()):
     import matplotlib
     matplotlib.use("Agg")
     from matplotlib import pyplot as plt
@@ -177,26 +254,30 @@ def plots(out, timeline, summary):
     for case in sorted({r["scenario"] for r in timeline}):
         rows = [r for r in timeline if r["scenario"] == case]
         modes = sorted({r["mode"] for r in rows})
-        fig, axes = plt.subplots(3, 1, figsize=(9, 7), sharex=True, layout="constrained")
-        for ax, (cls, metric, ylabel) in zip(axes, panels):
-            for mode in modes:
-                bins = defaultdict(list)
-                for row in rows:
-                    if row["mode"] == mode and row["class_id"] == cls and row[metric] is not None:
-                        bins[row["from_s"]].append(row[metric])
-                xs = sorted(bins)
-                if xs:
-                    ax.plot(xs, [statistics.mean(bins[x]) for x in xs], label=mode, color=colors[mode])
-            if case in ("delay", "bandwidth", "loss"):
-                for x in (30, 60):
-                    ax.axvline(x, linestyle="--", linewidth=0.9, color="#77818b")
-            ax.set_ylabel(ylabel)
-            ax.grid(alpha=0.2)
-        axes[0].legend()
-        axes[-1].set_xlabel("Seconds since workload launch")
-        fig.suptitle(f"{case.capitalize()} scenario")
-        fig.savefig(out / f"time_series_{case}.png", dpi=160)
-        plt.close(fig)
+        if case == "delay":
+            delay_checks = [r for r in checks if r["scenario"] == "delay" and r["mode"] == "B2"]
+            plot_delay_series(out, rows, delay_checks, representative_p4(delay_checks))
+        else:
+            fig, axes = plt.subplots(3, 1, figsize=(9, 7), sharex=True, layout="constrained")
+            for ax, (cls, metric, ylabel) in zip(axes, panels):
+                for mode in modes:
+                    bins = defaultdict(list)
+                    for row in rows:
+                        if row["mode"] == mode and row["class_id"] == cls and row[metric] is not None:
+                            bins[row["from_s"]].append(row[metric])
+                    xs = sorted(bins)
+                    if xs:
+                        ax.plot(xs, [statistics.mean(bins[x]) for x in xs], label=mode, color=colors[mode])
+                if case in ("bandwidth", "loss"):
+                    for x in (30, 60):
+                        ax.axvline(x, linestyle="--", linewidth=0.9, color="#77818b")
+                ax.set_ylabel(ylabel)
+                ax.grid(alpha=0.2)
+            axes[0].legend()
+            axes[-1].set_xlabel("Seconds since workload launch")
+            fig.suptitle(f"{case.capitalize()} scenario")
+            fig.savefig(out / f"time_series_{case}.png", dpi=160)
+            plt.close(fig)
         window = "steady" if case == "steady" else "degraded_link"
         candidates = [r for r in summary if r["scenario"] == case and r["window"] == window]
         if len(modes) < 2 or not candidates:
@@ -324,7 +405,7 @@ def main():
     (args.out / "checks.json").write_text(json.dumps({"runs": checks, "uncollected": [str(p.parent) for p in missing]},
                                                     indent=2, allow_nan=False) + "\n")
     if not args.no_plots:
-        plots(args.out, timeline, summary)
+        plots(args.out, timeline, summary, checks)
     print(f"Analysis: {args.out.resolve()}")
     return 0 if not missing and all(c["verdict"] in ("PASS", "LOCAL WORKLOADS PASS") for c in checks) else 1
 
