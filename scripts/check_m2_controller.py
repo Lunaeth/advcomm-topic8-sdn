@@ -125,6 +125,7 @@ def read_tables(switches):
 def route_counts(tables, tests, cfg, mode):
     hosts = {h["name"]: h for h in cfg["hosts"]}
     counts = {}
+    # In this fixture B2 starts unassigned. An application cookie already present would mask a stale rule from an earlier run.
     if mode == "B2" and any(re.search(r"cookie=0x3[123],", table) for table in tables.values()):
         raise ValueError("Found application rules while waiting for the first B2 assignment")
     for name, (src, dst, proto, port, cookie, branch) in tests.items():
@@ -145,6 +146,7 @@ def route_counts(tables, tests, cfg, mode):
             if len(lines) != 2:
                 raise ValueError(f"{name}: expected two {cookie} entries at {sw}, found {len(lines)}")
             in_port, out_port = ports[sw]
+            # The same service port is the destination on requests and the source on replies; the expected switch ports also reverse.
             directions = [("forward", src_ip, dst_ip, "dst", in_port, out_port),
                           ("reverse", dst_ip, src_ip, "src", out_port, in_port)]
             for direction, ip1, ip2, suffix, ingress, egress in directions:
