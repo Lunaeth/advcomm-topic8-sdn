@@ -59,6 +59,7 @@ class TopologyTests(unittest.TestCase):
         rows = s.snapshot()["port_counters"]
         self.assertEqual([r["port"] for r in rows], [1,2])
         self.assertIsNone(rows[0]["tx_mbps"])
+        # The next complete sample adds 125,000 bytes in one second of port time, which is exactly 1 Mbps.
         s.start_stats_request(1,6,8.0)
         s.receive_stats(1,6,[stat(1,11,125050)],False,8.1)
         row, = s.snapshot()["port_counters"]
