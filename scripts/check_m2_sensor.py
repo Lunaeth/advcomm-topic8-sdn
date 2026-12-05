@@ -40,6 +40,7 @@ def exercise(start_server, start_client, local, remote, port, duration, folder, 
     server = start_server(command + ["server", *common, "--bind", remote, "--peer", local,
                                      "--max-seconds", str(duration + 10)], **pipes)
     stack.callback(finish, server)
+    # Wait for the receiver to bind before sending. Packets sent during setup would otherwise resemble link loss.
     if not select.select([server.stdout], [], [], 5)[0]:
         raise RuntimeError("The sensor receiver did not start within five seconds.")
     first = server.stdout.readline().strip()
