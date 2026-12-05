@@ -48,6 +48,7 @@ class ExperimentController(MilestoneController):
         if not all(paths.get(b, {}).get("up") for b in self.branches):
             self.first_probe_batch = None
             return False
+        # B0 uses a fixed path, so link discovery is sufficient. B1 and B2 also need comparable observations across all branches.
         if self.mode == "B0":
             return True
         if any(paths[b]["stale"] for b in self.branches):
