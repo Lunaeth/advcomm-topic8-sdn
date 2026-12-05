@@ -114,6 +114,7 @@ class FlowManager:
         """Remove this manager's retained rules from a newly connected switch."""
         self.forget_switch(dp.id)
         parser, ofp = dp.ofproto_parser, dp.ofproto
+        # Match the entire cookie so reconnect cleanup leaves rules owned by other applications in place.
         for cookie in sorted(self.cookies):
             dp.send_msg(parser.OFPFlowMod(
                 datapath=dp, table_id=0, cookie=cookie, cookie_mask=FULL_COOKIE_MASK,
@@ -149,6 +150,7 @@ class FlowManager:
             source_switch = hosts[src]["dpid"]
             dest_switch = hosts[dst]["dpid"]
             m1_pair = {src, dst} == set(self.probe_pair)
+            # Use P1 for the milestone ping pair so its counters can be compared across runs.
             if source_switch == dest_switch:
                 candidates = [[source_switch]]
             elif m1_pair:
