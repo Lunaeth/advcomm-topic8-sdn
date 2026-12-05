@@ -105,11 +105,13 @@ def start_bounds(folder, role, earliest, elapsed):
 def measurements(folder):
     server, client = (read(folder / name) for name in ("server.json", "client.json"))
     start = server["start"]
+    # The shared iperf cookie ties both reports to one transfer, even when several trials use the same addresses.
     if not start.get("cookie") or start["cookie"] != client["start"].get("cookie"):
         raise ValueError("iperf3 client and server session identifiers differ.")
     test = start["test_start"]
     if test["protocol"] != "TCP" or test["reverse"] or test.get("bidir"):
         raise ValueError("The bulk class requires a forward TCP transfer.")
+    # Receiver intervals measure delivered payload. Sender pacing and retransmission counts answer different questions.
     intervals = [i["sum"] for i in server["intervals"] if not i["sum"].get("omitted")]
     if not intervals or any(i.get("sender") is not False for i in intervals):
         raise ValueError("A TCP receiver interval report is required from h5.")
