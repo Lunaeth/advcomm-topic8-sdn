@@ -75,6 +75,7 @@ def verify(net, config):
         if link["branch"] == "P1":
             ports[link["u"], link["v"]] = link["u_port"]
             ports[link["v"], link["u"]] = link["v_port"]
+    # Build expected ingress and egress ports from the topology so a successful ping on the wrong branch cannot pass.
     hops = {path[0]: (src["switch_port"], ports[path[0], path[1]]),
             path[1]: (ports[path[1], path[0]], ports[path[1], path[2]]),
             path[2]: (ports[path[2], path[1]], dst["switch_port"])}
@@ -87,6 +88,7 @@ def verify(net, config):
     while True:
         connected = switches & connected_switches(target)
         before, misses, misplaced = flow_snapshot(sorted(switches), hops, h1.IP(), h4.IP())
+        # Expect one rule per direction at each of the three P1 switches before generating test traffic.
         if connected == switches and misses == switches and len(before) == 6:
             break
         if time.monotonic() >= deadline:
