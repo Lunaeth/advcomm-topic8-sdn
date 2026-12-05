@@ -22,10 +22,14 @@ class ExperimentController(MilestoneController):
         self.mode = os.environ.get("SDN_ROUTING_MODE", config["mode"])
         if self.assignment_source == "fixed_test_fixture":
             raise ValueError("Start the integrated experiment without the B1 forwarding fixture.")
+        evidence_dir = Path(
+            os.environ.get("TOPIC8_EVIDENCE", str(CONFIG_DIR.parent / "results" / "raw" / "live_demo"))
+        )
+        evidence_dir.mkdir(parents=True, exist_ok=True)
         self.engine = RoutingPolicyEngine(
             MilestoneControllerBridge(self), mode=self.mode,
             policies_path=CONFIG_DIR / "policies.json", scenarios_path=CONFIG_DIR / "scenarios.json",
-            decision_log_path=Path(os.environ["TOPIC8_EVIDENCE"]) / "route_decisions.jsonl",
+            decision_log_path=evidence_dir / "route_decisions.jsonl",
         )
         endpoint = urlparse(config["controller_rest_url"])
         self.http = hub.WSGIServer((endpoint.hostname, endpoint.port), create_wsgi_app(self.engine))
