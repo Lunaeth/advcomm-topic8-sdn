@@ -63,6 +63,7 @@ def read_echo(sock, peer, samples, timeout_ns):
     if not 1 <= seq <= len(samples) or packet[HEADER.size:] != PADDING:
         return
     sample = samples[seq - 1]
+    # Both timestamps come from the client. Matching the original send time also rejects stale echoes with a reused sequence.
     if (sample.sent_ns == sent_ns and sample.received_ns is None
             and received_ns - sent_ns <= timeout_ns):
         sample.received_ns = received_ns
@@ -70,6 +71,7 @@ def read_echo(sock, peer, samples, timeout_ns):
 
 def statistics(samples, duration_s):
     """Use nearest-rank RTT percentiles over the successful echoes."""
+    # Silent requests remain in the loss denominator; only replies received before their deadline contribute an RTT.
     rtts = sorted(s.rtt_ms for s in samples if s.received_ns is not None)
     sent, received = len(samples), len(rtts)
     return {
