@@ -136,10 +136,12 @@ def reconcile(sender, receiver):
     highest = 0
     arrivals = receiver["arrivals"] if receiver is not None else ()
     for seq, sent_ns, rx_ns in arrivals:
+        # Match both sequence and send timestamp to the sender ledger before counting a delivery.
         if not 1 <= seq <= len(times) or times[seq - 1] != sent_ns:
             continue
         if rx_ns < sent_ns or rx_ns > sender["end_ns"] + GRACE_NS:
             continue
+        # Each reading contributes payload bytes only once, even when the receiver logs extra copies.
         if seq in received:
             duplicates += 1
             continue
