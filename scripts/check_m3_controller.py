@@ -79,6 +79,7 @@ def check_barriers(status):
             or [times[p] for p in stages] != sorted(times[p] for p in stages)
             or times["cleanup"] - times["drain"] < 1.0):
         raise RuntimeError(f"Missing, misordered or shortened drain stages: {times}")
+    # For a P1-to-P4 move, s5 is on the new branch and s2 is on the old one. Each phase expects replies from the switches it touched.
     for step, next_step, expected in [("stage", "switch_ingress", {1, 5, 6}),
                                       ("switch_ingress", "drain", {1, 6}),
                                       ("cleanup", "complete", {1, 2, 6})]:
