@@ -29,6 +29,7 @@ run_checks() {
   echo
 
   echo "--- Kernel netem Module Check ---"
+  # The link-change experiments need kernel queue emulation even when Mininet and tc are already installed.
   if sudo modprobe sch_netem 2>/dev/null; then
     echo "sch_netem : OK"
   else
