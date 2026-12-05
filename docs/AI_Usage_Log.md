@@ -20,3 +20,9 @@
 | 10 | 2026-11-24 | OpenAI Codex (GPT-6) | Fuyuan Cui | Identify the repository for integration. | https://github.com/Lunaeth/advcomm-topic8-sdn.git | Used to identify the integration target. The repository and personal branch match `README.md` lines 4–7 and 74–79. |
 | 11 | 2026-11-24 | OpenAI Codex (GPT-6) | Fuyuan Cui | Check repository connection after plugin setup. | 我已经安装插件了 | Used to recheck access. The GitHub plugin was installed. The group supplied the Git archive for the integration check. |
 | 12 | 2026-11-24 | OpenAI Codex (GPT-6) | Fuyuan Cui | Integrate the M1 workload and log contract with the supplied branch. | 这是你要的zip | Adapted. Checked all four measurement profiles in `docs/m1_measurement.md` lines 7–29 against the branch configuration. The calibrator reads the same endpoints and port in `scripts/check_m1_rtt.py` lines 69–96. A repeat loopback check measured a 19.999 ms change for a 20 ms change at the echo peer. Fuyuan verified the namespace RTT on the VM. The median increased by 20.048 ms for an expected 20 ms change. See `results/m1_rtt_fuyuan.json`. The two-VM version comparison is pending. |
+
+## Andrew Yin · Code documentation
+
+| # | Date | Tool / Model | Member | Purpose | Verbatim prompt | How the output was used and verified |
+|---|---|---|---|---|---|---|
+| 16 | 2026-12-05 | OpenAI Codex (GPT-6) | Andrew Yin | Make the implementation and experiment checks easier to explain. | 所有注释先补一下 | Codex added English comments across the controller, policy, topology, workloads, experiment scripts and tests. It clarified the one-time cleanup in §0 of `scripts/demo_commands.sh`. Each of the 35 changed source files was read back after commit. Non-comment lines were compared with base `7c8ab06` in the 34 other files. Examples include `PathMigration._advance` in `controller/path_migration.py` and `Run.metrics` in `scripts/analyze.py`. Unit and VM tests were not rerun for this documentation change. |
