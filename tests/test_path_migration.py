@@ -68,6 +68,7 @@ class MigrationTests(unittest.TestCase):
         tx = self.flows.migration
         self.assertEqual({d.id for d, _ in tx.barriers}, {1, 5, 6})
         dp, xid = next(iter(tx.barriers))
+        # A reply from a replacement connection or with an unrelated transaction ID cannot release this phase.
         self.flows.handle_barrier(Datapath(dp.id), xid)
         self.flows.handle_barrier(dp, xid + 10000)
         self.assertEqual(len(tx.barriers), 3)
