@@ -1,0 +1,56 @@
+{
+  "mono_ts": 1116.423428037,
+  "policy": {
+    "mode": "B2",
+    "b1_locked": false,
+    "mono_ts": 1116.422623,
+    "classes": {
+      "interactive": {
+        "path": null,
+        "branch_id": null,
+        "status": "INITIALIZING",
+        "observed_metrics": {
+          "p95_rtt_ms": null,
+          "loss_pct": null,
+          "avail_bw_mbps": null
+        },
+        "unmet_constraints": [],
+        "reason": "Awaiting live topology and branch probe metrics.",
+        "switch_count": 0
+      },
+      "bulk": {
+        "path": null,
+        "branch_id": null,
+        "status": "INITIALIZING",
+        "observed_metrics": {
+          "p95_rtt_ms": null,
+          "loss_pct": null,
+          "avail_bw_mbps": null
+        },
+        "unmet_constraints": [],
+        "reason": "Awaiting live topology and branch probe metrics.",
+        "switch_count": 0
+      },
+      "sensor": {
+        "path": null,
+        "branch_id": null,
+        "status": "INITIALIZING",
+        "observed_metrics": {
+          "p95_rtt_ms": null,
+          "loss_pct": null,
+          "avail_bw_mbps": null
+        },
+        "unmet_constraints": [],
+        "reason": "Awaiting live topology and branch probe metrics.",
+        "switch_count": 0
+      }
+    }
+  },
+  "confirmed": {},
+  "core_links": 8,
+  "controller_ts": 1115.462305291,
+  "migration": {
+    "phase": "idle",
+    "events": []
+  }
+}

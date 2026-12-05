@@ -1,0 +1,4737 @@
+{
+  "runs": [
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/bandwidth-B2/run-01",
+      "scenario": "bandwidth",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "affected_traffic_moved": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/bandwidth-B2/run-02",
+      "scenario": "bandwidth",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "affected_traffic_moved": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/bandwidth-B2/run-03",
+      "scenario": "bandwidth",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "affected_traffic_moved": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/delay-B0/run-01",
+      "scenario": "delay",
+      "mode": "B0",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "reference_assignments_remained_fixed": true,
+        "measured_transit_counters": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P1",
+        "sensor": "P1"
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 88700,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 98655,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 17840,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 20059,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 20143,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 20147,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 20145
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/delay-B0/run-02",
+      "scenario": "delay",
+      "mode": "B0",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "reference_assignments_remained_fixed": true,
+        "measured_transit_counters": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P1",
+        "sensor": "P1"
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 88704,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 97314,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 17862,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 20069,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 20154,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 20158,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 20158
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/delay-B0/run-03",
+      "scenario": "delay",
+      "mode": "B0",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "reference_assignments_remained_fixed": true,
+        "measured_transit_counters": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P1",
+        "sensor": "P1"
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 88773,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 98429,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 17875,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 20048,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 20162,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 20165,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 20165
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/delay-B1/run-01",
+      "scenario": "delay",
+      "mode": "B1",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "reference_assignments_remained_fixed": true,
+        "measured_transit_counters": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": false,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 82206,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 61749,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 17124,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 19515,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 19580,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 19597,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 19596
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/delay-B1/run-02",
+      "scenario": "delay",
+      "mode": "B1",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "reference_assignments_remained_fixed": true,
+        "measured_transit_counters": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": false,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": false,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 79483,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 73472,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 16460,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 18851,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 18956,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 18960,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 18959
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/delay-B1/run-03",
+      "scenario": "delay",
+      "mode": "B1",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "reference_assignments_remained_fixed": true,
+        "measured_transit_counters": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 88895,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 35455,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 17952,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 20077,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 20161,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 20165,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "before",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 20165
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/delay-B2/run-01",
+      "scenario": "delay",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "interactive_on_P1_before_injection": true,
+        "observed_P4_within_5_s": true,
+        "P4_forwarded_interactive_packets": true,
+        "bulk_and_sensor_remained_on_P2_P3": true,
+        "no_recovery_oscillation": true,
+        "degraded_and_recovery_rtt": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "first_observed_P4_after_injection_s": 3.8497108179999486,
+      "interactive_P4_packets_38_to_59_s": 20936,
+      "observed_recovery_changes": 0
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/delay-B2/run-02",
+      "scenario": "delay",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "interactive_on_P1_before_injection": true,
+        "observed_P4_within_5_s": true,
+        "P4_forwarded_interactive_packets": true,
+        "bulk_and_sensor_remained_on_P2_P3": true,
+        "no_recovery_oscillation": true,
+        "degraded_and_recovery_rtt": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "first_observed_P4_after_injection_s": 3.837931185999878,
+      "interactive_P4_packets_38_to_59_s": 20946,
+      "observed_recovery_changes": 0
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/delay-B2/run-03",
+      "scenario": "delay",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "interactive_on_P1_before_injection": true,
+        "observed_P4_within_5_s": true,
+        "P4_forwarded_interactive_packets": true,
+        "bulk_and_sensor_remained_on_P2_P3": true,
+        "no_recovery_oscillation": true,
+        "degraded_and_recovery_rtt": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": false
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "first_observed_P4_after_injection_s": 4.855292071000122,
+      "interactive_P4_packets_38_to_59_s": 20935,
+      "observed_recovery_changes": 0
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/infeasible-B2",
+      "scenario": "infeasible",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "recorded_5_ms_override": true,
+        "explicit_interactive_degraded": true,
+        "other_applications_still_deliver": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "override",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "override",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "override",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/loss-B2/run-01",
+      "scenario": "loss",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "affected_traffic_moved": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/loss-B2/run-02",
+      "scenario": "loss",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "affected_traffic_moved": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/loss-B2/run-03",
+      "scenario": "loss",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "two_verified_link_events": true,
+        "affected_traffic_moved": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "baseline",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "baseline",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "transition",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "degraded_link",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "recovery",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/steady-B0/run-01",
+      "scenario": "steady",
+      "mode": "B0",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "steady_confirmed_assignments": true,
+        "all_classes_report_goodput_loss_and_rtt": true,
+        "all_four_probes_report_during_measurement": true,
+        "measured_transit_counters": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "steady",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P1",
+        "sensor": "P1"
+      },
+      "confirmed_during_measurement": {
+        "interactive": [
+          "P1"
+        ],
+        "bulk": [
+          "P1"
+        ],
+        "sensor": [
+          "P1"
+        ]
+      },
+      "probe_reports_accepted": {
+        "P1": 60,
+        "P2": 60,
+        "P3": 60,
+        "P4": 60
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 29681,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 29705,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 42791,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 42520,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5980,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5975,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5963,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5981,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6002,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6000,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6003,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 5999,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6004
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 5998
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/steady-B0/run-02",
+      "scenario": "steady",
+      "mode": "B0",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "steady_confirmed_assignments": true,
+        "all_classes_report_goodput_loss_and_rtt": true,
+        "all_four_probes_report_during_measurement": true,
+        "measured_transit_counters": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "steady",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P1",
+        "sensor": "P1"
+      },
+      "confirmed_during_measurement": {
+        "interactive": [
+          "P1"
+        ],
+        "bulk": [
+          "P1"
+        ],
+        "sensor": [
+          "P1"
+        ]
+      },
+      "probe_reports_accepted": {
+        "P1": 60,
+        "P2": 60,
+        "P3": 60,
+        "P4": 60
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 29750,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 29724,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 43260,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 42321,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5980,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5980,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5985,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5983,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6011,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6008,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6012,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6007,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6011
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6007
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/steady-B0/run-03",
+      "scenario": "steady",
+      "mode": "B0",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "steady_confirmed_assignments": true,
+        "all_classes_report_goodput_loss_and_rtt": true,
+        "all_four_probes_report_during_measurement": true,
+        "measured_transit_counters": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "steady",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "bulk",
+          "goodput": false,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": false,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P1",
+        "sensor": "P1"
+      },
+      "confirmed_during_measurement": {
+        "interactive": [
+          "P1"
+        ],
+        "bulk": [
+          "P1"
+        ],
+        "sensor": [
+          "P1"
+        ]
+      },
+      "probe_reports_accepted": {
+        "P1": 61,
+        "P2": 61,
+        "P3": 61,
+        "P4": 61
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 29713,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 29756,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 40250,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 41689,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5978,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5975,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5972,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5977,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6010,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6009,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6008,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6009
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6009
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/steady-B1/run-01",
+      "scenario": "steady",
+      "mode": "B1",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "steady_confirmed_assignments": true,
+        "all_classes_report_goodput_loss_and_rtt": true,
+        "all_four_probes_report_during_measurement": true,
+        "measured_transit_counters": true,
+        "interactive_p95_bulk_goodput_sensor_loss": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "steady",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "confirmed_during_measurement": {
+        "interactive": [
+          "P1"
+        ],
+        "bulk": [
+          "P2"
+        ],
+        "sensor": [
+          "P3"
+        ]
+      },
+      "probe_reports_accepted": {
+        "P1": 60,
+        "P2": 60,
+        "P3": 60,
+        "P4": 60
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 29748,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 29750,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 11116,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 11109,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6012,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5984,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5978,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6012,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6010,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6012,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6011
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6010
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/steady-B1/run-02",
+      "scenario": "steady",
+      "mode": "B1",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "steady_confirmed_assignments": true,
+        "all_classes_report_goodput_loss_and_rtt": true,
+        "all_four_probes_report_during_measurement": true,
+        "measured_transit_counters": true,
+        "interactive_p95_bulk_goodput_sensor_loss": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "steady",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "confirmed_during_measurement": {
+        "interactive": [
+          "P1"
+        ],
+        "bulk": [
+          "P2"
+        ],
+        "sensor": [
+          "P3"
+        ]
+      },
+      "probe_reports_accepted": {
+        "P1": 60,
+        "P2": 60,
+        "P3": 60,
+        "P4": 60
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 29757,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 29730,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 26930,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 26938,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5976,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5967,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 5999,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6007,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6000,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6007,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6000
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6006
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/steady-B1/run-03",
+      "scenario": "steady",
+      "mode": "B1",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "steady_confirmed_assignments": true,
+        "all_classes_report_goodput_loss_and_rtt": true,
+        "all_four_probes_report_during_measurement": true,
+        "measured_transit_counters": true,
+        "interactive_p95_bulk_goodput_sensor_loss": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "steady",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "confirmed_during_measurement": {
+        "interactive": [
+          "P1"
+        ],
+        "bulk": [
+          "P2"
+        ],
+        "sensor": [
+          "P3"
+        ]
+      },
+      "probe_reports_accepted": {
+        "P1": 60,
+        "P2": 60,
+        "P3": 60,
+        "P4": 60
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 29786,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 29733,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 26938,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 26958,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6011,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5998,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5988,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6009,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6009,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6011,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6008,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6011
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6009
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/steady-B2/run-01",
+      "scenario": "steady",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "steady_confirmed_assignments": true,
+        "all_classes_report_goodput_loss_and_rtt": true,
+        "all_four_probes_report_during_measurement": true,
+        "measured_transit_counters": true,
+        "interactive_p95_bulk_goodput_sensor_loss": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "steady",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "confirmed_during_measurement": {
+        "interactive": [
+          "P1"
+        ],
+        "bulk": [
+          "P2"
+        ],
+        "sensor": [
+          "P3"
+        ]
+      },
+      "probe_reports_accepted": {
+        "P1": 59,
+        "P2": 59,
+        "P3": 59,
+        "P4": 59
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 29756,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 29724,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 26937,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 26941,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6011,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5973,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5993,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6011,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6011,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6011,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6011,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6012
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6011
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/steady-B2/run-02",
+      "scenario": "steady",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "steady_confirmed_assignments": true,
+        "all_classes_report_goodput_loss_and_rtt": true,
+        "all_four_probes_report_during_measurement": true,
+        "measured_transit_counters": true,
+        "interactive_p95_bulk_goodput_sensor_loss": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "steady",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "confirmed_during_measurement": {
+        "interactive": [
+          "P1"
+        ],
+        "bulk": [
+          "P2"
+        ],
+        "sensor": [
+          "P3"
+        ]
+      },
+      "probe_reports_accepted": {
+        "P1": 61,
+        "P2": 61,
+        "P3": 61,
+        "P4": 61
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 29765,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 29734,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 18229,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 18246,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6009,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5979,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5970,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6010,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6009,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6009,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6010
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6008
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/steady-B2/run-03",
+      "scenario": "steady",
+      "mode": "B2",
+      "verdict": "PASS",
+      "gates": {
+        "six_switches_six_hosts_fourteen_links": true,
+        "ping_all_30": true,
+        "three_starts_within_one_second": true,
+        "initial_confirmed_assignments": true,
+        "steady_confirmed_assignments": true,
+        "all_classes_report_goodput_loss_and_rtt": true,
+        "all_four_probes_report_during_measurement": true,
+        "measured_transit_counters": true,
+        "interactive_p95_bulk_goodput_sensor_loss": true
+      },
+      "service_targets_by_window": [
+        {
+          "window": "steady",
+          "class_id": "interactive",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "bulk",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        },
+        {
+          "window": "steady",
+          "class_id": "sensor",
+          "goodput": true,
+          "loss": true,
+          "rtt": true
+        }
+      ],
+      "first_complete_assignment": {
+        "interactive": "P1",
+        "bulk": "P2",
+        "sensor": "P3"
+      },
+      "confirmed_during_measurement": {
+        "interactive": [
+          "P1"
+        ],
+        "bulk": [
+          "P2"
+        ],
+        "sensor": [
+          "P3"
+        ]
+      },
+      "probe_reports_accepted": {
+        "P1": 61,
+        "P2": 61,
+        "P3": 61,
+        "P4": 61
+      },
+      "forwarding": {
+        "interactive": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 29688,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 29739,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "bulk": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 11580,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 11648,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "sensor": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6012,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6011,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P1": {
+          "expected": "P1",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 5983,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 5973,
+                "P2": 0,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P2": {
+          "expected": "P2",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6011,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 6010,
+                "P3": 0,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P3": {
+          "expected": "P3",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6010,
+                "P4": 0
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 6011,
+                "P4": 0
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        "probe-P4": {
+          "expected": "P4",
+          "segments": [
+            {
+              "from": "t10",
+              "to": "t40",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6010
+              },
+              "passed": true
+            },
+            {
+              "from": "t40",
+              "to": "after",
+              "transit_packet_deltas": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "P4": 6010
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    }
+  ],
+  "uncollected": []
+}
