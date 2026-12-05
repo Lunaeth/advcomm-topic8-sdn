@@ -108,11 +108,13 @@ class Run:
         dt = stop_s - start_s
         data = self.packets[cls].sent_between(a, b) if cls in self.packets else []
         path_data = self.companions[cls].sent_between(a, b) if cls in self.companions else []
+        # Bulk uses the forward probe as its loss estimate. Interactive counts missing echoes; sensor counts missing readings.
         loss_rows = path_data if cls == "bulk" else data
         loss = loss_events = None
         if loss_rows and all(p.lost is not None for p in loss_rows):
             loss_events = sum(p.lost for p in loss_rows)
             loss = 100 * loss_events / len(loss_rows)
+        # Only interactive measures its own RTT. Bulk and sensor use echoes from a probe on the same branch.
         rtt_rows = data if cls == "interactive" else path_data
         rtts = sorted(p.rtt for p in rtt_rows if p.rtt is not None)
         covered = None
@@ -144,6 +146,7 @@ class Run:
             return [("baseline", 1, 10), ("override", 11, self.duration)]
         if self.case == "smoke":
             return [("smoke", 0, self.duration)]
+        # Keep the switch-over period separate from sustained degradation; leave time after restoration before sampling recovery.
         return [("baseline", 10, 30), ("transition", 30, 38), ("degraded_link", 38, 60),
                 ("recovery", 65, self.duration)]
 
