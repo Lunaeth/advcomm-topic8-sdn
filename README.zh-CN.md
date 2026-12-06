@@ -4,7 +4,7 @@
 
 > **课程：** MITS 5200G Advanced Communication Networks（2026 秋季学期）  
 > **仓库地址：** `https://github.com/Lunaeth/advcomm-topic8-sdn`  
-> **当前状态：** 阶段 4 已完成 —— 全链路集成与验证通过（`28/28` 单元测试 PASS；Ubuntu VM `25/25` 轮 B0/B1/B2 实验全 PASS）
+> **当前状态：** 阶段 4 已完成 —— 全链路集成与验证通过（`28/28` 单元测试 PASS；Ubuntu VM `27/27` 轮 B0/B1/B2 实验全 PASS）
 
 ## 1. 项目简介
 
@@ -31,7 +31,7 @@
 
 ### 阶段 4 实测结果总览（`results/m4-final/`）
 
-全套 25 轮验证（`steady B0/B1/B2`、`delay B0/B1/B2`、`bandwidth B2`、`loss B2` 各 3 次重复，加 `infeasible B2` 1 次；[checks.json](results/m4-final/checks.json) 中 **25/25 全部 PASS**）：
+全套 27 轮验证（`steady B0/B1/B2`、`delay B0/B1/B2`、`bandwidth B2`、`loss B2` 与 `infeasible B2` 全部各 3 次重复；[checks.json](results/m4-final/checks.json) 中 **27/27 全部 PASS**，详见 [results/m4-final/README.md](results/m4-final/README.md)）：
 
 | 实验场景 / 统计窗口 | 模式 | Interactive p95 RTT (ms) | Bulk 接收吞吐 (Mbps) | Sensor 前向丢包 (%) | 核心结论 |
 |---|---|---:|---:|---:|---|
@@ -43,9 +43,9 @@
 | **延迟退化 (`38–60 s`)** | `B2` | **`25.63 ± 0.07`** | **`24.99 ± 0.02`** | **`0.00 ± 0.00`** | `3.84–4.86 s` 内切往 `P4`，恢复期 `0` 震荡 |
 | **带宽骤降 (`38–60 s`)** | `B2` | `13.76 ± 0.06` | **`24.99 ± 0.00`** | `0.00 ± 0.00` | `s1–s3` 降至 `10 Mbps` 时 Bulk 切往 `P4` |
 | **丢包飙升 (`38–60 s`)** | `B2` | `13.57 ± 0.21` | `25.02 ± 0.01` | **`0.00 ± 0.00`** | `s1–s4` 升至 `5%` 丢包时 Sensor 切往 `P4` |
-| **不可行约束 (`5 ms` RTT)** | `B2` | `13.69` (`DEGRADED`) | `24.99` | `0.00` | 显式上报 `DEGRADED`，其余两类业务零受扰 |
+| **不可行约束 (`5 ms` RTT)** | `B2` | `16.34 ± 1.45` (`DEGRADED`) | `24.99 ± 0.01` | `0.00 ± 0.00` | 3 轮均显式上报 `DEGRADED`，其余两类业务零受扰 |
 
-汇总表与图表：[summary_metrics.csv](results/m4-final/summary_metrics.csv)、[compare_steady.png](results/m4-final/compare_steady.png)、[compare_delay.png](results/m4-final/compare_delay.png)、[time_series_delay.png](results/m4-final/time_series_delay.png) 及 [delay_b2_run01_evidence/](results/m4-final/delay_b2_run01_evidence/)。
+汇总表与图表：[results/m4-final/README.md](results/m4-final/README.md)、[summary_metrics.csv](results/m4-final/summary_metrics.csv)、[compare_steady.png](results/m4-final/compare_steady.png)、[compare_delay.png](results/m4-final/compare_delay.png)、[time_series_delay.png](results/m4-final/time_series_delay.png)、[delay_b2_run01_evidence/](results/m4-final/delay_b2_run01_evidence/) 及 [infeasible_b2_evidence/](results/m4-final/infeasible_b2_evidence/)。
 
 ### 项目计划与详细设计文档（`docs/`）
 
@@ -54,7 +54,7 @@
 - **预配置 SDN 虚拟机（`.ova`）使用指南：** [中文 PDF](docs/SDN_VM_Setup_Guide_CN.pdf) | [English PDF](docs/SDN_VM_Setup_Guide_EN.pdf)
 - **AI 使用日志：** [docs/AI_Usage_Log.md](docs/AI_Usage_Log.md)
 
-Qingyuan 的[控制器交接说明与实测结果](results/controller_evidence/README.md)记录了底层 OpenFlow 1.3 Barrier 迁移验证证据。
+Qingyuan 的[控制器交接说明](results/controller_evidence/README.md)与 [M4 OpenFlow 收敛证据](results/controller_evidence/m4/README.md)记录了底层 OpenFlow 1.3 Barrier 迁移事务、端口计数增量与收敛拆分。
 
 ---
 
@@ -94,12 +94,14 @@ advcomm-topic8-sdn/
 │   ├── experiment_checks.py      # Automated pass/check gates for all 6 scenarios & B0/B1/B2
 │   ├── run_experiments.py        # Automated runner for smoke, steady, delay, bandwidth, loss, infeasible
 │   ├── analyze.py                # Metric aggregation (mean/SD/p50/p95) and comparison plot generator
+│   ├── observe_controller.py     # Qingyuan: Live OVS transit-port counter recorder during runs
+│   ├── summarize_controller_run.py # Qingyuan: Controller flow-rule, port-delta & convergence extractor
 │   └── demo_commands.sh          # Team: Step-by-step Live Demo & clean-room command cheat sheet
 ├── tests/                        # 28 unit tests (policy, REST API, topology state, barrier migration)
 ├── results/
-│   ├── m4-final/                 # Final 25-run B0/B1/B2 tables, checks.json, PNG plots & flow evidence
-│   └── controller_evidence/      # Low-level OpenFlow migration evidence
-└── docs/                         # Consolidated AI Usage Log and design PDFs
+│   ├── m4-final/                 # Final 27-run B0/B1/B2 tables, checks.json, PNG plots & flow evidence
+│   └── controller_evidence/      # Low-level OpenFlow migration & M4 convergence evidence
+└── docs/                         # Consolidated AI Usage Log, design PDFs, and slide assets
 ```
 
 | 成员 | 负责模块 | 个人开发分支 |
@@ -190,7 +192,9 @@ PY="$(which python3)"
 3. **终端 3 —— 宿主机探针中继（向 `127.0.0.1:8080` 上报实时 RTT/丢包）：**
    ```bash
    source ~/sdn-venv/bin/activate
-   python3 workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
+   PY="$(which python3)"
+   # 由于 Mininet 内的探针 server/client 以 root 运行，中继需使用 sudo "$PY"（或先 chown results/raw/live_demo）
+   sudo "$PY" workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
    ```
 4. **终端 4 —— 查看路由、触发动态链路变更或测试不可行策略：**
    ```bash
@@ -206,7 +210,7 @@ PY="$(which python3)"
 
    # 场景 6 不可行约束检查（显式上报 DEGRADED）
    "$PY" policy/policy_client.py set interactive --max-rtt 5
-   "$PY" policy/policy_client.py routes
+   "$PY" policy/policy_client.py status
    "$PY" policy/policy_client.py set interactive --max-rtt 38
    ```
 

@@ -59,7 +59,9 @@ mininet> h3 /home/mininet/sdn-venv/bin/python3 workloads/sensor_udp.py client --
 --------------------------------------------------------------------------------
 cd ~/advcomm-topic8-sdn
 source ~/sdn-venv/bin/activate
-python3 workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
+PY="$(which python3)"
+# Use sudo "$PY" (or chown results/raw/live_demo) because probes server/client run as root inside Mininet.
+sudo "$PY" workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
 
 [Terminal 4] Live Demo Control Console (Inspect Routes, Flow Tables & Link Changes)
 --------------------------------------------------------------------------------
@@ -69,7 +71,7 @@ PY="$(which python3)"
 
 # 1) Inspect discovered topology, live branch metrics, and current class routes (P1/P2/P3):
 "$PY" policy/policy_client.py status
-"$PY" policy/policy_client.py routes
+"$PY" policy/policy_client.py policies
 
 # 2) Verify OpenFlow 1.3 counters on core transit switches (s2=P1, s3=P2, s4=P3, s5=P4):
 for sw in s1 s2 s3 s4 s5 s6; do echo "=== $sw ==="; sudo ovs-ofctl -O OpenFlow13 --no-names dump-flows "$sw"; done
@@ -77,7 +79,7 @@ for sw in s1 s2 s3 s4 s5 s6; do echo "=== $sw ==="; sudo ovs-ofctl -O OpenFlow13
 # VERIFIED confirms the kernel settings. Check the HTTP notification and the confirmed route separately.
 # 3) Scenario 4 — Degrade P1 delay (2 ms -> 20 ms); interactive moves P1 -> P4 within ~3-5 s:
 sudo "$PY" topology/link_control.py --link s1-s2 --delay 20ms --direction both
-"$PY" policy/policy_client.py routes
+"$PY" policy/policy_client.py status
 
 # 4) Scenario 5 — Restore P1 delay (20 ms -> 2 ms); non-revertive Tier 2 keeps P4 with 0 flapping:
 sudo "$PY" topology/link_control.py --link s1-s2 --delay 2ms --direction both
@@ -92,7 +94,7 @@ sudo "$PY" topology/link_control.py --link s1-s4 --loss 0 --direction both
 
 # 6) Scenario 6 — Unmet / Infeasible Policy Constraint (explicit DEGRADED report):
 "$PY" policy/policy_client.py set interactive --max-rtt 5
-"$PY" policy/policy_client.py routes
+"$PY" policy/policy_client.py status
 "$PY" policy/policy_client.py set interactive --max-rtt 38
 
 # 7) Inspect structured policy decision log:

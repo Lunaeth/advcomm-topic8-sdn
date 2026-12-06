@@ -4,7 +4,7 @@
 
 > **Course:** MITS 5200G Advanced Communication Networks (Fall 2026)  
 > **Repository:** `https://github.com/Lunaeth/advcomm-topic8-sdn`  
-> **Status:** Stage 4 Complete — Integrated & Verified (`28/28` unit tests PASS; `25/25` Ubuntu VM B0/B1/B2 runs PASS)
+> **Status:** Stage 4 Complete — Integrated & Verified (`28/28` unit tests PASS; `27/27` Ubuntu VM B0/B1/B2 runs PASS)
 
 ## 1. Project Overview
 
@@ -31,7 +31,7 @@ This project implements an application-aware Software-Defined Networking (SDN) s
 
 ### Verified Stage 4 Summary (`results/m4-final/`)
 
-Full 25-run verification (`3` repetitions each for `steady B0/B1/B2`, `delay B0/B1/B2`, `bandwidth B2`, `loss B2`, plus `1` run for `infeasible B2`; `0` failures in [checks.json](results/m4-final/checks.json)):
+Full 27-run verification (`3` repetitions each for `steady B0/B1/B2`, `delay B0/B1/B2`, `bandwidth B2`, `loss B2`, and `infeasible B2`; `0` failures in [checks.json](results/m4-final/checks.json); full methodology in [results/m4-final/README.md](results/m4-final/README.md)):
 
 | Scenario / Window | Mode | Interactive p95 RTT (ms) | Bulk Goodput (Mbps) | Sensor Loss (%) | Key Outcome |
 |---|---|---:|---:|---:|---|
@@ -43,9 +43,9 @@ Full 25-run verification (`3` repetitions each for `steady B0/B1/B2`, `delay B0/
 | **Delay Degraded (`38–60 s`)** | `B2` | **`25.63 ± 0.07`** | **`24.99 ± 0.02`** | **`0.00 ± 0.00`** | Moves Interactive to `P4` in `3.84–4.86 s`, `0` recovery flaps |
 | **Bandwidth (`38–60 s`)** | `B2` | `13.76 ± 0.06` | **`24.99 ± 0.00`** | `0.00 ± 0.00` | Moves Bulk `P2 -> P4` when `s1–s3` drops to `10 Mbps` |
 | **Loss (`38–60 s`)** | `B2` | `13.57 ± 0.21` | `25.02 ± 0.01` | **`0.00 ± 0.00`** | Moves Sensor `P3 -> P4` when `s1–s4` rises to `5%` loss |
-| **Infeasible (`5 ms` RTT)** | `B2` | `13.69` (`DEGRADED`) | `24.99` | `0.00` | Explicit `DEGRADED` status; Bulk & Sensor unaffected |
+| **Infeasible (`5 ms` RTT)** | `B2` | `16.34 ± 1.45` (`DEGRADED`) | `24.99 ± 0.01` | `0.00 ± 0.00` | Explicit `DEGRADED` status across 3 runs; Bulk & Sensor unaffected |
 
-Plots and tables: [summary_metrics.csv](results/m4-final/summary_metrics.csv), [compare_steady.png](results/m4-final/compare_steady.png), [compare_delay.png](results/m4-final/compare_delay.png), [time_series_delay.png](results/m4-final/time_series_delay.png), and [delay_b2_run01_evidence/](results/m4-final/delay_b2_run01_evidence/).
+Plots and tables: [results/m4-final/README.md](results/m4-final/README.md), [summary_metrics.csv](results/m4-final/summary_metrics.csv), [compare_steady.png](results/m4-final/compare_steady.png), [compare_delay.png](results/m4-final/compare_delay.png), [time_series_delay.png](results/m4-final/time_series_delay.png), [delay_b2_run01_evidence/](results/m4-final/delay_b2_run01_evidence/), and [infeasible_b2_evidence/](results/m4-final/infeasible_b2_evidence/).
 
 ### Project Plan & Design Documents (`docs/`)
 
@@ -54,7 +54,7 @@ Plots and tables: [summary_metrics.csv](results/m4-final/summary_metrics.csv), [
 - **Pre-Configured SDN VM (`.ova`) Setup Guide:** [English PDF](docs/SDN_VM_Setup_Guide_EN.pdf) | [中文 PDF](docs/SDN_VM_Setup_Guide_CN.pdf)
 - **AI Usage Log:** [docs/AI_Usage_Log.md](docs/AI_Usage_Log.md)
 
-Qingyuan's [controller handoff and measured forwarding results](results/controller_evidence/README.md) document the low-level OpenFlow 1.3 barrier transaction evidence.
+Qingyuan's [controller handoff](results/controller_evidence/README.md) and [M4 OpenFlow evidence](results/controller_evidence/m4/README.md) document the low-level OpenFlow 1.3 barrier transactions, port deltas, and convergence breakdown.
 
 ---
 
@@ -94,12 +94,14 @@ advcomm-topic8-sdn/
 │   ├── experiment_checks.py      # Automated pass/check gates for all 6 scenarios & B0/B1/B2
 │   ├── run_experiments.py        # Automated runner for smoke, steady, delay, bandwidth, loss, infeasible
 │   ├── analyze.py                # Metric aggregation (mean/SD/p50/p95) and comparison plot generator
+│   ├── observe_controller.py     # Qingyuan: Live OVS transit-port counter recorder during runs
+│   ├── summarize_controller_run.py # Qingyuan: Controller flow-rule, port-delta & convergence extractor
 │   └── demo_commands.sh          # Team: Step-by-step Live Demo & clean-room command cheat sheet
 ├── tests/                        # 28 unit tests (policy, REST API, topology state, barrier migration)
 ├── results/
-│   ├── m4-final/                 # Final 25-run B0/B1/B2 tables, checks.json, PNG plots & flow evidence
-│   └── controller_evidence/      # Low-level OpenFlow migration evidence
-└── docs/                         # Consolidated AI Usage Log and design PDFs
+│   ├── m4-final/                 # Final 27-run B0/B1/B2 tables, checks.json, PNG plots & flow evidence
+│   └── controller_evidence/      # Low-level OpenFlow migration & M4 convergence evidence
+└── docs/                         # Consolidated AI Usage Log, design PDFs, and slide assets
 ```
 
 | Member | Owned Area | Primary Branch |
@@ -190,7 +192,9 @@ Use `scripts/experiment_controller.py` (which integrates Qingyuan's `MilestoneCo
 3. **Terminal 3 — Host Probe Relay:**
    ```bash
    source ~/sdn-venv/bin/activate
-   python3 workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
+   PY="$(which python3)"
+   # Use sudo "$PY" (or chown results/raw/live_demo) because probes server/client run as root inside Mininet
+   sudo "$PY" workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
    ```
 4. **Terminal 4 — Inspect Routes, Trigger Runtime Link Changes, or Test Infeasible Policies:**
    ```bash
@@ -206,7 +210,7 @@ Use `scripts/experiment_controller.py` (which integrates Qingyuan's `MilestoneCo
 
    # Example Scenario 6 infeasible constraint check (explicit DEGRADED status)
    "$PY" policy/policy_client.py set interactive --max-rtt 5
-   "$PY" policy/policy_client.py routes
+   "$PY" policy/policy_client.py status
    "$PY" policy/policy_client.py set interactive --max-rtt 38
    ```
 
