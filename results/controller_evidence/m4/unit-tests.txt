@@ -1,0 +1,34 @@
+test_barriers_drain_and_class_isolation (test_path_migration.MigrationTests.test_barriers_drain_and_class_isolation) ... ok
+test_first_b2_assignment_is_confirmed_after_both_ingresses (test_path_migration.MigrationTests.test_first_b2_assignment_is_confirmed_after_both_ingresses) ... ok
+test_flowmod_error_during_stage_and_rollback_timeout (test_path_migration.MigrationTests.test_flowmod_error_during_stage_and_rollback_timeout) ... ok
+test_missing_old_path_after_disconnect_withdraws_only_this_class (test_path_migration.MigrationTests.test_missing_old_path_after_disconnect_withdraws_only_this_class) ... ok
+test_partial_ingress_error_restores_old_route (test_path_migration.MigrationTests.test_partial_ingress_error_restores_old_route) ... ok
+test_target_switch_reconnect_rejects_old_reply_and_restores_origin (test_path_migration.MigrationTests.test_target_switch_reconnect_rejects_old_reply_and_restores_origin) ... ok
+test_all_endpoints_return_utf8_json_and_expected_schemas (test_policy_api.PolicyAPITest.test_all_endpoints_return_utf8_json_and_expected_schemas) ... ok
+test_policy_client_cli_end_to_end (test_policy_api.PolicyAPITest.test_policy_client_cli_end_to_end) ... ok
+test_post_link_events_and_probe_metrics_validation (test_policy_api.PolicyAPITest.test_post_link_events_and_probe_metrics_validation) ... ok
+test_put_policy_scenario6_and_error_codes (test_policy_api.PolicyAPITest.test_put_policy_scenario6_and_error_codes) ... ok
+test_barrier_reentrancy_guard_blocks_overlapping_switch (test_routing_policy.RoutingPolicyEngineTest.test_barrier_reentrancy_guard_blocks_overlapping_switch) ... ok
+test_initial_static_separation_p1_p2_p3 (test_routing_policy.RoutingPolicyEngineTest.test_initial_static_separation_p1_p2_p3) ... ok
+test_milestone_controller_bridge_adapts_queue_and_snapshot (test_routing_policy.RoutingPolicyEngineTest.test_milestone_controller_bridge_adapts_queue_and_snapshot) ... ok
+test_mode_b0_single_path_baseline_never_adapts (test_routing_policy.RoutingPolicyEngineTest.test_mode_b0_single_path_baseline_never_adapts) ... ok
+test_mode_b1_waits_for_all_probes_then_locks_permanently (test_routing_policy.RoutingPolicyEngineTest.test_mode_b1_waits_for_all_probes_then_locks_permanently) ... ok
+test_null_rtt_on_100_pct_loss_marks_branch_infeasible_safely (test_routing_policy.RoutingPolicyEngineTest.test_null_rtt_on_100_pct_loss_marks_branch_infeasible_safely) ... ok
+test_scenario1_initializing_before_probes (test_routing_policy.RoutingPolicyEngineTest.test_scenario1_initializing_before_probes) ... ok
+test_scenario4a_p1_delay_spike_moves_interactive_to_p4_only (test_routing_policy.RoutingPolicyEngineTest.test_scenario4a_p1_delay_spike_moves_interactive_to_p4_only) ... ok
+test_scenario4b_p2_bandwidth_drop_moves_bulk_to_p4_immediately (test_routing_policy.RoutingPolicyEngineTest.test_scenario4b_p2_bandwidth_drop_moves_bulk_to_p4_immediately) ... ok
+test_scenario4c_p3_loss_spike_moves_sensor_to_p4_only (test_routing_policy.RoutingPolicyEngineTest.test_scenario4c_p3_loss_spike_moves_sensor_to_p4_only) ... ok
+test_scenario5_recovery_causes_zero_oscillation (test_routing_policy.RoutingPolicyEngineTest.test_scenario5_recovery_causes_zero_oscillation) ... ok
+test_scenario6_infeasible_policy_immediate_degraded_and_recovery (test_routing_policy.RoutingPolicyEngineTest.test_scenario6_infeasible_policy_immediate_degraded_and_recovery) ... ok
+test_single_violation_does_not_preempt_spare_path_p4 (test_routing_policy.RoutingPolicyEngineTest.test_single_violation_does_not_preempt_spare_path_p4)
+An unconfirmed 1st violation on bulk must not occupy P4 ahead of interactive. ... ok
+test_complete_connected_topology_and_serializable_snapshot (test_topology_state.TopologyTests.test_complete_connected_topology_and_serializable_snapshot) ... ok
+test_discovery_path_and_reconnect (test_topology_state.TopologyTests.test_discovery_path_and_reconnect) ... ok
+test_multipart_then_rate_and_removed_port (test_topology_state.TopologyTests.test_multipart_then_rate_and_removed_port) ... ok
+test_port_rewire_and_late_old_delete (test_topology_state.TopologyTests.test_port_rewire_and_late_old_delete) ... ok
+test_reset_timeout_reconnect_and_reserved_fields (test_topology_state.TopologyTests.test_reset_timeout_reconnect_and_reserved_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 2.480s
+
+OK

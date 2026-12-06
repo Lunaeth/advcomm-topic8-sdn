@@ -85,6 +85,7 @@ class TopologyState:
         ingress = src["port"]
         for left, right in zip(nodes, nodes[1:]):
             ports = self.links.get((left, right))
+            # Both directions must describe the same cable before we install a return path.
             if ports is None or self.links.get((right, left)) != ports[::-1]:
                 return []
             hops.append((left, ingress, ports[0]))

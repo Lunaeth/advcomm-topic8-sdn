@@ -1,0 +1,13 @@
+Measured revision: f0f6428edf309688d3da42166c57a0cf09b54fff (Lunaeth/advcomm-topic8-sdn main).
+The measured source originated from git archive of this revision. Guest-computed hashes of all 35 Python/configuration files under controller, policy, scripts, tests, topology, workloads and config matched the exported revision.
+Host: Windows; guest: newly provisioned local Ubuntu 24.04.5 LTS minimal VirtualBox VM, 2 virtual CPUs, 1792 MiB, Ubuntu generic kernel 6.8.0-151. The shared group5sdn image was unavailable locally.
+Ubuntu image: https://cloud-images.ubuntu.com/minimal/releases/noble/release/ubuntu-24.04-minimal-cloudimg-amd64.img
+Ubuntu image SHA-256: 104057a8e744fa36b713544e6b8e73dc7af2ecbfd4fc24914b518b708906041d (checked against Canonical SHA256SUMS).
+Python 3.12.3; OS-Ken 3.1.0; Mininet 2.3.0; Open vSwitch 3.3.9. The workload resolved iperf3 and libiperf from an isolated 3.18 prefix. Its native client JSON also reports iperf 3.18.
+iperf source: https://downloads.es.net/pub/iperf/iperf-3.18.tar.gz
+iperf source SHA-256: c0618175514331e766522500e20c94bfb293b4424eb27d7207fb427b88d20bab (checked against the ESnet SHA256 file).
+Trial source, project configuration and traffic parameters remained identical across repetitions. Each run launched a fresh controller and topology on the same guest boot.
+Per-run command, from the repository root using the project Python:
+  python scripts/run_experiments.py --scenario delay --mode B2 --calibrate-probes --out /tmp/qingyuan-m4-20261204/data/run-NN
+Unit tests: python -m unittest discover -s tests -v
+Separately running at each experiment: observer.py sampled the runner's controller_snapshot.json and called ovs-ofctl -O OpenFlow13 --no-names dump-ports on s2 through s5 after flow/qdisc checkpoints. The file hashes and observed times accompany the raw run folders.

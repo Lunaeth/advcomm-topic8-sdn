@@ -1,0 +1,787 @@
+[
+  {
+    "run": "run-01",
+    "mode": "B2",
+    "scenario": "delay",
+    "state": "collected",
+    "duration_s": 90,
+    "error": null,
+    "source_sha256": {
+      "manifest.json": "a5d3a0c211c71c8c13e421177c41d96a5d2d8dc318e267be29dade0580274f9f",
+      "policies.json": "71258aaecc96eceb8bc0d777bb99a1e4342fffad82239a29b22cc6539c471a54",
+      "scenarios.json": "949c8b47aece262f4454f66a0be4cf307b7f96e1f79afeb29856d0f3937d1540",
+      "team_sources.json": "356fa3445c270efd2306541e82c9640646ba67cb7f67f41a14441ce604009d4f",
+      "events.jsonl": "b098bcbb154f1dfa4d915c61c60179351e37819048c3919bd5ca84552d109eee",
+      "analysis/checks.json": "39e6879d9cb8628114342cc2a22ec974f83ad91b9b061e96b6d87f2398c8d290",
+      "analysis/trial_metrics.csv": "4c92dbb6fdaabe87c3017e4536a6f8344f54b9db688889796157344292f6fcab",
+      "pingall.txt": "8bdba851b2f176838c863fd970026fddf0b6f394d52c89d65aeab57f568e748d",
+      "s1_setup_topology.json": "7343c9445fc0bbe6d26e7b9385b5a6e3ca535aa559e349d7ec7d5b71048486c4",
+      "link_control.log": "972b93a2f55aba31dffaea8ed76303daf857377d272a0b6b04c80c302f2f546e",
+      "route_decisions.jsonl": "1a9a376527c7bb481ed227b3bfe4a8f64693bed57cf91e0b0d6c0278d19e0eb6",
+      "routes.jsonl": "c34c315ae53a34b285ff519a8a977898295c73fd5d90f1a6010e6e3ceee7e567",
+      "controller.log": "5c3ab74a683ac759220a745e84d242221dfa04e59c5cf5d5554542c57f2d96c9",
+      "probes/windows.jsonl": "8aa33df9d4d6fc1c6e8cffc2675e987b5c964eef38489863b0d03049f455afd7",
+      "probes/posts.jsonl": "8f710e15ebed782ca747378c7f0f6dbf3a987d7e752181b4c8788eee69545d59",
+      "controller-port-samples.jsonl": "3fc34f56556fb2d623666bf916c26ad53461d11bf11101c82c1d9b55095def4c",
+      "controller-ovs-ports.jsonl": "c96733ef80727b15c87f462c7b2050fc46f02a643ef221310dfb83c5ecdacd47",
+      "flows-after.txt": "893dd4ae78d4801fdd03255471d9d54c58de029a6f8bc5cf204173f1324c855a",
+      "flows-before.txt": "20c0622e4f391ddd0f907b7a2578b95bdf5c62a00e4f6f2dd7bda6a60463e2ad",
+      "flows-t10.txt": "43ae82fd53a213934f8658c24533f711ca25439f66109c1ec1d5b954318b3f5c",
+      "flows-t29.txt": "e13d4a355957085ef9440f37d56d2266f1b018c1592d2252c3065057a4b7818f",
+      "flows-t38.txt": "886dafaf53b54585b131492d1923f8106ccbb2e1b65bdd37367e94112a163c49",
+      "flows-t59.txt": "dc42b3e9b83ca1078ee46be0d08c8f6bdc3b7eb5f315de584d1b56ce69713a45",
+      "flows-t68.txt": "a1b48e61a2ce38e524a8ff28597333d5271f4d4684e854310d7ee6803566d2b4",
+      "qdiscs-after.json": "10e76fb9eae2b35ddd4f5d73934066bfdbb2b2ea6d2e99d57a2138a7f110bd43",
+      "qdiscs-before.json": "8b72057dcbffa8de334da7a3eb679ec532a5ec9df3e398b7cab5471a8db2f296",
+      "qdiscs-t10.json": "91232a9e590e48a84b0274f99ad7570f83978fa43c7f2973c4551de3a2b1a711",
+      "qdiscs-t29.json": "24494bb43d77cdbdc5f1fb9131265016babf9c6fe381586e7affdcf50ecf9917",
+      "qdiscs-t38.json": "c800318646b7c507f76b46b97e5b643de4d7ac8fd1c35ee304dc366feeae0393",
+      "qdiscs-t59.json": "75ec4d8042727c313f13157a8d9c8c11983f1c0d59473d19c18dd68793d8fc63",
+      "qdiscs-t68.json": "5e7b53146b3cc4ae828cf6fc14d3a567fc12748c9735ce862d3a80613f8383f1"
+    },
+    "flow_checkpoints": [
+      "before",
+      "t10",
+      "t29",
+      "t38",
+      "t59",
+      "t68",
+      "after"
+    ],
+    "transactions": [
+      {
+        "class_id": "interactive",
+        "old_branch": null,
+        "new_branch": "P1",
+        "requested_mono_s": 176.580578,
+        "terminal": "complete",
+        "terminal_mono_s": 176.589645,
+        "confirmed_branch": "P1",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 176.581779,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 176.58559
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 176.586949,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 176.589469
+          }
+        ]
+      },
+      {
+        "class_id": "bulk",
+        "old_branch": null,
+        "new_branch": "P2",
+        "requested_mono_s": 176.680002,
+        "terminal": "complete",
+        "terminal_mono_s": 176.687241,
+        "confirmed_branch": "P2",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 176.68092,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 176.685225
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 176.685826,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 176.687104
+          }
+        ]
+      },
+      {
+        "class_id": "sensor",
+        "old_branch": null,
+        "new_branch": "P3",
+        "requested_mono_s": 176.781469,
+        "terminal": "complete",
+        "terminal_mono_s": 176.788818,
+        "confirmed_branch": "P3",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 176.782341,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 176.785723
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 176.78628,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 176.78867
+          }
+        ]
+      },
+      {
+        "class_id": "interactive",
+        "old_branch": "P1",
+        "new_branch": "P4",
+        "requested_mono_s": 209.659536,
+        "terminal": "complete",
+        "terminal_mono_s": 210.74193,
+        "confirmed_branch": "P4",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 209.660274,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 209.663935
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 209.666506,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 209.667487
+          },
+          {
+            "phase": "drain",
+            "step": null,
+            "mono_s": 209.667585
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "cleanup",
+            "mono_s": 210.737166,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "cleanup",
+            "mono_s": 210.739737
+          }
+        ]
+      },
+      {
+        "class_id": "bulk",
+        "old_branch": "P2",
+        "new_branch": "P4",
+        "requested_mono_s": 271.788217,
+        "terminal": "failed",
+        "terminal_mono_s": 272.02326,
+        "confirmed_branch": null,
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 271.788972,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 271.844241
+          },
+          {
+            "phase": "error",
+            "step": "stage",
+            "mono_s": 271.848157
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "isolate",
+            "mono_s": 271.855711,
+            "flowmods": 6
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "isolate",
+            "mono_s": 272.02316
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "run-02",
+    "mode": "B2",
+    "scenario": "delay",
+    "state": "collected",
+    "duration_s": 90,
+    "error": null,
+    "source_sha256": {
+      "manifest.json": "857b1f90832bab9ca30084f988eda21d0df1ba7a5970d20c1eb1cc18982cb9bb",
+      "policies.json": "71258aaecc96eceb8bc0d777bb99a1e4342fffad82239a29b22cc6539c471a54",
+      "scenarios.json": "949c8b47aece262f4454f66a0be4cf307b7f96e1f79afeb29856d0f3937d1540",
+      "team_sources.json": "356fa3445c270efd2306541e82c9640646ba67cb7f67f41a14441ce604009d4f",
+      "events.jsonl": "a32f6cc2e1e308ad90d2402766f59a74512185cfec06137217c37bb609d1df19",
+      "analysis/checks.json": "8b63114567d057bde7ea1dca1c66ee24ad5d7a17586d3bd6dde8c01c3cfe8107",
+      "analysis/trial_metrics.csv": "5673bb35405e4bd6d1f58a82c25938478f0914d0026b3061064751dd95f7e755",
+      "pingall.txt": "4e1048e670f26c6771ed8507fdf434eaeb7dd529fe36e82faae377c9ad5f9bf5",
+      "s1_setup_topology.json": "f28ac260acba761942f2ade2992dcb206fe09d2212dadfa2c2042bb7fef72f5b",
+      "link_control.log": "972b93a2f55aba31dffaea8ed76303daf857377d272a0b6b04c80c302f2f546e",
+      "route_decisions.jsonl": "de37b011f1b1d6227a85f6160a767a5862b36dd98aa8034f4f660936c1baffc4",
+      "routes.jsonl": "6ab0ef8056e877e72d76490df92a270d6c3d42f92320f1a17c8f6000a91ee0c9",
+      "controller.log": "669ec30e263d22dc50d08a7d51c506f52dc8bb1ed9e33f2e8376dca9515a1b6c",
+      "probes/windows.jsonl": "0dc647a728ea099ccb30ec6011b359d0c496cd5d81afaf8333d68179dbdd5175",
+      "probes/posts.jsonl": "5b1aca6ffa62b28a066dd0b5ea3f5010c386c32f7d4b19914b3e6e0f2c6b801d",
+      "controller-port-samples.jsonl": "46fa4556a030e3098eca3eef589887194a97768791869eaa0b24cbf14383ccb8",
+      "controller-ovs-ports.jsonl": "a78d88201dcf6d4f2807517d71cd8c5a5fec48c2df0f826c4a0e754c781698bb",
+      "flows-after.txt": "11d22fad198f997c7c24982545f4334d5d6acc9742759628e11717d56839826b",
+      "flows-before.txt": "6662fff9823a1f7eae8b9ee63e9600bb3725c7f7d024708aa954eef22245fd2e",
+      "flows-t10.txt": "72c4414754fd828bc5737c550c6c780f931d91647343040449c566dea5eca174",
+      "flows-t29.txt": "7b180b6fd1666d5f37d9612134c0681a0825254f54ea0fe4e67daab83583633f",
+      "flows-t38.txt": "4f29cf182149f79986475e0cda5134707325d137ea4f8ec02196d8ae11f1337a",
+      "flows-t59.txt": "c2521717ebd613069518a634817f465ffdcd810676916c0e964b62e2fefa5425",
+      "flows-t68.txt": "6ff2fc4e19066f6830652625fade08d208478eb3158fb21fc03bb36a077d93eb",
+      "qdiscs-after.json": "42b4f66ff13be1d8cc91f02175b95da6f550103c500c065801b8703fd8724eb8",
+      "qdiscs-before.json": "f9f1768c7d300a49587227b5c80e141765860ff7d821ecfc20d8c7ae1cf02b9f",
+      "qdiscs-t10.json": "e489b037a6d3d151acefdeb4146b79b313fe3e1094681afd4bb01bfc08eca7d8",
+      "qdiscs-t29.json": "2ec8bc9e456437bea60835708b4c3ad1e5512495c941c294bfb66ab8efb0a446",
+      "qdiscs-t38.json": "b01c6ec99c2086d6e7c1fd3fc745dd612bd7dc814c7f69dbd8d4bf60cd873369",
+      "qdiscs-t59.json": "4207ce3c2a1a8e709854688610ac003c43efac5afa304b753d0fa6fe2bde46ba",
+      "qdiscs-t68.json": "0c67c25a2fbc9059004930a709309a769dfe81ac12d8174d959fc14c5076e4d6"
+    },
+    "flow_checkpoints": [
+      "before",
+      "t10",
+      "t29",
+      "t38",
+      "t59",
+      "t68",
+      "after"
+    ],
+    "transactions": [
+      {
+        "class_id": "interactive",
+        "old_branch": null,
+        "new_branch": "P1",
+        "requested_mono_s": 289.778276,
+        "terminal": "complete",
+        "terminal_mono_s": 289.793429,
+        "confirmed_branch": "P1",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 289.77954,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 289.783634
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 289.788293,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 289.793224
+          }
+        ]
+      },
+      {
+        "class_id": "bulk",
+        "old_branch": null,
+        "new_branch": "P2",
+        "requested_mono_s": 289.848418,
+        "terminal": "complete",
+        "terminal_mono_s": 289.858029,
+        "confirmed_branch": "P2",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 289.849854,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 289.852586
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 289.85642,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 289.857869
+          }
+        ]
+      },
+      {
+        "class_id": "sensor",
+        "old_branch": null,
+        "new_branch": "P3",
+        "requested_mono_s": 289.948891,
+        "terminal": "complete",
+        "terminal_mono_s": 289.960051,
+        "confirmed_branch": "P3",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 289.952085,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 289.956527
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 289.957676,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 289.959781
+          }
+        ]
+      },
+      {
+        "class_id": "bulk",
+        "old_branch": "P2",
+        "new_branch": "P4",
+        "requested_mono_s": 311.819203,
+        "terminal": "complete",
+        "terminal_mono_s": 312.900042,
+        "confirmed_branch": "P4",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 311.81995,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 311.822036
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 311.822488,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 311.824898
+          },
+          {
+            "phase": "drain",
+            "step": null,
+            "mono_s": 311.824992
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "cleanup",
+            "mono_s": 312.896833,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "cleanup",
+            "mono_s": 312.899922
+          }
+        ]
+      },
+      {
+        "class_id": "interactive",
+        "old_branch": "P1",
+        "new_branch": "P3",
+        "requested_mono_s": 322.839038,
+        "terminal": "complete",
+        "terminal_mono_s": 323.923812,
+        "confirmed_branch": "P3",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 322.839818,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 322.841703
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 322.84347,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 322.848618
+          },
+          {
+            "phase": "drain",
+            "step": null,
+            "mono_s": 322.848751
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "cleanup",
+            "mono_s": 323.920825,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "cleanup",
+            "mono_s": 323.923318
+          }
+        ]
+      },
+      {
+        "class_id": "sensor",
+        "old_branch": "P3",
+        "new_branch": "P2",
+        "requested_mono_s": 324.02168,
+        "terminal": "complete",
+        "terminal_mono_s": 325.036425,
+        "confirmed_branch": "P2",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 324.022415,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 324.023511
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 324.024018,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 324.026844
+          },
+          {
+            "phase": "drain",
+            "step": null,
+            "mono_s": 324.026986
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "cleanup",
+            "mono_s": 325.034454,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "cleanup",
+            "mono_s": 325.036303
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "run-03",
+    "mode": "B2",
+    "scenario": "delay",
+    "state": "collected",
+    "duration_s": 90,
+    "error": null,
+    "source_sha256": {
+      "manifest.json": "51c545f4fb62f5b68be62ffcad5d7fc93c8dd558a23f0e574d07a1afdeababc5",
+      "policies.json": "71258aaecc96eceb8bc0d777bb99a1e4342fffad82239a29b22cc6539c471a54",
+      "scenarios.json": "949c8b47aece262f4454f66a0be4cf307b7f96e1f79afeb29856d0f3937d1540",
+      "team_sources.json": "356fa3445c270efd2306541e82c9640646ba67cb7f67f41a14441ce604009d4f",
+      "events.jsonl": "6d797c0d0f7f5ad704862e23bb0b54bc2f4434ea34a217e6f0438b2685af1a38",
+      "analysis/checks.json": "47a788c6339f5367589ad87c6d9ccdfb01559345c6ab1a31aafb1fc08143a7c2",
+      "analysis/trial_metrics.csv": "4f477af147a17f9fec2a62970d380cdf649473126822f67d697a6de72d1c5bb7",
+      "pingall.txt": "98ceb5c19e0d0cd64cfccadc28b858a118bca50eb2814dab36f6d6086fe42101",
+      "s1_setup_topology.json": "37b8f3f04c7a7d4cebf0aac28ed5ee022f5c9b8cb153663074ea3386a19eb8fc",
+      "link_control.log": "972b93a2f55aba31dffaea8ed76303daf857377d272a0b6b04c80c302f2f546e",
+      "route_decisions.jsonl": "fff8524ad3540b3fde0c748b294b0422ddd09a2c55143424a6e032fb3dd207d8",
+      "routes.jsonl": "8bb1116713d78c01d7a090ee478122ad13be898225d82c2c2813e59d274edd9b",
+      "controller.log": "8296e7a7c574df45181ff95c33d2ee36786a22cd6b4a7db87a4033ab956fe435",
+      "probes/windows.jsonl": "371a419ba1edab16298a3703c88eb35828bd1b402f550203ab0ae1f8e801758e",
+      "probes/posts.jsonl": "7655e4d1847dba0fa750fde44e468c18533af3e21a069caaefbe375b465e4d52",
+      "controller-port-samples.jsonl": "f169db7295cfa4de898587b93bc83a281bbec3f9604fe55a5c203de5b11f4526",
+      "controller-ovs-ports.jsonl": "56cdf67306c78e6914c9b3f7d2e76f422d4d47338d0ed21ce67fa6bd37f451f6",
+      "flows-after.txt": "6b3802c10bcccef75a60d35e52391169cb783678a45e498460b0e03b244858dc",
+      "flows-before.txt": "47864a22f9804f8af12f0e509ef6263773b44612ba88d101a2db38f172b1b8b4",
+      "flows-t10.txt": "0bb82f46469d8f756ed3d534f870c24345360cb3d5580dbf63f962976a8d852e",
+      "flows-t29.txt": "388709e69bcf7e85e2dfdc2387977d37accea9f08cf80405124bfa4a288e3c09",
+      "flows-t38.txt": "d2c24833f01d3d2e989f0e87ef073138587fd6e0b928afb72b8bf36cad282ef8",
+      "flows-t59.txt": "6f6fb0e381d24ff599d459c057069af71c930b1e3b2bdf3d814e9bd3e0d3f5d4",
+      "flows-t68.txt": "cae95117944214291be713248f2e2d950526a1f14f46c594c5c131540803245d",
+      "qdiscs-after.json": "659aee3625a17b6f2ee434e096f129ab3bc917937e5e40c3833844a79a281586",
+      "qdiscs-before.json": "f1b28760d53bbfb97c5740478a1741f8c4fbed261061fc0b57612404225367b8",
+      "qdiscs-t10.json": "093f24a690c9a32244b3db416ea46c95fd58a02127178736e87798f40826f508",
+      "qdiscs-t29.json": "4644cb3925e7219844c25df0cff8fbb55b324c2146f767a80d25a8c3e7d53c12",
+      "qdiscs-t38.json": "908502ef5435a008814c476735e5ccb63945d8c75dea1889905500a3b12caa7c",
+      "qdiscs-t59.json": "41efb1a8bb525b686411b7b7265327ec6a32057240f286a807e4061938a3393c",
+      "qdiscs-t68.json": "8e050073071800fde17f46b643de768366fd681e489ce2a779efa8ae4857f0ed"
+    },
+    "flow_checkpoints": [
+      "before",
+      "t10",
+      "t29",
+      "t38",
+      "t59",
+      "t68",
+      "after"
+    ],
+    "transactions": [
+      {
+        "class_id": "interactive",
+        "old_branch": null,
+        "new_branch": "P1",
+        "requested_mono_s": 400.115179,
+        "terminal": "complete",
+        "terminal_mono_s": 400.120395,
+        "confirmed_branch": "P1",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 400.115907,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 400.117319
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 400.117783,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 400.120273
+          }
+        ]
+      },
+      {
+        "class_id": "bulk",
+        "old_branch": null,
+        "new_branch": "P2",
+        "requested_mono_s": 400.209654,
+        "terminal": "complete",
+        "terminal_mono_s": 400.214327,
+        "confirmed_branch": "P2",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 400.210673,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 400.212603
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 400.21305,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 400.214216
+          }
+        ]
+      },
+      {
+        "class_id": "sensor",
+        "old_branch": null,
+        "new_branch": "P3",
+        "requested_mono_s": 400.310473,
+        "terminal": "complete",
+        "terminal_mono_s": 400.313984,
+        "confirmed_branch": "P3",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 400.311208,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 400.312425
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 400.312817,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 400.313884
+          }
+        ]
+      },
+      {
+        "class_id": "interactive",
+        "old_branch": "P1",
+        "new_branch": "P4",
+        "requested_mono_s": 433.180112,
+        "terminal": "complete",
+        "terminal_mono_s": 434.234829,
+        "confirmed_branch": "P4",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 433.181154,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 433.182903
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 433.18343,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 433.18501
+          },
+          {
+            "phase": "drain",
+            "step": null,
+            "mono_s": 433.185125
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "cleanup",
+            "mono_s": 434.233893,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "cleanup",
+            "mono_s": 434.234717
+          }
+        ]
+      },
+      {
+        "class_id": "interactive",
+        "old_branch": "P4",
+        "new_branch": "P1",
+        "requested_mono_s": 493.37909,
+        "terminal": "complete",
+        "terminal_mono_s": 494.518542,
+        "confirmed_branch": "P1",
+        "stages": [
+          {
+            "phase": "rule_install_sent",
+            "step": "stage",
+            "mono_s": 493.396772,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "stage",
+            "mono_s": 493.400083
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "switch_ingress",
+            "mono_s": 493.400443,
+            "flowmods": 2
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "switch_ingress",
+            "mono_s": 493.402839
+          },
+          {
+            "phase": "drain",
+            "step": null,
+            "mono_s": 493.402914
+          },
+          {
+            "phase": "rule_install_sent",
+            "step": "cleanup",
+            "mono_s": 494.503323,
+            "flowmods": 4
+          },
+          {
+            "phase": "barrier_confirmed",
+            "step": "cleanup",
+            "mono_s": 494.518409
+          }
+        ]
+      }
+    ]
+  }
+]
