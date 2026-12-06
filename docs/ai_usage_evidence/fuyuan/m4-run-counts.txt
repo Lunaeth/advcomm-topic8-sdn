@@ -1,0 +1,17 @@
+Scenario     Mode  Runs  Verdicts
+bandwidth    B2      3  PASS=3
+delay        B0      3  PASS=3
+delay        B1      3  PASS=3
+delay        B2      3  PASS=3
+infeasible   B2      1  PASS=1
+loss         B2      3  PASS=3
+steady       B0      3  PASS=3
+steady       B1      3  PASS=3
+steady       B2      3  PASS=3
+
+B2 delay details
+run-01 PASS all gates passed
+run-02 PASS all gates passed
+run-03 PASS all gates passed
+
+Uncollected: []

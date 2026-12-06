@@ -1,0 +1,3 @@
+VM available CPUs 2 scheduler 0
+nice receiver Mbps 21.99 sender CPU % 100.1 max timer gap ms 1001.2
+quota receiver Mbps 10.59 sender CPU % 17.2 max timer gap ms 682.9

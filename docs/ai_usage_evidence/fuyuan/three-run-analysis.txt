@@ -1,0 +1,21 @@
+Connectivity: 30/30 ordered host pairs.
+Probe calibration: 8.004 s. First calibration probe to application launch: 11.005 s.
+Three applications launched for 40 s, 3.000 s after the timed probes.
+LLDP at 0.0 s: 8/8 reciprocal core links.
+LLDP at measurement end: 8/8 reciprocal core links.
+Application starts from t0: interactive 0.167 s, bulk [0.359, 0.412] s, sensor 0.153 s. Maximum spread 0.259 s (iperf3 stream creation and test start).
+COLLECTED: infeasible, B2; /home/mininet/topic8-m4-infeasible-qd8LvXgc/infeasible-B2/run-03
+B2 infeasible: PASS
+Analysis: /home/mininet/topic8-m4-infeasible-qd8LvXgc/infeasible-B2/run-03/analysis
+
+B2 infeasible: PASS
+B2 infeasible: PASS
+B2 infeasible: PASS
+Analysis: /home/mininet/topic8-m4-infeasible-qd8LvXgc/analysis-n3
+scenario,mode,window,class_id,runs
+infeasible,B2,baseline,bulk,3
+infeasible,B2,baseline,interactive,3
+infeasible,B2,baseline,sensor,3
+infeasible,B2,override,bulk,3
+infeasible,B2,override,interactive,3
+infeasible,B2,override,sensor,3

@@ -1,0 +1,16 @@
+Original: /home/mininet/advcomm-topic8-sdn/results/raw/m4/infeasible-B2
+  Evidence unavailable: [Errno 2] No such file or directory: '/home/mininet/advcomm-topic8-sdn/results/raw/m4/infeasible-B2/manifest.json'
+
+New 1: /home/mininet/topic8-m4-infeasible-qd8LvXgc/infeasible-B2/run-01
+  Scenario, mode, duration: infeasible B2 40
+  Calibration / timed probe lead (s): 8.01 3.0
+  Team code and config signature: 821f47562c8a1b01
+  iperf3 client / server: iperf 3.18 iperf 3.18
+  Scheduled changes: [(10, {'at_s': 10, 'override': {'class_id': 'interactive', 'max_p95_rtt_ms': 5.0}})]
+
+New 2: /home/mininet/topic8-m4-infeasible-qd8LvXgc/infeasible-B2/run-02
+  Scenario, mode, duration: infeasible B2 40
+  Calibration / timed probe lead (s): 8.01 3.0
+  Team code and config signature: 821f47562c8a1b01
+  iperf3 client / server: iperf 3.18 iperf 3.18
+  Scheduled changes: [(10, {'at_s': 10, 'override': {'class_id': 'interactive', 'max_p95_rtt_ms': 5.0}})]

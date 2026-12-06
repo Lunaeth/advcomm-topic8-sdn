@@ -1,0 +1,14 @@
+P4 first seen after change (s): None | P4 packet delta: 0
+Link event: 30.27 {'at_s': 30, 'link_id': 's1-s2', 'direction': 'both', 'delay_ms': 20.0, 'note': 'Scenario 4: degrade P1 delay'}
+Link event: 60.35 {'at_s': 60, 'link_id': 's1-s2', 'direction': 'both', 'delay_ms': 2.0, 'note': 'Scenario 5: restore P1 delay'}
+Confirmed (interactive, bulk, sensor): 0.02 ('P1', 'P2', 'P3')
+Confirmed (interactive, bulk, sensor): 33.02 ('P1', 'P2', 'P4')
+Confirmed (interactive, bulk, sensor): 34.04 ('P3', 'P2', 'P4')
+Decision: 31.14 sensor ROUTE_CHANGED Elective rebalance after stability window: [1, 4, 6] -> [1, 5, 6] (P4).
+Decision: 32.14 interactive ROUTE_CHANGED p95_rtt_ms (52.5 > 30.0) for 2 consecutive checks; moved [1, 2, 6] -> [1, 4, 6] (P3).
+Probe 29 s (RTT ms, loss %): {'P1': (14.242514, 0.20040080160320642), 'P2': (60.078656, 0.0), 'P3': (18.498254, 0.0), 'P4': (26.261048, 0.0)}
+Probe 31 s (RTT ms, loss %): {'P1': (50.128424, 0.2053388090349076), 'P2': (91.960278, 0.0), 'P3': (20.488176, 0.0), 'P4': (31.579567, 0.0)}
+Probe 32 s (RTT ms, loss %): {'P1': (52.543671, 0.2053388090349076), 'P2': (91.960278, 0.0), 'P3': (19.001003, 0.0), 'P4': (29.177409, 0.0)}
+Probe 33 s (RTT ms, loss %): {'P1': (50.657242, 0.4106776180698152), 'P2': (60.035527, 0.0), 'P3': (18.790489, 0.0), 'P4': (26.987694, 0.0)}
+Probe 34 s (RTT ms, loss %): {'P1': (50.390204, 0.4106776180698152), 'P2': (60.174024, 0.0), 'P3': (19.123932, 0.0), 'P4': (27.064086, 0.0)}
+Probe 35 s (RTT ms, loss %): {'P1': (50.515742, 0.6147540983606558), 'P2': (60.371114, 0.0), 'P3': (18.811079, 0.0), 'P4': (26.814594, 0.0)}
