@@ -1,0 +1,45 @@
+{
+  "git_commit_before_batch": "7c8ab06bba1dd1dea0f63c09536421397a1a485f",
+  "historical_run_at_base_commit": "/home/mininet/advcomm-topic8-sdn/results/raw/m4/infeasible-B2",
+  "runs": [
+    {
+      "run": "/home/mininet/topic8-m4-infeasible-qd8LvXgc/infeasible-B2/run-01",
+      "bulk_iperf3_reports": {
+        "client": {
+          "version": "iperf 3.18",
+          "sha256": "d7d27c49a95b31a3ee801f5063624a3357a068990629353ca2bd0c7bc8f06199"
+        },
+        "server": {
+          "version": "iperf 3.18",
+          "sha256": "d43eb0571c4f111c711a7ed6c204abf6c627ab60d3ef147ec2629238e48479ae"
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/topic8-m4-infeasible-qd8LvXgc/infeasible-B2/run-02",
+      "bulk_iperf3_reports": {
+        "client": {
+          "version": "iperf 3.18",
+          "sha256": "e696ea30cd7f46eff7cc9f1b6cdf74f91a3d06d0a0e331dc8a74d8f9b68e2d3a"
+        },
+        "server": {
+          "version": "iperf 3.18",
+          "sha256": "fceaa867d266f3915a900fbf56855fa3d23192273d85a6a4306d0c95d3d0e263"
+        }
+      }
+    },
+    {
+      "run": "/home/mininet/topic8-m4-infeasible-qd8LvXgc/infeasible-B2/run-03",
+      "bulk_iperf3_reports": {
+        "client": {
+          "version": "iperf 3.18",
+          "sha256": "13e9331c1807f6e080dcd2af34d14ade5dc3c9c9d54199f6d13463d92d9b8327"
+        },
+        "server": {
+          "version": "iperf 3.18",
+          "sha256": "f1149ae34d9b5308529b9acbb13bd8b7aa199d81192f17ea4f7f0a4449702c32"
+        }
+      }
+    }
+  ]
+}
