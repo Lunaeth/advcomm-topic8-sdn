@@ -105,7 +105,8 @@ def print_stage_banner(
     expected: str,
 ) -> None:
     """Print an eye-catching stage header for classroom live demonstrations."""
-    width = 86
+    header_raw = f" STAGE {stage} / {total}  |  {title}"
+    width = max(86, len(header_raw) + 3)
     top = "╔" + "═" * (width - 2) + "╗"
     mid = "╟" + "─" * (width - 2) + "╢"
     bot = "╚" + "═" * (width - 2) + "╝"
@@ -127,7 +128,6 @@ def print_stage_banner(
             )
         return out
 
-    header_raw = f" STAGE {stage} / {total}  |  {title}"
     header_pad = max(0, width - 2 - len(header_raw))
     header_line = (
         style.wrap("║", style.BOLD, style.CYAN)
@@ -1269,7 +1269,7 @@ def run_automated_showcase(
         style,
         6,
         total_stages,
-        "SCENARIO 6: INFEASIBLE POLICY CONSTRAINT (interactive max_rtt -> 5 ms)",
+        "SCENARIO 6: INFEASIBLE POLICY (interactive max_rtt -> 5 ms)",
         "PUT /policies/interactive with max_p95_rtt_ms = 5.0 (below physical ~9 ms minimum)",
         "Controller explicitly reports DEGRADED + unmet constraint while retaining best-effort forwarding",
     )
