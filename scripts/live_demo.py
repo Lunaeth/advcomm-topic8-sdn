@@ -889,6 +889,34 @@ def _fmt_obs_metric(info: dict, key: str, suffix: str = "", digits: int = 1) -> 
     return f"{val:.{digits}f}{suffix}"
 
 
+def _wait_for_stage_settle(
+    session: DemoSession,
+    predicate,
+    *,
+    min_wait_s: float,
+    max_wait_s: float,
+    reason: str,
+) -> dict:
+    """Wait at least min_wait_s, then poll until predicate(routes) passes or max_wait_s expires."""
+    countdown(min_wait_s, reason)
+    deadline = time.monotonic() + max(0.0, max_wait_s - min_wait_s)
+    routes = session.get_routes()
+    while not predicate(routes) and time.monotonic() < deadline:
+        remaining = max(1, int(round(deadline - time.monotonic())))
+        print(
+            f"\r[waiting for 5 s probe window to clear handover transient: <= {remaining}s] ",
+            end="",
+            flush=True,
+        )
+        time.sleep(0.5)
+        try:
+            routes = session.get_routes()
+        except (OSError, urllib.error.URLError):
+            continue
+    print("\r" + (" " * 78) + "\r", end="", flush=True)
+    return routes
+
+
 def _wait_between_stages(style: AnsiStyle, step_mode: bool, pause_s: float, next_label: str) -> bool:
     """Pause between showcase stages; return False if operator cancels."""
     if step_mode:
@@ -1117,7 +1145,26 @@ def run_automated_showcase(
         session.p1_delay_degraded = True
     if run_link_control("s1-s3", bw=10.0, direction="both"):
         session.p2_bw_degraded = True
-    countdown(5.5, "waiting for global rebalance (UDP co-location on P3 + Bulk on P4)")
+
+    def stage4_ready(data: dict) -> bool:
+        cls = data.get("classes", {})
+        i_b = cls.get("interactive", {}).get("branch_id")
+        b_b = cls.get("bulk", {}).get("branch_id")
+        s_b = cls.get("sensor", {}).get("branch_id")
+        return (
+            b_b == "P4"
+            and i_b == s_b
+            and i_b not in (None, "P4")
+            and all(cls.get(k, {}).get("status") == "ACTIVE" for k in ("interactive", "bulk", "sensor"))
+        )
+
+    _wait_for_stage_settle(
+        session,
+        stage4_ready,
+        min_wait_s=5.5,
+        max_wait_s=13.0,
+        reason="waiting for global rebalance (UDP co-location on P3 + Bulk on P4)",
+    )
     routes_4 = session.show_routes() or {}
     time.sleep(1.5)
     after_c4 = parse_transit_counters()
