@@ -20,7 +20,18 @@ bash env_check.sh                      # Verify Mininet, OVS, sch_netem, iperf 3
 sudo mn -c                             # Run once while the network is stopped; this removes Mininet interfaces and OVS bridges.
 
 ================================================================================
-PART A — INTERACTIVE LIVE DEMO (4 Terminals)
+PART A — STAGED INTERACTIVE LIVE DEMO (Recommended: Single-Terminal Console)
+================================================================================
+cd ~/advcomm-topic8-sdn
+source ~/sdn-venv/bin/activate
+PY="$(which python3)"
+sudo "$PY" scripts/live_demo.py --mode B2 --clean
+# Automatically launches controller, topology, pingall, probes, relay, and all
+# 3 workloads, then opens a step-by-step menu (including B0/B1/B2 mode switch,
+# Scenarios 4-6, bandwidth/loss variations, instructor custom inputs, and CLI).
+
+================================================================================
+PART A2 — MANUAL 4-TERMINAL LIVE DEMO (Raw Commands Reference)
 ================================================================================
 
 [Terminal 1] Integrated OS-Ken Controller + Policy Engine + REST API (:8080)
@@ -41,19 +52,19 @@ sudo "$PY" topology/topology.py
 
 # Once inside the `mininet>` prompt, wait ~3 s for LLDP discovery, then run:
 mininet> pingall
-mininet> sh mkdir -p results/raw/live_demo/probes results/raw/live_demo/bulk results/raw/live_demo/sensor
+# Do NOT pre-create probes/, bulk/, or sensor/ subdirectories; each server creates its own fresh folder (exist_ok=False).
 
 # Start pinned UDP branch probes (P1-P4) so B2 moves from INITIALIZING -> ACTIVE:
-mininet> h4 /home/mininet/sdn-venv/bin/python3 workloads/probes.py server --run-dir results/raw/live_demo/probes --max-seconds 600 &
-mininet> h1 /home/mininet/sdn-venv/bin/python3 workloads/probes.py client --run-dir results/raw/live_demo/probes --duration 540 --calibrate &
+mininet> h4 python3 workloads/probes.py server --run-dir results/raw/live_demo/probes --max-seconds 600 &
+mininet> h1 python3 workloads/probes.py client --run-dir results/raw/live_demo/probes --duration 540 --calibrate &
 
 # Start the 3 concurrent application flows (Interactive UDP 5001, Bulk TCP 5002, Sensor UDP 5003):
-mininet> h4 /home/mininet/sdn-venv/bin/python3 workloads/interactive_udp.py server --bind 10.0.0.4 --port 5001 &
-mininet> h5 /home/mininet/sdn-venv/bin/python3 workloads/bulk_iperf.py server --bind 10.0.0.5 --port 5002 --run-dir results/raw/live_demo/bulk --max-seconds 600 &
-mininet> h6 /home/mininet/sdn-venv/bin/python3 workloads/sensor_udp.py server --bind 10.0.0.6 --port 5003 --peer 10.0.0.3 --run-dir results/raw/live_demo/sensor --max-seconds 600 &
-mininet> h1 /home/mininet/sdn-venv/bin/python3 workloads/interactive_udp.py client --bind 10.0.0.1 --peer 10.0.0.4 --port 5001 --duration 300 --log results/raw/live_demo/interactive.csv &
-mininet> h2 /home/mininet/sdn-venv/bin/python3 workloads/bulk_iperf.py client --bind 10.0.0.2 --peer 10.0.0.5 --port 5002 --duration 300 --rate-mbps 25 --run-dir results/raw/live_demo/bulk &
-mininet> h3 /home/mininet/sdn-venv/bin/python3 workloads/sensor_udp.py client --bind 10.0.0.3 --peer 10.0.0.6 --port 5003 --duration 300 --run-dir results/raw/live_demo/sensor &
+mininet> h4 python3 workloads/interactive_udp.py server --bind 10.0.0.4 --port 5001 &
+mininet> h5 python3 workloads/bulk_iperf.py server --bind 10.0.0.5 --port 5002 --run-dir results/raw/live_demo/bulk --max-seconds 600 &
+mininet> h6 python3 workloads/sensor_udp.py server --bind 10.0.0.6 --port 5003 --peer 10.0.0.3 --run-dir results/raw/live_demo/sensor --max-seconds 600 &
+mininet> h1 python3 workloads/interactive_udp.py client --bind 10.0.0.1 --peer 10.0.0.4 --port 5001 --duration 300 --log results/raw/live_demo/interactive.csv &
+mininet> h2 python3 workloads/bulk_iperf.py client --bind 10.0.0.2 --peer 10.0.0.5 --port 5002 --duration 300 --rate-mbps 25 --run-dir results/raw/live_demo/bulk &
+mininet> h3 python3 workloads/sensor_udp.py client --bind 10.0.0.3 --peer 10.0.0.6 --port 5003 --duration 300 --run-dir results/raw/live_demo/sensor &
 
 [Terminal 3] Host-Namespace Probe Relay (posts branch RTT/loss to 127.0.0.1:8080)
 --------------------------------------------------------------------------------

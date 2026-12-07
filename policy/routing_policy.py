@@ -12,7 +12,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from copy import deepcopy
 from datetime import datetime
-from itertools import permutations
+from itertools import permutations, product
 import json
 import math
 import os
@@ -26,6 +26,7 @@ DEFAULT_CONFIG_DIR = REPO_ROOT / "config"
 DEFAULT_DECISION_LOG = REPO_ROOT / "results" / "route_decisions.jsonl"
 
 VALID_MODES = ("B0", "B1", "B2")
+UDP_IP_PROTO = 17
 EDITABLE_POLICY_FIELDS = frozenset(
     {
         "max_p95_rtt_ms",
@@ -813,26 +814,58 @@ class RoutingPolicyEngine:
                 ):
                     planning_paths[cid] = [*feasible_map[cid], path]
 
-        # Rank all distinct assignments using the frozen 4-tier lexicographical order.
-        best_assignment, _ = self._rank_distinct_assignments(
+        # Rank candidate assignments using the frozen 4-tier order (allowing
+        # capacity-checked UDP co-location when distinct branches cannot serve all classes).
+        best_assignment, best_feasible_set = self._rank_distinct_assignments(
             discovered_paths=discovered_paths,
             path_metrics=path_metrics,
             feasible_map=planning_paths,
             current_routes=current_routes,
         )
 
+        # Compute actual aggregate feasibility and detect classes vacating a branch for a non-shareable class.
+        assigned_groups: dict[tuple[int, ...], list[str]] = {}
+        for cid in self._class_order:
+            assigned_groups.setdefault(best_assignment[cid], []).append(cid)
+
         # Apply hysteresis and push changes through the controller bridge.
         for cid in self._class_order:
+            target_path = best_assignment[cid]
+            cur_path = current_routes[cid]
+            co_located = assigned_groups[target_path]
+            shared_capacity_ok = True
+            if len(co_located) > 1:
+                total_demand = sum(float(self._classes[c]["demand_mbps"]) for c in co_located)
+                all_udp = all(int(self._classes[c]["ip_proto"]) == UDP_IP_PROTO for c in co_located)
+                shared_capacity_ok = (
+                    all_udp
+                    and total_demand <= float(path_metrics[target_path]["admission_bw_mbps"]) + 1e-9
+                )
+
+            displaced_by_rebalance = False
+            if cur_path is not None and target_path != cur_path and cur_path in assigned_groups:
+                incoming = [c for c in assigned_groups[cur_path] if c != cid]
+                if incoming and (
+                    int(self._classes[cid]["ip_proto"]) != UDP_IP_PROTO
+                    or any(int(self._classes[c]["ip_proto"]) != UDP_IP_PROTO for c in incoming)
+                ):
+                    displaced_by_rebalance = True
+
             self._apply_class_decision(
                 class_id=cid,
-                target_path=best_assignment[cid],
-                # Use actual measurements when counting violations and reporting status.
-                target_is_feasible=(best_assignment[cid] in feasible_map[cid]),
+                target_path=target_path,
+                # Use actual measurements and aggregate shared capacity when reporting status.
+                target_is_feasible=(
+                    target_path in feasible_map[cid]
+                    and cid in best_feasible_set
+                    and shared_capacity_ok
+                ),
                 path_metrics=path_metrics,
                 reasons_map=reasons_map[cid],
                 now=now,
                 trigger=trigger,
                 bypass_hysteresis=(bypass_hysteresis_class == cid),
+                displaced_by_rebalance=displaced_by_rebalance,
             )
 
         # Lock B1 only after all branches have fresh probes and every class is installed.
@@ -934,6 +967,7 @@ class RoutingPolicyEngine:
         now: float,
         trigger: str,
         bypass_hysteresis: bool,
+        displaced_by_rebalance: bool = False,
     ) -> None:
         """Apply hysteresis, barrier re-entrancy guard, and route updates for one class."""
         st = self._class_state[class_id]
@@ -1105,6 +1139,8 @@ class RoutingPolicyEngine:
             )
         elif st["status"] == "DEGRADED":
             immediate_reason = "recovery from DEGRADED state"
+        elif displaced_by_rebalance:
+            immediate_reason = "vacating branch for non-shareable class rebalance"
 
         should_switch = False
         reason_text = ""
@@ -1194,11 +1230,19 @@ class RoutingPolicyEngine:
         feasible_map: dict[str, list[tuple[int, ...]]],
         current_routes: dict[str, tuple[int, ...] | None],
     ) -> tuple[dict[str, tuple[int, ...]], set[str]]:
-        """Rank all distinct 3-class path tuples using the frozen 4-tier order.
+        """Rank candidate 3-class path tuples using the 4-tier lexicographical order.
+
+        Distinct paths are strictly preferred whenever they achieve the same number of
+        feasible classes. Lightweight UDP classes (ip_proto == 17) may share a branch
+        when their combined bandwidth fits inside the branch admission budget and sharing
+        increases the number of feasible classes served (for example, during concurrent
+        multi-link degradation). TCP bulk flows never share a branch with UDP while at
+        least two branches are up.
 
         Priority order (lexicographical):
           1. Maximize number of feasible classes served.
           2. Minimize migrations of classes whose current path is still feasible.
+          2b. Prefer distinct branches over shared UDP branches (0 < 1).
           3. Minimize sum of per-class preference ranks.
           4. Deterministic tie-break by lowest middle switch DPIDs (2 < 3 < 4 < 5).
         """
@@ -1223,14 +1267,36 @@ class RoutingPolicyEngine:
             for cid in self._class_order
         }
 
-        # When fewer distinct paths than classes exist (e.g. multiple links failed),
-        # allow sharing only as a fallback; with 4 core branches, permutations(4, 3) = 24.
-        if len(discovered_paths) >= num_classes:
-            candidate_tuples = list(permutations(discovered_paths, num_classes))
-        else:
-            candidate_tuples = [
-                tuple(discovered_paths[i % len(discovered_paths)] for i in range(num_classes))
-            ]
+        # Enumerate all distinct assignments plus capacity-checked UDP-only co-locations.
+        candidate_tuples: list[tuple[tuple[int, ...], ...]] = []
+        if len(discovered_paths) >= 2:
+            for combo in product(discovered_paths, repeat=num_classes):
+                groups: dict[tuple[int, ...], list[str]] = {}
+                for idx, cid in enumerate(self._class_order):
+                    groups.setdefault(combo[idx], []).append(cid)
+
+                valid_combo = True
+                for path, cids in groups.items():
+                    if len(cids) <= 1:
+                        continue
+                    # Only UDP classes may share a branch, and only if aggregate demand fits admission capacity.
+                    if any(int(self._classes[c]["ip_proto"]) != UDP_IP_PROTO for c in cids):
+                        valid_combo = False
+                        break
+                    total_demand = sum(float(self._classes[c]["demand_mbps"]) for c in cids)
+                    if total_demand > float(path_metrics[path]["admission_bw_mbps"]) + 1e-9:
+                        valid_combo = False
+                        break
+                if valid_combo:
+                    candidate_tuples.append(combo)
+
+        if not candidate_tuples:
+            if len(discovered_paths) >= num_classes:
+                candidate_tuples = list(permutations(discovered_paths, num_classes))
+            else:
+                candidate_tuples = [
+                    tuple(discovered_paths[i % len(discovered_paths)] for i in range(num_classes))
+                ]
 
         best_key: tuple[Any, ...] | None = None
         best_tuple: tuple[tuple[int, ...], ...] | None = None
@@ -1243,10 +1309,27 @@ class RoutingPolicyEngine:
             pref_rank_sum = 0
             dpid_tiebreak: list[tuple[int, ...]] = []
 
+            path_groups: dict[tuple[int, ...], list[str]] = {}
+            for idx, cid in enumerate(self._class_order):
+                path_groups.setdefault(combo[idx], []).append(cid)
+            shared_count = num_classes - len(path_groups)
+
             for idx, cid in enumerate(self._class_order):
                 path = combo[idx]
                 cur = current_routes[cid]
-                if path in feasible_sets[cid]:
+                co_located = path_groups[path]
+                shared_ok = True
+                if len(co_located) > 1:
+                    total_demand = sum(float(self._classes[c]["demand_mbps"]) for c in co_located)
+                    all_udp = all(
+                        int(self._classes[c]["ip_proto"]) == UDP_IP_PROTO for c in co_located
+                    )
+                    shared_ok = (
+                        all_udp
+                        and total_demand <= float(path_metrics[path]["admission_bw_mbps"]) + 1e-9
+                    )
+
+                if path in feasible_sets[cid] and shared_ok:
                     assigned_feasible.add(cid)
                     pref_rank_sum += pref_ranks[cid][path]
                 else:
@@ -1261,10 +1344,12 @@ class RoutingPolicyEngine:
                 middle_nodes = path[1:-1] if len(path) > 2 else path
                 dpid_tiebreak.append(middle_nodes)
 
-            # Compare tuples left to right. When two plans preserve the same healthy routes, prefer keeping an already degraded class in place before comparing application preferences.
+            # Compare tuples left to right: maximize feasible classes first, then protect healthy routes,
+            # then prefer distinct branches over UDP co-location before preferences and DPID tie-breaking.
             score_key = (
                 -len(assigned_feasible),       # Tier 1: maximize feasible classes served
                 still_feasible_migrations,     # Tier 2: minimize moves of still-feasible classes
+                shared_count,                  # Tier 2b: prefer distinct branches (0 < 1)
                 degraded_migrations,           # Keep degraded class on current path if spare
                 pref_rank_sum,                 # Tier 3: minimize sum of per-class preference ranks
                 tuple(dpid_tiebreak),          # Tier 4: lowest middle switch DPID (2 < 3 < 4 < 5)

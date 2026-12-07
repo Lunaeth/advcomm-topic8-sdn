@@ -463,6 +463,107 @@ class RoutingPolicyEngineTest(unittest.TestCase):
         self.assertEqual(r2["classes"]["sensor"]["branch_id"], "P3")
         self.assertEqual(r2["classes"]["sensor"]["switch_count"], 0)
 
+    def test_double_fault_colocates_udp_classes_on_p3_and_moves_bulk_to_p4(self) -> None:
+        """When P1 and P2 degrade concurrently, interactive and sensor share P3 so bulk takes P4."""
+        engine, _ = self._make_engine(mode="B2")
+        self._feed_baseline_probes(engine)
+        engine.evaluate_and_apply(trigger="periodic")
+
+        # Step 1: degrade P1 delay so interactive moves P1 -> P4.
+        for _ in range(2):
+            self.clock.advance(1.0)
+            self._feed_baseline_probes(engine, overrides={"P1": {"p95_rtt_ms": 205.0}})
+            r1 = engine.evaluate_and_apply(trigger="periodic")
+        self.assertEqual(r1["classes"]["interactive"]["branch_id"], "P4")
+        self.assertEqual(r1["classes"]["bulk"]["branch_id"], "P2")
+        self.assertEqual(r1["classes"]["sensor"]["branch_id"], "P3")
+
+        # Step 2: drop P2 bandwidth to 2 Mbps and congest P2 probes while P1 is still degraded.
+        self.clock.advance(2.0)
+        self._feed_baseline_probes(
+            engine,
+            overrides={
+                "P1": {"p95_rtt_ms": 205.0},
+                "P2": {"p95_rtt_ms": 180.0, "loss_pct": 2.0},
+            },
+        )
+        resp = engine.update_link_event(
+            {"link": "s1-s3", "direction": "both", "bw_mbps": 2.0, "mono_ts": self.clock()}
+        )
+        routes = resp["routes"]
+
+        # Interactive vacates P4 immediately to share P3 with sensor; bulk takes dedicated P4.
+        self.assertEqual(routes["classes"]["interactive"]["branch_id"], "P3")
+        self.assertEqual(routes["classes"]["interactive"]["status"], "ACTIVE")
+        self.assertEqual(routes["classes"]["sensor"]["branch_id"], "P3")
+        self.assertEqual(routes["classes"]["sensor"]["status"], "ACTIVE")
+        self.assertEqual(routes["classes"]["sensor"]["switch_count"], 0)
+        self.assertEqual(routes["classes"]["bulk"]["branch_id"], "P4")
+        self.assertEqual(routes["classes"]["bulk"]["status"], "ACTIVE")
+        self.assertEqual(routes["classes"]["bulk"]["switch_count"], 1)
+
+    def test_udp_colocation_rejected_when_aggregate_demand_exceeds_admission_bw(self) -> None:
+        """UDP classes must not share a branch whose admission capacity cannot carry both."""
+        engine, _ = self._make_engine(mode="B2")
+        self._feed_baseline_probes(engine)
+        engine.evaluate_and_apply(trigger="periodic")
+
+        # Move interactive to P4 first via P1 delay spike.
+        for _ in range(2):
+            self.clock.advance(1.0)
+            self._feed_baseline_probes(engine, overrides={"P1": {"p95_rtt_ms": 205.0}})
+            engine.evaluate_and_apply(trigger="periodic")
+
+        # Narrow P3 to 1.3 Mbps (1.04 Mbps admission: fits interactive 1.0 or sensor 0.2 alone, NOT 1.2 combined).
+        self.clock.advance(1.0)
+        self._feed_baseline_probes(
+            engine,
+            overrides={"P1": {"p95_rtt_ms": 205.0}, "P2": {"p95_rtt_ms": 180.0, "loss_pct": 2.0}},
+        )
+        engine.update_link_event(
+            {"link": "s1-s4", "direction": "both", "bw_mbps": 1.3, "mono_ts": self.clock()}
+        )
+        resp = engine.update_link_event(
+            {"link": "s1-s3", "direction": "both", "bw_mbps": 2.0, "mono_ts": self.clock()}
+        )
+        routes = resp["routes"]
+
+        # Because P3 cannot carry 1.2 Mbps combined and TCP bulk never shares P4 with UDP,
+        # healthy interactive (P4) and sensor (P3) stay put while bulk reports DEGRADED on P2.
+        self.assertEqual(routes["classes"]["interactive"]["branch_id"], "P4")
+        self.assertEqual(routes["classes"]["sensor"]["branch_id"], "P3")
+        self.assertEqual(routes["classes"]["bulk"]["branch_id"], "P2")
+        self.assertEqual(routes["classes"]["bulk"]["status"], "DEGRADED")
+
+    def test_bulk_tcp_never_colocates_with_udp_when_two_branches_are_up(self) -> None:
+        """Even when P1, P2, and P3 all fail QoS, TCP bulk must not share P4 with UDP classes."""
+        engine, _ = self._make_engine(mode="B2")
+        self._feed_baseline_probes(engine)
+        engine.evaluate_and_apply(trigger="periodic")
+
+        # Degrade P1 (high RTT), P2 (low bw + high RTT), and P3 (5% loss); only P4 stays healthy.
+        for _ in range(2):
+            self.clock.advance(1.0)
+            self._feed_baseline_probes(
+                engine,
+                overrides={
+                    "P1": {"p95_rtt_ms": 205.0},
+                    "P2": {"p95_rtt_ms": 180.0, "loss_pct": 2.0},
+                    "P3": {"loss_pct": 5.0},
+                },
+            )
+            routes = engine.evaluate_and_apply(trigger="periodic")
+        resp = engine.update_link_event(
+            {"link": "s1-s3", "direction": "both", "bw_mbps": 2.0, "mono_ts": self.clock()}
+        )
+        routes = resp["routes"]
+
+        # UDP interactive + sensor share P4 (serving 2 feasible classes) while TCP bulk stays separate on P2.
+        self.assertEqual(routes["classes"]["interactive"]["branch_id"], "P4")
+        self.assertEqual(routes["classes"]["sensor"]["branch_id"], "P4")
+        self.assertNotEqual(routes["classes"]["bulk"]["branch_id"], "P4")
+        self.assertEqual(routes["classes"]["bulk"]["status"], "DEGRADED")
+
 
 if __name__ == "__main__":
     unittest.main()
