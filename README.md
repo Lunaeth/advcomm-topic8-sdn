@@ -4,7 +4,7 @@
 
 > **Course:** MITS 5200G Advanced Communication Networks (Fall 2026)  
 > **Repository:** `https://github.com/Lunaeth/advcomm-topic8-sdn`  
-> **Status:** Stage 4 Complete — Integrated & Verified (`28/28` unit tests PASS; `27/27` Ubuntu VM B0/B1/B2 runs PASS)
+> **Status:** Stage 4 Complete — Integrated & Verified (`31/31` unit tests PASS; `27/27` Ubuntu VM B0/B1/B2 runs PASS)
 
 ## 1. Project Overview
 
@@ -96,8 +96,9 @@ advcomm-topic8-sdn/
 │   ├── analyze.py                # Metric aggregation (mean/SD/p50/p95) and comparison plot generator
 │   ├── observe_controller.py     # Qingyuan: Live OVS transit-port counter recorder during runs
 │   ├── summarize_controller_run.py # Qingyuan: Controller flow-rule, port-delta & convergence extractor
+│   ├── live_demo.py              # Single-terminal staged Live Demo console + 7-stage guided showcase
 │   └── demo_commands.sh          # Team: Step-by-step Live Demo & clean-room command cheat sheet
-├── tests/                        # 28 unit tests (policy, REST API, topology state, barrier migration)
+├── tests/                        # 31 unit tests (policy, UDP co-location, REST API, topology, barrier migration)
 ├── results/
 │   ├── m4-final/                 # Final 27-run B0/B1/B2 tables, checks.json, PNG plots & flow evidence
 │   └── controller_evidence/      # Low-level OpenFlow migration & M4 convergence evidence
@@ -160,18 +161,27 @@ pip install -r requirements.txt
 
 ## 4. Running & Verifying the System
 
-> **Important `sudo` rule:** Because `os-ken`, `matplotlib`, and `numpy` live inside `~/sdn-venv`, Ubuntu's `sudo` resets `PATH` to `/usr/bin/python3` unless you pass the venv interpreter explicitly. Always save `PY="$(which python3)"` and run Mininet commands with `sudo "$PY" ...`.
+> **Automatic `~/sdn-venv` handoff under `sudo`:** Both `scripts/live_demo.py` and `scripts/run_experiments.py` automatically detect `~/sdn-venv/bin/python3` via `SUDO_USER` and re-exec themselves when invoked with plain `sudo python3 ...`. You do **not** need to export `PY="$(which python3)"`.
 
 ### A. Unit Tests & Loopback Smoke Check (No Mininet Required)
 ```bash
 source ~/sdn-venv/bin/activate
-PY="$(which python3)"
-"$PY" -m unittest discover -s tests -v                                      # Expect: Ran 28 tests ... OK
-"$PY" scripts/run_experiments.py --scenario smoke --smoke-seconds 4 \
-  --out results/raw/check-smoke                                             # Expect: LOCAL WORKLOADS PASS
+python3 -m unittest discover -s tests -v                                      # Expect: Ran 31 tests ... OK
+python3 scripts/run_experiments.py --scenario smoke --smoke-seconds 4 \
+  --out results/raw/check-smoke                                               # Expect: LOCAL WORKLOADS PASS
 ```
 
-### B. Interactive Live Demo (Manual CLI + Live Instructor Link Changes)
+### B. Interactive Live Demo
+
+#### Recommended — Single-Terminal Staged Console (`scripts/live_demo.py`)
+Automatically starts the integrated controller, Mininet topology, calibrated probes, host relay, and all three concurrent workloads (60-minute default duration), then opens an interactive menu with a built-in **7-stage guided showcase** (`[a]`):
+```bash
+sudo python3 scripts/live_demo.py --mode B2 --clean
+# Or launch the 7-stage guided showcase immediately (press ENTER between stages):
+sudo python3 scripts/live_demo.py --mode B2 --clean --auto --step
+```
+
+#### Manual 4-Terminal Reference (Raw CLI)
 Use `scripts/experiment_controller.py` (which integrates Qingyuan's `MilestoneController`, Andrew's `RoutingPolicyEngine`, and the port `8080` REST API) rather than standalone `controller/controller.py`. Run `bash scripts/demo_commands.sh` for the full copy-paste cheat sheet:
 
 1. **Terminal 1 — Integrated OS-Ken Controller + Policy REST API (`:8080`):**
@@ -182,55 +192,47 @@ Use `scripts/experiment_controller.py` (which integrates Qingyuan's `MilestoneCo
    ```
 2. **Terminal 2 — Mininet 6-Switch / 14-Link Topology + Branch Probes:**
    ```bash
-   source ~/sdn-venv/bin/activate
-   PY="$(which python3)"
-   sudo "$PY" topology/topology.py
+   sudo python3 topology/topology.py
    # Inside `mininet>`, start the pinned branch probes so B2 moves from INITIALIZING to ACTIVE:
-   # h4 /home/mininet/sdn-venv/bin/python3 workloads/probes.py server --run-dir results/raw/live_demo/probes --max-seconds 600 &
-   # h1 /home/mininet/sdn-venv/bin/python3 workloads/probes.py client --run-dir results/raw/live_demo/probes --duration 540 --calibrate &
+   # h4 python3 workloads/probes.py server --run-dir results/raw/live_demo/probes --max-seconds 600 &
+   # h1 python3 workloads/probes.py client --run-dir results/raw/live_demo/probes --duration 540 --calibrate &
    ```
 3. **Terminal 3 — Host Probe Relay:**
    ```bash
-   source ~/sdn-venv/bin/activate
-   PY="$(which python3)"
-   # Use sudo "$PY" (or chown results/raw/live_demo) because probes server/client run as root inside Mininet
-   sudo "$PY" workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
+   # Use sudo python3 (or chown results/raw/live_demo) because probes server/client run as root inside Mininet
+   sudo python3 workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
    ```
 4. **Terminal 4 — Inspect Routes, Trigger Runtime Link Changes, or Test Infeasible Policies:**
    ```bash
-   source ~/sdn-venv/bin/activate
-   PY="$(which python3)"
-
    # Inspect discovered topology, live probe metrics, and active class paths
-   "$PY" policy/policy_client.py status
+   python3 policy/policy_client.py status
 
    # Example Scenario 4 link change (instructor may choose any core link or metric)
-   sudo "$PY" topology/link_control.py --link s1-s2 --delay 20ms --direction both
-   sudo "$PY" topology/link_control.py --link s1-s2 --delay 2ms  --direction both
+   sudo python3 topology/link_control.py --link s1-s2 --delay 20ms --direction both
+   sudo python3 topology/link_control.py --link s1-s2 --delay 2ms  --direction both
 
    # Example Scenario 6 infeasible constraint check (explicit DEGRADED status)
-   "$PY" policy/policy_client.py set interactive --max-rtt 5
-   "$PY" policy/policy_client.py status
-   "$PY" policy/policy_client.py set interactive --max-rtt 38
+   python3 policy/policy_client.py set interactive --max-rtt 5
+   python3 policy/policy_client.py status
+   python3 policy/policy_client.py set interactive --max-rtt 38
    ```
 
 ### C. Automated Reproducible Experiments & Analysis
-`scripts/run_experiments.py` automatically launches `experiment_controller.py`, Mininet, probes, and all three concurrent workloads (always pass `--calibrate-probes` and do **not** pass `--team-refs`):
+`scripts/run_experiments.py` automatically switches into `~/sdn-venv` under `sudo python3` and launches `experiment_controller.py`, Mininet, probes, and all three concurrent workloads (always pass `--calibrate-probes` and do **not** pass `--team-refs`):
 
 ```bash
 source ~/sdn-venv/bin/activate
-PY="$(which python3)"
 sudo mn -c
 
 # Valid --scenario choices: smoke | steady | delay | bandwidth | loss | infeasible
 # Valid --mode choices:     B0 | B1 | B2
-sudo "$PY" scripts/run_experiments.py --scenario steady --mode B2 --calibrate-probes --repeat 3 --out results/raw/repro/steady-B2
+sudo python3 scripts/run_experiments.py --scenario steady --mode B2 --calibrate-probes --repeat 3 --out results/raw/repro/steady-B2
 sudo mn -c
-sudo "$PY" scripts/run_experiments.py --scenario delay  --mode B2 --calibrate-probes --repeat 3 --out results/raw/repro/delay-B2
+sudo python3 scripts/run_experiments.py --scenario delay  --mode B2 --calibrate-probes --repeat 3 --out results/raw/repro/delay-B2
 
 # Aggregate CSV summaries, checks.json, and PNG plots across all collected runs:
 sudo chown -R "$USER:$USER" results/raw/repro
-"$PY" scripts/analyze.py results/raw/repro --out results/raw/repro-summary
+python3 scripts/analyze.py results/raw/repro --out results/raw/repro-summary
 ```
 
 ### D. Cleanup After Every Run

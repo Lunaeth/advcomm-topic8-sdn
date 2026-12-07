@@ -19,6 +19,48 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def ensure_venv_python(required_modules=("os_ken",)):
+    """Re-exec under ~/sdn-venv/bin/python3 when sudo resets PATH to system Python."""
+    if os.name != "posix" or os.environ.get("TOPIC8_VENV_REEXEC") == "1":
+        return
+    missing = False
+    for module_name in required_modules:
+        try:
+            __import__(module_name)
+        except ImportError:
+            missing = True
+            break
+    if not missing:
+        return
+
+    candidates = []
+    if os.environ.get("VIRTUAL_ENV"):
+        candidates.append(Path(os.environ["VIRTUAL_ENV"]) / "bin" / "python3")
+    sudo_user = os.environ.get("SUDO_USER")
+    if sudo_user:
+        try:
+            import pwd
+
+            candidates.append(Path(pwd.getpwnam(sudo_user).pw_dir) / "sdn-venv" / "bin" / "python3")
+        except (ImportError, KeyError):
+            candidates.append(Path("/home") / sudo_user / "sdn-venv" / "bin" / "python3")
+    candidates.extend([
+        Path.home() / "sdn-venv" / "bin" / "python3",
+        ROOT / ".venv" / "bin" / "python3",
+        Path("/home/mininet/sdn-venv/bin/python3"),
+    ])
+
+    current_abs = os.path.abspath(sys.executable)
+    for candidate in candidates:
+        cand_abs = os.path.abspath(str(candidate))
+        if cand_abs == current_abs or not candidate.is_file() or not os.access(candidate, os.X_OK):
+            continue
+        env = dict(os.environ, TOPIC8_VENV_REEXEC="1")
+        env["VIRTUAL_ENV"] = str(candidate.parent.parent)
+        env["PATH"] = f"{candidate.parent}{os.pathsep}{env.get('PATH', '')}"
+        os.execve(cand_abs, [cand_abs, *sys.argv], env)
+
+
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 

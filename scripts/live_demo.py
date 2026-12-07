@@ -6,11 +6,10 @@ host probe relay, and all three concurrent workloads automatically, then
 presents a step-by-step menu for live classroom demonstrations and
 instructor-chosen link or policy tests.
 
-Usage (inside Ubuntu VM with ~/sdn-venv activated):
-    PY="$(which python3)"
-    sudo "$PY" scripts/live_demo.py
-    sudo "$PY" scripts/live_demo.py --mode B2 --duration 3600
-    sudo "$PY" scripts/live_demo.py --auto --step
+Usage (inside Ubuntu VM):
+    sudo python3 scripts/live_demo.py
+    sudo python3 scripts/live_demo.py --mode B2 --duration 3600
+    sudo python3 scripts/live_demo.py --auto --step
 """
 
 from __future__ import annotations
@@ -34,7 +33,14 @@ if str(ROOT) not in sys.path:
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
-from experiment_network import Services, load, request, start_network, wait_for  # noqa: E402
+from experiment_network import (  # noqa: E402
+    Services,
+    ensure_venv_python,
+    load,
+    request,
+    start_network,
+    wait_for,
+)
 from policy.policy_client import (  # noqa: E402
     format_policies_summary,
     format_routes_summary,
@@ -199,11 +205,12 @@ def print_banner(title: str) -> None:
 
 
 def check_preflight() -> None:
-    """Ensure the script runs as root with the ~/sdn-venv interpreter."""
+    """Ensure the script runs as root and auto-switch into ~/sdn-venv if needed."""
+    ensure_venv_python(("os_ken",))
     if os.name != "posix" or os.geteuid() != 0:
         sys.exit(
             "Error: live_demo.py requires root privileges for Mininet and tc.\n"
-            'Run:  PY="$(which python3)" && sudo "$PY" scripts/live_demo.py'
+            "Run:  sudo python3 scripts/live_demo.py"
         )
     try:
         import os_ken  # noqa: F401
@@ -211,8 +218,8 @@ def check_preflight() -> None:
     except ImportError as exc:
         sys.exit(
             f"Error: missing required package ({exc}).\n"
-            "Make sure ~/sdn-venv is active and run with sudo \"$PY\" rather than sudo python3:\n"
-            '  source ~/sdn-venv/bin/activate && PY="$(which python3)" && sudo "$PY" scripts/live_demo.py'
+            "Ensure ~/sdn-venv exists with os-ken installed, or run:\n"
+            "  sudo ~/sdn-venv/bin/python3 scripts/live_demo.py"
         )
 
 

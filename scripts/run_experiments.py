@@ -23,9 +23,9 @@ from datetime import datetime
 from pathlib import Path
 
 # Import the shared process, JSON, REST and network helpers used throughout a run.
-from experiment_network import (ROOT, Services, load, request, save, start_network, tables,
-                                # Include source selection for the team modules and a readiness check with a deadline.
-                                team_sources, wait_for)
+from experiment_network import (ROOT, Services, ensure_venv_python, load, request, save,
+                                # Include network launch, table snapshots, team sources and wait helpers.
+                                start_network, tables, team_sources, wait_for)
 
 
 # Map the short steady and delay CLI names to entries in scenarios.json.
@@ -497,6 +497,8 @@ def main():
     parser.add_argument("--out", type=Path, help="New evidence directory (new parent for repeated runs).")
     # Obtain the validated argument types and selected option values from the CLI.
     args = parser.parse_args()
+    # Automatically re-exec under ~/sdn-venv when sudo resets PATH to system Python.
+    ensure_venv_python(("os_ken",))
     # Reject a nonpositive repeat count or a smoke duration shorter than two seconds.
     if args.repeat < 1 or args.smoke_seconds < 2:
         # Report the allowed minimum values through the CLI before creating any evidence files.

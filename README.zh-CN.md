@@ -4,7 +4,7 @@
 
 > **课程：** MITS 5200G Advanced Communication Networks（2026 秋季学期）  
 > **仓库地址：** `https://github.com/Lunaeth/advcomm-topic8-sdn`  
-> **当前状态：** 阶段 4 已完成 —— 全链路集成与验证通过（`28/28` 单元测试 PASS；Ubuntu VM `27/27` 轮 B0/B1/B2 实验全 PASS）
+> **当前状态：** 阶段 4 已完成 —— 全链路集成与验证通过（`31/31` 单元测试 PASS；Ubuntu VM `27/27` 轮 B0/B1/B2 实验全 PASS）
 
 ## 1. 项目简介
 
@@ -96,8 +96,9 @@ advcomm-topic8-sdn/
 │   ├── analyze.py                # Metric aggregation (mean/SD/p50/p95) and comparison plot generator
 │   ├── observe_controller.py     # Qingyuan: Live OVS transit-port counter recorder during runs
 │   ├── summarize_controller_run.py # Qingyuan: Controller flow-rule, port-delta & convergence extractor
+│   ├── live_demo.py              # 单终端交互式 Live Demo 控制台 + 7 幕高亮引导演示
 │   └── demo_commands.sh          # Team: Step-by-step Live Demo & clean-room command cheat sheet
-├── tests/                        # 28 unit tests (policy, REST API, topology state, barrier migration)
+├── tests/                        # 31 unit tests (policy, UDP co-location, REST API, topology, barrier migration)
 ├── results/
 │   ├── m4-final/                 # Final 27-run B0/B1/B2 tables, checks.json, PNG plots & flow evidence
 │   └── controller_evidence/      # Low-level OpenFlow migration & M4 convergence evidence
@@ -160,19 +161,28 @@ pip install -r requirements.txt
 
 ## 4. 运行与验证方式
 
-> **关键 `sudo` 提醒**：`os-ken`、`matplotlib`、`numpy` 均安装在 `~/sdn-venv` 中，Ubuntu 的 `sudo` 默认会重置 `PATH` 指向系统 `/usr/bin/python3`。凡涉及 `sudo` 运行 Python 脚本，请先保存 `PY="$(which python3)"`，统一使用 `sudo "$PY" ...`。
+> **`sudo` 自动切换虚拟环境说明**：`scripts/live_demo.py` 与 `scripts/run_experiments.py` 在被普通 `sudo python3 ...` 启动时，会自动通过 `SUDO_USER` 检测并无缝切换到 `~/sdn-venv/bin/python3`，**不再需要手动设置 `PY="$(which python3)"`**。
 
 ### A. 单元测试与回环冒烟检查（无需 Mininet）
 ```bash
 source ~/sdn-venv/bin/activate
-PY="$(which python3)"
-"$PY" -m unittest discover -s tests -v                                      # 预期：Ran 28 tests ... OK
-"$PY" scripts/run_experiments.py --scenario smoke --smoke-seconds 4 \
-  --out results/raw/check-smoke                                             # 预期：LOCAL WORKLOADS PASS
+python3 -m unittest discover -s tests -v                                      # 预期：Ran 31 tests ... OK
+python3 scripts/run_experiments.py --scenario smoke --smoke-seconds 4 \
+  --out results/raw/check-smoke                                               # 预期：LOCAL WORKLOADS PASS
 ```
 
-### B. 交互式 Live Demo（手动终端 + 老师现场抽改链路）
-交互式演示需启动集成入口 `scripts/experiment_controller.py`（同时挂接控制器、策略引擎和 `8080` REST 接口），而非独立 `controller/controller.py`。运行 `bash scripts/demo_commands.sh` 可查看完整四终端速查单：
+### B. 交互式 Live Demo
+
+#### 推荐方式 —— 单终端交互式演示台（`scripts/live_demo.py`）
+自动拉起集成控制器、Mininet 拓扑、校准探针、中继与三类并发业务流（默认运行 60 分钟），并提供内置 **7 幕高亮引导演示（`[a]`）** 与现场自由改链路/改策略菜单：
+```bash
+sudo python3 scripts/live_demo.py --mode B2 --clean
+# 或启动即进入 7 幕按回车推进的高亮演示：
+sudo python3 scripts/live_demo.py --mode B2 --clean --auto --step
+```
+
+#### 手动四终端方式（原始命令对照）
+交互式演示需启动集成入口 `scripts/experiment_controller.py`（同时挂接控制器、策略引擎和 `8080` REST 接口），而非独立 `controller/controller.py`。运行 `bash scripts/demo_commands.sh` 可查看完整命令速查单：
 
 1. **终端 1 —— 启动集成 OS-Ken 控制器 + 策略 REST API（`:8080`）：**
    ```bash
@@ -182,55 +192,47 @@ PY="$(which python3)"
    ```
 2. **终端 2 —— 启动 6 交换机 / 14 链路 Mininet 拓扑与分支探针：**
    ```bash
-   source ~/sdn-venv/bin/activate
-   PY="$(which python3)"
-   sudo "$PY" topology/topology.py
+   sudo python3 topology/topology.py
    # 进入 `mininet>` 后启动探针，让 B2 从 INITIALIZING 切入 ACTIVE：
-   # h4 /home/mininet/sdn-venv/bin/python3 workloads/probes.py server --run-dir results/raw/live_demo/probes --max-seconds 600 &
-   # h1 /home/mininet/sdn-venv/bin/python3 workloads/probes.py client --run-dir results/raw/live_demo/probes --duration 540 --calibrate &
+   # h4 python3 workloads/probes.py server --run-dir results/raw/live_demo/probes --max-seconds 600 &
+   # h1 python3 workloads/probes.py client --run-dir results/raw/live_demo/probes --duration 540 --calibrate &
    ```
 3. **终端 3 —— 宿主机探针中继（向 `127.0.0.1:8080` 上报实时 RTT/丢包）：**
    ```bash
-   source ~/sdn-venv/bin/activate
-   PY="$(which python3)"
-   # 由于 Mininet 内的探针 server/client 以 root 运行，中继需使用 sudo "$PY"（或先 chown results/raw/live_demo）
-   sudo "$PY" workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
+   # 由于 Mininet 内的探针 server/client 以 root 运行，中继需使用 sudo python3（或先 chown results/raw/live_demo）
+   sudo python3 workloads/probes.py relay --run-dir results/raw/live_demo/probes --max-seconds 600 --full-windows --after-calibration
    ```
 4. **终端 4 —— 查看路由、触发动态链路变更或测试不可行策略：**
    ```bash
-   source ~/sdn-venv/bin/activate
-   PY="$(which python3)"
-
    # 查看拓扑、各分支探针指标与当前路由分配
-   "$PY" policy/policy_client.py status
+   python3 policy/policy_client.py status
 
    # 场景 4/5 链路变更示例（老师现场可任选核心链路或指标）
-   sudo "$PY" topology/link_control.py --link s1-s2 --delay 20ms --direction both
-   sudo "$PY" topology/link_control.py --link s1-s2 --delay 2ms  --direction both
+   sudo python3 topology/link_control.py --link s1-s2 --delay 20ms --direction both
+   sudo python3 topology/link_control.py --link s1-s2 --delay 2ms  --direction both
 
    # 场景 6 不可行约束检查（显式上报 DEGRADED）
-   "$PY" policy/policy_client.py set interactive --max-rtt 5
-   "$PY" policy/policy_client.py status
-   "$PY" policy/policy_client.py set interactive --max-rtt 38
+   python3 policy/policy_client.py set interactive --max-rtt 5
+   python3 policy/policy_client.py status
+   python3 policy/policy_client.py set interactive --max-rtt 38
    ```
 
 ### C. 自动化批量实验与汇总出图
-`scripts/run_experiments.py` 会自动拉起集成控制器、Mininet、探针及三类并发业务流（务必带 `--calibrate-probes`，且**不要**加 `--team-refs`）：
+`scripts/run_experiments.py` 在 `sudo python3` 下会自动切回 `~/sdn-venv`，自动拉起集成控制器、Mininet、探针及三类并发业务流（务必带 `--calibrate-probes`，且**不要**加 `--team-refs`）：
 
 ```bash
 source ~/sdn-venv/bin/activate
-PY="$(which python3)"
 sudo mn -c
 
 # 可选 --scenario：smoke | steady | delay | bandwidth | loss | infeasible
 # 可选 --mode：    B0 | B1 | B2
-sudo "$PY" scripts/run_experiments.py --scenario steady --mode B2 --calibrate-probes --repeat 3 --out results/raw/repro/steady-B2
+sudo python3 scripts/run_experiments.py --scenario steady --mode B2 --calibrate-probes --repeat 3 --out results/raw/repro/steady-B2
 sudo mn -c
-sudo "$PY" scripts/run_experiments.py --scenario delay  --mode B2 --calibrate-probes --repeat 3 --out results/raw/repro/delay-B2
+sudo python3 scripts/run_experiments.py --scenario delay  --mode B2 --calibrate-probes --repeat 3 --out results/raw/repro/delay-B2
 
 # 跨轮次汇总 CSV、checks.json 与高清对比图：
 sudo chown -R "$USER:$USER" results/raw/repro
-"$PY" scripts/analyze.py results/raw/repro --out results/raw/repro-summary
+python3 scripts/analyze.py results/raw/repro --out results/raw/repro-summary
 ```
 
 ### D. 每次实验结束清理 Mininet 状态
