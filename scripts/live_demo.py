@@ -1188,8 +1188,8 @@ def run_automated_showcase(
     *,
     step_mode: bool = False,
     pause_s: float = 3.5,
-) -> None:
-    """Run a prominent 7-stage guided showcase covering all live demo scenarios."""
+) -> bool:
+    """Run a prominent 7-stage guided showcase; return True when Stage 7 completes."""
     total_stages = 7
     checks: list[tuple[str, bool, str]] = []
 
@@ -1203,7 +1203,7 @@ def run_automated_showcase(
             ],
             level="warn",
         )
-        return
+        return False
 
     # Ensure links and policies start from clean baseline values before Stage 1.
     if (
@@ -1269,7 +1269,7 @@ def run_automated_showcase(
     )
 
     if not _wait_between_stages(style, step_mode, pause_s, "Stage 2 (Scenario 4: P1 delay)"):
-        return
+        return False
 
     # ------------------------------------------------------------------
     # Stage 2: Scenario 4 — Degrade P1 delay (2 ms -> 20 ms)
@@ -1330,7 +1330,7 @@ def run_automated_showcase(
     )
 
     if not _wait_between_stages(style, step_mode, pause_s, "Stage 3 (Scenario 5: P1 recovery)"):
-        return
+        return False
 
     # ------------------------------------------------------------------
     # Stage 3: Scenario 5 — Restore P1 delay (20 ms -> 2 ms) & 0 flapping
@@ -1374,7 +1374,7 @@ def run_automated_showcase(
     )
 
     if not _wait_between_stages(style, step_mode, pause_s, "Stage 4 (Multi-link degradation + UDP co-location)"):
-        return
+        return False
 
     # ------------------------------------------------------------------
     # Stage 4: Concurrent multi-link degradation (P1 delay + P2 bandwidth)
@@ -1452,7 +1452,7 @@ def run_automated_showcase(
     time.sleep(2.5)
 
     if not _wait_between_stages(style, step_mode, pause_s, "Stage 5 (Loss spike on P3)"):
-        return
+        return False
 
     # ------------------------------------------------------------------
     # Stage 5: Packet loss spike on P3 (s1-s4: 0% -> 5%)
@@ -1507,7 +1507,7 @@ def run_automated_showcase(
     time.sleep(2.0)
 
     if not _wait_between_stages(style, step_mode, pause_s, "Stage 6 (Scenario 6: Infeasible constraint)"):
-        return
+        return False
 
     # ------------------------------------------------------------------
     # Stage 6: Scenario 6 — Infeasible policy constraint (max_rtt = 5 ms)
@@ -1544,7 +1544,7 @@ def run_automated_showcase(
 
     if step_mode:
         if not _wait_between_stages(style, True, 0.0, "restoring interactive max_rtt -> 38 ms"):
-            return
+            return False
     else:
         countdown(3.0, "holding DEGRADED state for observation before restoring 38 ms")
 
@@ -1563,7 +1563,7 @@ def run_automated_showcase(
     )
 
     if not _wait_between_stages(style, step_mode, pause_s, "Stage 7 (Audit Trail & Final Scorecard)"):
-        return
+        return False
 
     # ------------------------------------------------------------------
     # Stage 7: Decision audit trail & final summary scorecard
@@ -1578,14 +1578,7 @@ def run_automated_showcase(
     )
     session.show_decisions(limit=20)
     print_showcase_scorecard(style, checks)
-    print(
-        style.wrap(
-            "\nReturning to interactive console — ready for instructor-chosen live tests ([4]-[9]).",
-            style.BOLD,
-            style.CYAN,
-        ),
-        flush=True,
-    )
+    return True
 
 
 def print_menu(session: DemoSession) -> None:
@@ -1605,7 +1598,7 @@ def print_menu(session: DemoSession) -> None:
         f"[Mode: {st.wrap(session.mode, *mode_c)} | Up: {session.elapsed_s()}s | "
         f"Left: {st.wrap(f'~{remaining}s', *rem_c)}]\n"
         f"{bar}\n"
-        f"  {st.wrap('[a]', st.BOLD, st.GREEN)} {st.wrap('Automated guided showcase (7-stage walkthrough with prominent highlights)', st.BOLD)}\n"
+        f"  {st.wrap('[a]', st.BOLD, st.GREEN)} {st.wrap('Automated guided showcase (7-stage walkthrough + clean baseline reset)', st.BOLD)}\n"
         f"  {st.wrap('[0]', st.CYAN)} Switch routing mode (B0 / B1 / B2) or clean-restart current mode\n"
         f"  {st.wrap('[1]', st.CYAN)} Status dashboard (Topology + Policies + Routes + Live tc + OVS counters)\n"
         f"  {st.wrap('[2]', st.CYAN)} Scenario 4: Degrade P1 delay (s1-s2: 2ms -> 20ms) & observe switchover\n"
@@ -1615,7 +1608,6 @@ def print_menu(session: DemoSession) -> None:
         f"  {st.wrap('[6]', st.CYAN)} {s6_label}\n"
         f"  {st.wrap('[7]', st.CYAN)} Live link editor (edit any link bw/delay/loss, link DOWN/UP, restore 1 link)\n"
         f"  {st.wrap('[8]', st.CYAN)} Live policy, workload & diagnostics (edit QoS/prefs, bulk rate, logs, flows)\n"
-        f"  {st.wrap('[9]', st.CYAN)} Open Mininet CLI (mininet>) — type 'exit' to return to this menu\n"
         f"  {st.wrap('[r]', st.YELLOW)} Reset all core links & class policies to baseline defaults\n"
         f"  {st.wrap('[q]', st.RED)} Quit and cleanly tear down Mininet & controller\n"
         f"{bar}",
@@ -1651,20 +1643,61 @@ def interactive_loop(args: argparse.Namespace) -> int:
         s.start()
         return s
 
+    def reset_after_showcase(current: DemoSession, step_mode: bool) -> DemoSession:
+        """Clean-restart session back to a fresh P1/P2/P3 initial state after showcase."""
+        if step_mode:
+            prompt = style.wrap(
+                "\n[Press ENTER to clean-restart back to fresh P1/P2/P3 baseline, or type 'k' to keep current state]: ",
+                style.BOLD,
+                style.MAGENTA,
+            )
+            try:
+                ans = input(prompt).strip().lower()
+            except EOFError:
+                return current
+            if ans == "k":
+                return current
+        elif args.pause > 0:
+            countdown(args.pause, "resetting back to fresh P1/P2/P3 baseline")
+
+        target_mode = current.mode
+        print(
+            style.wrap(
+                f"\n[reset] Clean-restarting {target_mode} session to restore initial P1 / P2 / P3 routes...",
+                style.BOLD,
+                style.CYAN,
+            ),
+            flush=True,
+        )
+        current.close()
+        cleanup_mininet(quiet=True)
+        fresh = launch(target_mode)
+        print(
+            style.wrap(
+                "Clean baseline restored (P1 / P2 / P3, Moves = 0) — ready for instructor-chosen live tests ([1]-[8]).",
+                style.BOLD,
+                style.GREEN,
+            ),
+            flush=True,
+        )
+        return fresh
+
     session: DemoSession | None = None
     try:
         session = launch(args.mode)
         if args.auto:
-            run_automated_showcase(
+            completed = run_automated_showcase(
                 session,
                 style,
                 step_mode=args.step,
                 pause_s=args.pause,
             )
+            if completed:
+                session = reset_after_showcase(session, step_mode=args.step)
         while True:
             print_menu(session)
             try:
-                choice = input("Select action [a / 0-9 / r / q]: ").strip().lower()
+                choice = input("Select action [a / 0-8 / r / q]: ").strip().lower()
             except EOFError:
                 break
 
@@ -1677,12 +1710,14 @@ def interactive_loop(args: argparse.Namespace) -> int:
                     "or [2] Auto-advance [default 1]: "
                 ).strip()
                 step_mode = pacing != "2"
-                run_automated_showcase(
+                completed = run_automated_showcase(
                     session,
                     style,
                     step_mode=step_mode,
                     pause_s=args.pause,
                 )
+                if completed:
+                    session = reset_after_showcase(session, step_mode=step_mode)
                 continue
 
             if choice == "0":
@@ -1753,12 +1788,6 @@ def interactive_loop(args: argparse.Namespace) -> int:
 
             elif choice == "8":
                 handle_policy_and_runtime_editor(session)
-
-            elif choice == "9":
-                from mininet.cli import CLI
-
-                print("\nEntering Mininet CLI — run host commands freely, then type 'exit' to return.\n", flush=True)
-                CLI(session.net)
 
             elif choice == "r":
                 session.reset_links_and_policies()
